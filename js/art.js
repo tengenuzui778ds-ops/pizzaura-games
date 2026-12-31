@@ -12,7 +12,8 @@ const Art = (() => {
   const file = n => {
     const [k, id] = n.split(':');
     if (k === 'pizza') return 'p_' + id; if (k === 'copertina') return 'c_' + id; if (k === 'giro') return 't_' + id; if (k === 'scacchi') return 'x_' + id;
-    if (VOLTO.test(k)) return 'v_' + k; if (['piatto', 'legno', 'sugo', 'nube', 'logo'].includes(k) || /^n[2-5s]$/.test(k)) return k; return 's_' + k;
+    if (k === 'acc') return 'a_' + id; if (k === 'cornice') return 'k_' + id; if (k === 'tema') return 'sf_' + id; if (k === 'mini') return 'sm_' + id;
+    if (VOLTO.test(k)) return 'v_' + k; if (['piatto', 'legno', 'sugo', 'nube', 'logo', 'aura1'].includes(k) || /^n[2-5s]$/.test(k)) return k; return 's_' + k;
   };
   const src = n => BASE + file(n) + '.webp';
   /* ---------- caricamento ---------- */
@@ -32,10 +33,15 @@ const Art = (() => {
     const im = get(n, size * DPR); if (im.width < 2) return; const r = im.width / im.height, w = r >= 1 ? size : size * r, h = r >= 1 ? size / r : size;
     c.save(); c.translate(x, y); if (rot) c.rotate(rot); if (sx !== 1 || sy !== 1) c.scale(sx, sy); if (alpha !== 1) c.globalAlpha *= Math.max(0, alpha); c.drawImage(im, -w / 2, -h / 2, w, h); c.restore();
   }
+  /* la stessa striscia di fotogrammi, ma d'oro */
+  function dorato(n) {
+    const k = 'oro:' + n; if (CA.has(k)) return CA.get(k); const i = img('giro:' + n); if (!pronta(i)) return null; const v = document.createElement('canvas'); v.width = i.naturalWidth; v.height = i.naturalHeight; const x = v.getContext('2d');
+    x.drawImage(i, 0, 0); x.globalCompositeOperation = 'color'; x.fillStyle = '#ffb81c'; x.fillRect(0, 0, v.width, v.height); x.globalCompositeOperation = 'overlay'; x.fillStyle = 'rgba(255,214,90,.75)'; x.fillRect(0, 0, v.width, v.height); x.globalCompositeOperation = 'destination-in'; x.drawImage(i, 0, 0); CA.set(k, v); return v;
+  }
   /* fotogramma di un ingrediente che ruota in 3D: g = giri, anche con la virgola */
   function giro(c, n, x, y, size, g, rot = 0, alpha = 1) {
-    const i = img('giro:' + n); if (!pronta(i)) return; const F = 24, w = i.naturalWidth / F, k = ((Math.floor(g * F) % F) + F) % F;
-    c.save(); c.translate(x, y); if (rot) c.rotate(rot); if (alpha !== 1) c.globalAlpha *= alpha; c.drawImage(i, k * w, 0, w, i.naturalHeight, -size / 2, -size / 2, size, size); c.restore();
+    const i = n.startsWith('oro:') ? dorato(n.slice(4)) : img('giro:' + n); if (!i || (i.complete !== undefined && !pronta(i))) return; const F = 24, w = (i.naturalWidth || i.width) / F, k = ((Math.floor(g * F) % F) + F) % F;
+    c.save(); c.translate(x, y); if (rot) c.rotate(rot); if (alpha !== 1) c.globalAlpha *= alpha; c.drawImage(i, k * w, 0, w, i.naturalHeight || i.height, -size / 2, -size / 2, size, size); c.restore();
   }
   const GIRI = ['pomodorino', 'basilico', 'salame', 'fungo', 'oliva', 'peperone', 'cipolla', 'pomodoro', 'peperoncino', 'mozzarella', 'olivona', 'peperoneV'];
   const tag = (n, size, cls = '', style = '') => `<img class="art ${cls}" src="${src(n)}" alt="" draggable="false" style="width:${size}px;height:${size}px;${style}">`;

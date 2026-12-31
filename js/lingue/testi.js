@@ -10,7 +10,7 @@ Il tuo profilo¦Your profile¦Tu perfil
 Giorni di fila¦Days in a row¦Días seguidos
 Suoni¦Sounds¦Sonidos
 Una fetta di pizza con la sua aura¦A pizza slice with its aura¦Una porción de pizza con su aura
-Da solo¦Solo¦En solitario
+Da solo¦Solo¦Solo
 {n} giochi¦{n} games¦{n} juegos
 Insieme¦Together¦En grupo
 {n} giochi, un telefono¦{n} games, one phone¦{n} juegos, un móvil
@@ -19,10 +19,8 @@ Basta un telefono, da passarsi di mano in mano.¦All you need is one phone to pa
 Il tuo nome¦Your name¦Tu nombre
 Livello {n}¦Level {n}¦Nivel {n}
 {a} punti aura, {b} al livello {n}.¦{a} aura points, {b} to level {n}.¦{a} puntos de aura, {b} para el nivel {n}.
-Scegli il personaggio¦Choose your character¦Elige tu personaje
 Impostazioni¦Settings¦Ajustes
 Lingua¦Language¦Idioma
-Sfondo¦Background¦Fondo
 Vibrazione¦Vibration¦Vibración
 Solo sui telefoni che la permettono¦Only on phones that allow it¦Solo en los móviles que lo permiten
 Meno animazioni¦Fewer animations¦Menos animaciones
@@ -38,7 +36,6 @@ L'app¦The app¦La app
 Condividi l'app¦Share the app¦Compartir la app
 Ricomincia da zero¦Start from scratch¦Empezar de cero
 Ricominciare da zero?¦Start from scratch?¦¿Empezar de cero?
-Perdi nome, punti aura, record e ingredienti della tua pizza. Non si può annullare.¦You lose your name, aura points, records and pizza toppings. This can't be undone.¦Pierdes nombre, puntos de aura, récords e ingredientes de tu pizza. No se puede deshacer.
 Cancella tutto¦Delete everything¦Borrar todo
 Tieni tutto¦Keep everything¦Conservar todo
 Versione {v}¦Version {v}¦Versión {v}
@@ -63,8 +60,6 @@ Ricomincia¦Restart¦Reiniciar
 {n} vittorie¦{n} wins¦{n} victorias
 Margherita¦Margherita¦Margarita
 Golfo di Napoli¦Bay of Naples¦Bahía de Nápoles
-Notte fonda¦Late night¦Noche cerrada
-Pesto¦Pesto¦Pesto
 Forno a legna¦Wood oven¦Horno de leña
 Pizza dolce¦Sweet pizza¦Pizza dulce
 Nuovo ingrediente: {n}¦New topping: {n}¦Nuevo ingrediente: {n}
@@ -306,7 +301,6 @@ Sistemate le navi di nascosto, poi sparate a turno sul mare dell'altro. Vince ch
 In gruppo¦In a group¦En grupo
 Argomenti¦Topics¦Temas
 Partita¦Match¦Partida
-Domande a testa¦Questions each¦Preguntas por persona
 Tempo per rispondere¦Time to answer¦Tiempo para responder
 Qual è la bandiera di questo paese?¦Which is the flag of this country?¦¿Cuál es la bandera de este país?
 Di quale paese è questa bandiera?¦Which country's flag is this?¦¿De qué país es esta bandera?
@@ -323,7 +317,6 @@ Risposte giuste: {n} su {m}.¦Correct answers: {n} out of {m}.¦Respuestas corre
 {n} ha indovinato alla prima domanda.¦{n} got it on the first question.¦{n} ha acertado a la primera pregunta.
 Pizza quiz¦Pizza quiz¦Pizza quiz
 Film, bandiere, scienza e altro¦Films, flags, science and more¦Cine, banderas, ciencia y más
-Scegli gli argomenti e rispondi prima che la pizza finisca. Da soli si punta al record, in gruppo si risponde a turno.¦Pick your topics and answer before the pizza runs out. Go for a record on your own, or take turns in a group.¦Elige los temas y responde antes de que se acabe la pizza. En solitario buscas el récord, en grupo se responde por turnos.
 Cultura generale¦General knowledge¦Cultura general
 Film¦Films¦Cine
 Bandiere¦Flags¦Banderas
@@ -416,7 +409,6 @@ Dieci peperoncini nascosti¦Ten hidden chillies¦Diez guindillas escondidas
 Scopri tutte le caselle senza toccare i peperoncini. Il numero dice quanti ce ne sono intorno. Tieni premuto per mettere una bandierina.¦Uncover every square without touching the chillies. The number tells you how many are around it. Hold to place a flag.¦Descubre todas las casillas sin tocar las guindillas. El número dice cuántas hay alrededor. Mantén pulsado para poner una bandera.
 Cinque lettere¦Five letters¦Cinco letras
 Sei tentativi per ogni parola¦Six tries for each word¦Seis intentos por palabra
-Indovina la parola di cinque lettere. Verde: lettera al posto giusto. Giallo: c'è, ma altrove. Si va avanti finché indovini.¦Guess the five-letter word. Green: right letter, right place. Yellow: it's in there, but elsewhere. Keep going as long as you guess.¦Adivina la palabra de cinco letras. Verde: letra en su sitio. Amarillo: está, pero en otro lugar. Sigues mientras aciertes.
 Chi sceglie i personaggi?¦Who picks the characters?¦¿Quién elige los personajes?
 Voi¦You¦Vosotros
 Ognuno scrive di nascosto il personaggio della persona dopo di lui.¦Each player secretly writes the character for the next person.¦Cada uno escribe en secreto el personaje de la siguiente persona.
@@ -425,8 +417,6 @@ Scrivi chi sarà {n}, senza farti vedere.¦Write who {n} will be, without being 
 {n} sarà...¦{n} will be...¦{n} será...
 Un personaggio che conoscono tutti¦A character everyone knows¦Un personaje que todos conozcan
 Chi sono gli altri¦Who the others are¦Quiénes son los demás
-Tu: non lo sai!¦You: no idea!¦Tú: ¡ni idea!
-Apri la scatola¦Open the box¦Abre la caja
 Tocca per aprire¦Tap to open¦Toca para abrir
 Chiudi e passa¦Close and pass¦Cierra y pasa
 Fai una domanda da sì o no: "Sono famoso?", "Sono un animale?"¦Ask a yes or no question: "Am I famous?", "Am I an animal?"¦Haz una pregunta de sí o no: "¿Soy famoso?", "¿Soy un animal?"
@@ -454,12 +444,9 @@ Prossima domanda¦Next question¦Siguiente pregunta
 Chi è il più controcorrente?¦Who goes against the flow?¦¿Quién va a contracorriente?
 {n} va controcorrente¦{n} goes against the flow¦{n} va a contracorriente
 Siete tutti d'accordo¦You all agree¦Estáis todos de acuerdo
-Vedi i premi¦See the awards¦Ver los premios
 {n} è la stella della serata¦{n} is the star of the night¦{n} es la estrella de la noche
 1 domanda¦1 question¦1 pregunta
 {n} domande¦{n} questions¦{n} preguntas
-1 voto¦1 vote¦1 voto
-{n} voti¦{n} votes¦{n} votos
 Chi sono?¦Who am I?¦¿Quién soy?
 Vedi gli altri, ma non te stesso¦You see the others, but not yourself¦Ves a los demás, pero no a ti
 Ognuno è un personaggio e lo sanno tutti tranne lui. Guardi chi sono gli altri, poi a turno fai domande da sì o no per scoprire chi sei tu.¦Everyone is a character, and everyone knows it but them. See who the others are, then take turns asking yes or no questions to find out who you are.¦Cada uno es un personaje y lo saben todos menos él. Mira quiénes son los demás y, por turnos, haz preguntas de sí o no para descubrir quién eres.
@@ -470,8 +457,6 @@ Preferiresti?¦Would you rather?¦¿Qué prefieres tú?
 Due scelte assurde, voti segreti¦Two absurd choices, secret votes¦Dos opciones absurdas, votos secretos
 Ogni giocatore vota di nascosto una delle due scelte. Poi si scopre chi sta da che parte: chi è in minoranza prende un punto controcorrente.¦Each player secretly votes for one of two choices. Then see who is on which side: anyone in the minority gets a point.¦Cada jugador vota en secreto una de las dos opciones. Luego se ve quién está en cada lado: la minoría gana un punto.
 Chi di noi?¦Who among us?¦¿Quién de nosotros?
-Voti segreti, verità scomode¦Secret votes, awkward truths¦Votos secretos, verdades incómodas
-Esce una domanda su di voi. Ognuno vota di nascosto la persona giusta, anche se stesso. Poi si contano i voti.¦A question about you comes up. Everyone secretly votes for the right person, even themselves. Then the votes are counted.¦Sale una pregunta sobre vosotros. Cada uno vota en secreto a la persona adecuada, incluso a sí mismo. Luego se cuentan los votos.
 Personaggi inventati¦Fictional characters¦Personajes de ficción
 Storia e scienza¦History and science¦Historia y ciencia
 Sport, musica e cinema¦Sport, music and film¦Deporte, música y cine
@@ -497,12 +482,6 @@ Mastro fornaio¦Master baker¦Maestro panadero
 Leggenda del forno¦Oven legend¦Leyenda del horno
 Home¦Home¦Inicio
 Profilo¦Profile¦Perfil
-Pedone¦Pawn¦Peón
-Cavallo¦Knight¦Caballo
-Alfiere¦Bishop¦Alfil
-Torre¦Rook¦Torre
-Regina¦Queen¦Dama
-Re¦King¦Rey
 Scacco matto¦Checkmate¦Jaque mate
 Stallo: non ci sono mosse¦Stalemate: no moves left¦Ahogado: no hay jugadas
 Pezzi insufficienti per il matto¦Not enough pieces to mate¦Material insuficiente para dar mate
@@ -524,4 +503,212 @@ Africa¦Africa¦África
 America del Nord¦North America¦América del Norte
 America del Sud¦South America¦América del Sur
 Oceania¦Oceania¦Oceanía
+Stile¦Style¦Estilo
+Al livello {n} sblocchi¦At level {n} you unlock¦En el nivel {n} desbloqueas
+Ti mancano {n} aura¦{n} aura to go¦Te faltan {n} de aura
+Cambia look¦Change your look¦Cambiar de look
+Tutto sbloccato fino alla chiusura dell'app¦Everything unlocked until you close the app¦Todo desbloqueado hasta que cierres la app
+Hai un codice?¦Got a code?¦¿Tienes un código?
+Codice¦Code¦Código
+Usa¦Use¦Usar
+Perdi nome, punti aura, premi sbloccati, record e ingredienti della tua pizza. Non si può annullare.¦You lose your name, aura points, unlocked prizes, records and pizza toppings. This can't be undone.¦Pierdes nombre, puntos de aura, premios, récords e ingredientes de tu pizza. No se puede deshacer.
+Codice non valido¦That code doesn't work¦Código no válido
+Livello {n}: ci sono nuovi premi in Stile¦Level {n}: new prizes in Style¦Nivel {n}: hay premios nuevos en Estilo
+Tempo per disegnare¦Time to draw¦Tiempo para dibujar
+Scegli una parola, senza dirla a nessuno.¦Pick a word and don't tell anyone.¦Elige una palabra sin decírsela a nadie.
+Guarda il disegno e scrivi che cosa vedi.¦Look at the drawing and write what you see.¦Mira el dibujo y escribe lo que ves.
+Leggi la parola e disegnala.¦Read the word and draw it.¦Lee la palabra y dibújala.
+Scegli una parola¦Pick a word¦Elige una palabra
+Oppure scrivila tu¦Or write your own¦O escríbela tú
+La tua parola¦Your word¦Tu palabra
+Disegna¦Draw¦Dibuja
+Colore {n}¦Colour {n}¦Color {n}
+Spessore {n}¦Thickness {n}¦Grosor {n}
+Il foglio è ancora vuoto¦The page is still blank¦La hoja sigue en blanco
+Che cosa vedi?¦What do you see?¦¿Qué ves?
+Scrivi che cos'è¦Write what it is¦Escribe qué es
+Conferma¦Confirm¦Confirmar
+Com'è andata¦How it went¦Cómo fue
+La parola di partenza¦The starting word¦La palabra inicial
+{n} ha disegnato¦{n} drew¦{n} dibujó
+{n} ha capito¦{n} understood¦{n} entendió
+{n} ha scelto¦{n} chose¦{n} eligió
+Come finisce?¦How does it end?¦¿Cómo acaba?
+La parola è arrivata intera!¦The word made it in one piece!¦¡La palabra llegó entera!
+Si è persa per strada¦It got lost on the way¦Se perdió por el camino
+Telefono disegnato¦Sketchy telephone¦Teléfono dibujado
+Disegna, indovina, ridisegna: che cosa arriva in fondo?¦Draw, guess, draw again: what comes out at the end?¦Dibuja, adivina, vuelve a dibujar: ¿qué llega al final?
+Il primo disegna una parola, il secondo prova a indovinarla, il terzo disegna quello che ha scritto il secondo e così via. Alla fine si riguarda tutto il giro.¦The first player draws a word, the second tries to guess it, the third draws what the second wrote, and so on. At the end you watch the whole chain.¦El primero dibuja una palabra, el segundo intenta adivinarla, el tercero dibuja lo que escribió el segundo, y así. Al final se repasa toda la cadena.
+Nessuno sa quanti sono¦Nobody knows how many there are¦Nadie sabe cuántos son
+Come si vota¦How you vote¦Cómo se vota
+Tutti insieme¦All together¦Todos juntos
+Di nascosto¦In secret¦En secreto
+Leggi la tua domanda e rispondi di nascosto.¦Read your question and answer in secret.¦Lee tu pregunta y responde en secreto.
+Vedi la domanda¦See the question¦Ver la pregunta
+Solo per {n}¦For {n} only¦Solo para {n}
+La tua risposta¦Your answer¦Tu respuesta
+Consegnata¦Delivered¦Entregada
+Gli impostori possono essere da 1 a {n}.¦There could be 1 to {n} impostors.¦Puede haber de 1 a {n} impostores.
+C'è un solo impostore.¦There is only one impostor.¦Hay un solo impostor.
+Gli impostori sono {n}.¦There are {n} impostors.¦Hay {n} impostores.
+La vera domanda era¦The real question was¦La pregunta real era
+Sospetto¦Suspect¦Sospechoso
+Parlatene, poi toccate chi aveva una domanda diversa.¦Talk it over, then tap whoever had a different question.¦Habladlo y tocad a quien tenía otra pregunta.
+Parlatene, poi ognuno vota di nascosto chi aveva una domanda diversa.¦Talk it over, then everyone secretly votes for who had a different question.¦Habladlo y luego cada uno vota en secreto quién tenía otra pregunta.
+Scoprite le carte¦Turn the cards over¦Descubrid las cartas
+Votate di nascosto¦Vote in secret¦Votad en secreto
+Chi aveva una domanda diversa?¦Who had a different question?¦¿Quién tenía otra pregunta?
+Il verdetto¦The verdict¦El veredicto
+Impostore¦Impostor¦Impostor
+L'ha fatta franca¦Got away with it¦Se salió con la suya
+Gli impostori avevano letto¦The impostors had read¦Los impostores habían leído
+L'impostore aveva letto¦The impostor had read¦El impostor había leído
+Classifica finale¦Final ranking¦Clasificación final
+Circa Pizzimpostor¦Circa Pizzimpostor¦Circa Pizzimpostor
+Tutti rispondono con un numero, ma uno ha letto altro¦Everyone answers with a number, but one read something else¦Todos responden con un número, pero uno leyó otra cosa
+A turno rispondete di nascosto con un numero. L'impostore ha una domanda diversa e non lo sa. Poi si legge la domanda vera e si cerca il numero che stona.¦Take turns secretly answering with a number. The impostor has a different question and doesn't know it. Then you read the real question and look for the number that doesn't fit.¦Por turnos respondéis en secreto con un número. El impostor tiene otra pregunta y no lo sabe. Luego se lee la pregunta real y se busca el número que desentona.
+Question Pizzimpostor¦Question Pizzimpostor¦Question Pizzimpostor
+Risposte scritte, e una domanda che non torna¦Written answers, and one question that doesn't add up¦Respuestas escritas y una pregunta que no cuadra
+A turno scrivete di nascosto una risposta. L'impostore ha una domanda diversa e non lo sa. Poi si legge la domanda vera e si cerca la risposta che stona.¦Take turns secretly writing an answer. The impostor has a different question and doesn't know it. Then you read the real question and look for the answer that doesn't fit.¦Por turnos escribís en secreto una respuesta. El impostor tiene otra pregunta y no lo sabe. Luego se lee la pregunta real y se busca la respuesta que desentona.
+Livello {n}!¦Level {n}!¦¡Nivel {n}!
+Hai sbloccato¦You unlocked¦Has desbloqueado
+Personaggi¦Characters¦Personajes
+Cappelli¦Hats¦Sombreros
+Viso¦Face¦Cara
+Cornici¦Frames¦Marcos
+Aure¦Auras¦Auras
+Sfondi¦Backgrounds¦Fondos
+Pioggia¦Rain¦Lluvia
+Coriandoli¦Confetti¦Confeti
+Tocco¦Touch¦Toque
+Pulsanti¦Buttons¦Botones
+Titoli¦Titles¦Títulos
+Più è difficile, più punti vale ogni risposta.¦The harder it is, the more points each answer is worth.¦Cuanto más difícil, más puntos vale cada respuesta.
+Scegli argomenti e difficoltà, poi rispondi prima che la pizza finisca. Da soli si punta al record, in gruppo si risponde a turno.¦Pick topics and difficulty, then answer before the pizza runs out. Solo you chase the record, in a group you take turns.¦Elige temas y dificultad y responde antes de que se acabe la pizza. A solas buscas el récord, en grupo se responde por turnos.
+"{p}" non è nel dizionario¦"{p}" isn't in the dictionary¦"{p}" no está en el diccionario
+Indovina la parola di cinque lettere: valgono solo parole vere. Verde: lettera al posto giusto. Giallo: c'è, ma altrove. Si va avanti finché indovini.¦Guess the five-letter word: only real words count. Green: right letter, right place. Yellow: it's there, but elsewhere. You keep going as long as you guess.¦Adivina la palabra de cinco letras: solo valen palabras reales. Verde: letra en su sitio. Amarillo: está, pero en otro lugar. Sigues mientras aciertes.
+{a} premi su {b}¦{a} of {b} prizes¦{a} de {b} premios
+Niente¦Nothing¦Nada
+Tocca un premio per provarlo¦Tap a prize to try it on¦Toca un premio para probártelo
+Si sblocca al livello {n}: ti mancano {a} aura¦Unlocks at level {n}: {a} aura to go¦Se desbloquea en el nivel {n}: te faltan {a} de aura
+Ce l'hai addosso¦You're wearing it¦Lo llevas puesto
+Il tuo personaggio¦Your character¦Tu personaje
+Look a caso¦Random look¦Look al azar
+Tutto sbloccato¦All unlocked¦Todo abierto
+Apri il cartone¦Open the box¦Abre la caja
+Tu sei il punto di domanda: non farti dire niente.¦You are the question mark: don't let anyone tell you.¦Tú eres el signo de interrogación: que nadie te lo diga.
+Tu non lo puoi sapere!¦You're not allowed to know!¦¡Tú no puedes saberlo!
+Decidete insieme e toccate chi è.¦Decide together and tap who it is.¦Decidid juntos y tocad quién es.
+Altra domanda¦Another one¦Otra pregunta
+Vedi i titoli¦See the titles¦Ver los títulos
+Nessun titolo: insospettabile.¦No titles: above suspicion.¦Sin títulos: libre de sospecha.
+1 titolo¦1 title¦1 título
+{n} titoli¦{n} titles¦{n} títulos
+Decidete insieme chi è¦Decide together who it is¦Decidid juntos quién es
+Esce una domanda su di voi. Ne parlate, scegliete tutti insieme una persona e toccate la sua faccia. Alla fine ognuno ha la sua collezione di titoli.¦A question about you comes up. Talk it over, pick one person together and tap their face. At the end everyone has their own collection of titles.¦Sale una pregunta sobre vosotros. Lo habláis, elegís juntos a una persona y tocáis su cara. Al final cada uno tiene su colección de títulos.
+Fungo¦Mushroom¦Champiñón
+Pomodoro¦Tomato¦Tomate
+Peperone giallo¦Yellow pepper¦Pimiento amarillo
+Oliva¦Olive¦Aceituna
+Ananas¦Pineapple¦Piña
+Salame¦Pepperoni¦Salami
+Uovo¦Egg¦Huevo
+Impasto¦Dough¦Masa
+Fetta¦Slice¦Porción
+Peperone rosso¦Red pepper¦Pimiento rojo
+Aglio¦Garlic¦Ajo
+Melanzana¦Aubergine¦Berenjena
+Formaggio¦Cheese¦Queso
+Fetta d'oro¦Golden slice¦Porción de oro
+Cosmo¦Cosmos¦Cosmos
+Festa¦Party¦Fiesta
+Berretto¦Beanie¦Gorro
+Paglia¦Straw hat¦De paja
+Cuffie¦Headphones¦Auriculares
+Pirata¦Pirate¦Pirata
+Detective¦Detective¦Detective
+Mago¦Wizard¦Mago
+Vichingo¦Viking¦Vikingo
+Diavoletto¦Little devil¦Diablillo
+Aureola¦Halo¦Aureola
+Imperatore¦Emperor¦Emperador
+Astronauta¦Astronaut¦Astronauta
+Corona¦Crown¦Corona
+Da sole¦Sunglasses¦De sol
+Tondi¦Round¦Redondas
+Cuori¦Hearts¦Corazones
+Baffi¦Moustache¦Bigote
+Pixel¦Pixel¦Píxel
+Da sci¦Ski goggles¦De esquí
+Crosta¦Crust¦Corteza
+Tovaglia¦Tablecloth¦Mantel
+Bosco¦Woodland¦Bosque
+Maiolica¦Majolica¦Mayólica
+Filante¦Melted cheese¦Queso fundido
+Ghiaccio¦Ice¦Hielo
+Fuoco¦Fire¦Fuego
+Neon¦Neon¦Neón
+Limoni¦Lemons¦Limones
+Galassia¦Galaxy¦Galaxia
+Drago¦Dragon¦Dragón
+Reale¦Royal¦Real
+Luce calda¦Warm light¦Luz cálida
+Bolle¦Bubbles¦Burbujas
+Brace¦Embers¦Brasas
+Neve¦Snow¦Nieve
+Fulmini¦Lightning¦Rayos
+Arcobaleno¦Rainbow¦Arcoíris
+Pioggia d'oro¦Golden rain¦Lluvia de oro
+La piazza¦The square¦La plaza
+L'orto¦The garden¦El huerto
+Luna di pizza¦Pizza moon¦Luna de pizza
+Baita¦Mountain hut¦Cabaña
+Città al neon¦Neon city¦Ciudad de neón
+In fondo al mare¦Under the sea¦Fondo del mar
+Tempio perduto¦Lost temple¦Templo perdido
+Spazio¦Space¦Espacio
+Sala del trono¦Throne room¦Sala del trono
+Ingredienti¦Toppings¦Ingredientes
+Pomodorini¦Cherry tomatoes¦Tomatitos
+Monete¦Coins¦Monedas
+Peperoncini¦Chillies¦Guindillas
+Corone¦Crowns¦Coronas
+Ingredienti d'oro¦Golden toppings¦Ingredientes de oro
+Stelle¦Stars¦Estrellas
+Fuochi d'artificio¦Fireworks¦Fuegos artificiales
+Farina¦Flour¦Harina
+Scintille¦Sparks¦Chispas
+Fiamme¦Flames¦Llamas
+Stelle cadenti¦Shooting stars¦Estrellas fugaces
+Mare¦Sea¦Mar
+Notte¦Night¦Noche
+Oro¦Gold¦Oro
+Nuovo in cucina¦New in the kitchen¦Nuevo en la cocina
+Assaggiatore¦Taster¦Catador
+Lavapiatti¦Dishwasher¦Lavaplatos
+Re della crosta¦King of the crust¦Rey de la corteza
+Cacciatore di fette¦Slice hunter¦Cazador de porciones
+Spia in cucina¦Kitchen spy¦Espía de cocina
+Lanciatore di impasti¦Dough thrower¦Lanzador de masas
+Capotavola¦Head of the table¦Cabeza de mesa
+Mani in pasta¦Hands in the dough¦Manos en la masa
+Incubo degli impostori¦Impostors' nightmare¦Pesadilla de los impostores
+Chef stellato¦Star chef¦Chef con estrella
+Domatore di forni¦Oven tamer¦Domador de hornos
+Aura infinita¦Infinite aura¦Aura infinita
+Imperatore della pizza¦Pizza emperor¦Emperador de la pizza
+Divinità della pizza¦Pizza deity¦Divinidad de la pizza
+Comune¦Common¦Común
+Raro¦Rare¦Raro
+Epico¦Epic¦Épico
+Leggendario¦Legendary¦Legendario
+Media¦Medium¦Media
+Mista¦Mixed¦Mixta
+Domande a testa¦Questions each¦Preguntas por persona
+Pedone¦Pawn¦Peón
+Cavallo¦Knight¦Caballo
+Alfiere¦Bishop¦Alfil
+Torre¦Rook¦Torre
+Regina¦Queen¦Dama
+Re¦King¦Rey
 `.trim().split('\n').forEach(r => { const [it, en, es] = r.split('¦'); DIZ.en[it] = en; DIZ.es[it] = es; });

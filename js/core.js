@@ -26,14 +26,16 @@ const IC = {
 
 /* ---------- dati ---------- */
 const oggi = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const impronta = s => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let g = 0; g < 900; g++) for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i) + g; a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); a ^= b >>> 13; b ^= a >>> 16; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
 const Dati = (() => {
-  const KEY = 'pizzaura-v1';
-  const base = () => ({ v: 1, ts: 0, azz: 0, nome: '', avatar: 'fetta', aura: 0, giocate: {}, record: {}, traguardi: {}, suono: true, vibra: true, calmo: false, lingua: '', tema: 'margherita', nomi: ['', '', '', ''], ultimo: '', fuoco: { g: '', n: 0 }, mis: { g: '', p: {}, f: {} }, imp: { indizio: true, max: 1, sorpresa: true, cat: ['pizza'], mie: '', usate: [] }, opz: {}, s2048: null });
-  const unisci = s => ({ ...base(), ...s, imp: { ...base().imp, ...s.imp }, mis: { ...base().mis, ...s.mis }, fuoco: { ...base().fuoco, ...s.fuoco }, opz: { ...(s.opz || {}) } });
-  let d = base(), ref = null, timer = 0, occupato = false, sporco = false;
+  const KEY = 'pizzaura-v1', VT = { margherita: 'piazza', napoli: 'golfo', pesto: 'orto', fragola: 'dolce' }; // sfondi della versione 2.0
+  const base = () => ({ v: 1, ts: 0, azz: 0, nome: '', avatar: 'fetta', aura: 0, giocate: {}, record: {}, traguardi: {}, suono: true, vibra: true, calmo: false, lingua: '', tema: 'piazza', look: { cap: '', viso: '', cor: '', aura: '', cade: 'misto', festa: 'misto', tocco: '', tit: 't1', tasti: 'rosso', visto: 1 }, nomi: ['', '', '', ''], ultimo: '', fuoco: { g: '', n: 0 }, mis: { g: '', p: {}, f: {} }, imp: { indizio: true, max: 1, sorpresa: true, cat: ['pizza'], mie: '', usate: [] }, opz: {}, s2048: null });
+  const unisci = s => ({ ...base(), ...s, tema: VT[s.tema] || s.tema || 'piazza', look: { ...base().look, ...s.look }, imp: { ...base().imp, ...s.imp }, mis: { ...base().mis, ...s.mis }, fuoco: { ...base().fuoco, ...s.fuoco }, opz: { ...(s.opz || {}) } });
+  let d = base(), ref = null, timer = 0, occupato = false, sporco = false, mio = null; // mio = com'era vestito prima del codice
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) d = unisci(s); } catch (e) { }
-  const scrivi = () => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { } };
-  async function invia() { if (!ref) return; if (occupato) { sporco = true; return; } occupato = true; sporco = false; try { await ref.set(JSON.parse(JSON.stringify(d))); } catch (e) { } occupato = false; if (sporco) invia(); }
+  const vestiti = x => JSON.parse(JSON.stringify({ avatar: x.avatar, tema: x.tema, look: x.look })), daSalvare = () => mio ? { ...d, ...mio } : d;
+  const scrivi = () => { try { localStorage.setItem(KEY, JSON.stringify(daSalvare())); } catch (e) { } };
+  async function invia() { if (!ref) return; if (occupato) { sporco = true; return; } occupato = true; sporco = false; try { await ref.set(JSON.parse(JSON.stringify(daSalvare()))); } catch (e) { } occupato = false; if (sporco) invia(); }
   function salva() { d.ts = Date.now(); scrivi(); clearTimeout(timer); timer = setTimeout(invia, 2500); }
   function fondi(r) { // unisce il profilo salvato online con quello del telefono
     if (!r || r.v !== 1) return;
@@ -41,7 +43,7 @@ const Dati = (() => {
     const nuovo = (r.ts || 0) > d.ts ? r : d, out = unisci(nuovo); out.aura = Math.max(d.aura, r.aura || 0); out.ts = Math.max(d.ts, r.ts || 0); out.giocate = {}; out.record = {};
     for (const k of new Set([...Object.keys(d.giocate), ...Object.keys(r.giocate || {})])) out.giocate[k] = Math.max(d.giocate[k] || 0, (r.giocate || {})[k] || 0);
     for (const k of new Set([...Object.keys(d.record), ...Object.keys(r.record || {})])) { const a = d.record[k], b = (r.record || {})[k], f = GIOCHI[k]?.basso ? Math.min : Math.max; out.record[k] = a == null ? b : b == null ? a : f(a, b); }
-    out.traguardi = { ...(r.traguardi || {}), ...d.traguardi }; d = out;
+    out.traguardi = { ...(r.traguardi || {}), ...d.traguardi }; if (mio) { mio = vestiti(out); Object.assign(out, vestiti(d)); } d = out;
   }
   async function online(poi) {
     try {
@@ -50,15 +52,20 @@ const Dati = (() => {
       if (s.exists) fondi(JSON.parse(JSON.stringify(s.data()))); ref = rf; scrivi(); if (d.ts) invia(); poi();
     } catch (e) { }
   }
-  return { get d() { return d; }, salva, online, azzera() { const l = d.lingua, n = base(); n.azz = Date.now(); n.lingua = l; d = n; salva(); } };
+  return {
+    get d() { return d; }, get tutto() { return !!mio; }, salva, online,
+    /* codice in fondo al profilo: apre tutto il guardaroba finché l'app resta aperta, senza salvare niente */
+    codice(t) { if (impronta(t.trim().toLowerCase()) !== 'l0fx6q1bph7ab') return false; if (!mio) mio = vestiti(d); return true; },
+    azzera() { const l = d.lingua, n = base(); n.azz = Date.now(); n.lingua = l; mio = null; d = n; salva(); }
+  };
 })();
 const CALMO = () => Dati.d.calmo || matchMedia('(prefers-reduced-motion:reduce)').matches;
 const opz = (k, def) => { const o = Dati.d.opz; o[k] = { ...def, ...(o[k] || {}) }; return o[k]; }; // opzioni ricordate di un gioco
 
 /* livelli in punti aura */
 const LIV = ['Impasto crudo', 'Panetto in lievitazione', 'Focaccia', 'Margherita', 'Diavola', 'Capricciosa', 'Aiuto pizzaiolo', 'Pizzaiolo', 'Mastro fornaio', 'Leggenda del forno'];
-const soglia = n => 60 * n * (n + 1);
-function livello(a = Dati.d.aura) { let n = 0; while (a >= soglia(n + 1)) n++; return { n, nome: T(LIV[Math.min(n, LIV.length - 1)]), da: soglia(n), a: soglia(n + 1) }; }
+const soglia = n => { let t = 0; for (let k = 0; k < n; k++) t += Math.min(700, 100 + 20 * k); return t; };
+function livello(a = Dati.d.aura) { let n = 0; while (a >= soglia(n + 1)) n++; return { n, nome: T(LIV[Math.min(Math.floor(n / 5), LIV.length - 1)]), da: soglia(n), a: soglia(n + 1) }; }
 
 /* traguardi: ognuno mette un ingrediente sulla pizza del profilo */
 const tot = () => Object.values(Dati.d.giocate).reduce((a, b) => a + b, 0), nGiochi = () => Object.keys(Dati.d.giocate).filter(k => GIOCHI[k]).length, rec = k => Dati.d.record[k] || 0, gio = k => Dati.d.giocate[k] || 0;
@@ -114,7 +121,7 @@ const Suono = (() => {
     giusto: () => { nota(660, 660, .1, 'triangle', .16); nota(990, 990, .16, 'triangle', .16, .09); nota(1980, 1980, .2, 'sine', .04, .12); }, no: () => { nota(190, 110, .22, 'sawtooth', .1); }, splat: () => { soffio(.16, 900, 240, .32); nota(180, 70, .13, 'sine', .2); }, swish: () => soffio(.15, 1200, 4200, .1),
     alza: () => { soffio(.4, 300, 1700, .12); nota(200, 520, .35, 'sine', .08); }, tonfo: () => { nota(150, 55, .16, 'sine', .32); soffio(.07, 500, 200, .16); }, tic: () => nota(1250, 1150, .035, 'square', .05), bum: () => { soffio(.7, 700, 60, .5); nota(120, 32, .6, 'sawtooth', .28); },
     vinci: () => [523, 659, 784, 1047, 1319].forEach((f, i) => { nota(f, f, .22, 'triangle', .15, i * .09); nota(f * 2, f * 2, .18, 'sine', .04, i * .09); }), perdi: () => [392, 330, 262].forEach((f, i) => nota(f, f * .97, .24, 'triangle', .14, i * .14)), ala: () => soffio(.1, 500, 1100, .13), moneta: () => { nota(988, 988, .07, 'square', .06); nota(1319, 1319, .3, 'square', .06, .07); },
-    pezzo: () => { nota(320, 180, .06, 'triangle', .3); soffio(.04, 1800, 900, .14); }, acqua: () => { soffio(.35, 1400, 300, .22); nota(500, 160, .22, 'sine', .1); }, martello: () => { nota(210, 90, .09, 'square', .16); soffio(.06, 1200, 400, .2); nota(210, 90, .09, 'square', .14, .16); soffio(.06, 1200, 400, .18, .16); }, scacco: () => { nota(740, 740, .1, 'triangle', .14); nota(554, 554, .2, 'triangle', .14, .1); }, carta: () => soffio(.12, 2600, 900, .14)
+    pezzo: () => { nota(320, 180, .06, 'triangle', .3); soffio(.04, 1800, 900, .14); }, acqua: () => { soffio(.35, 1400, 300, .22); nota(500, 160, .22, 'sine', .1); }, martello: () => { nota(210, 90, .09, 'square', .16); soffio(.06, 1200, 400, .2); nota(210, 90, .09, 'square', .14, .16); soffio(.06, 1200, 400, .18, .16); }, scacco: () => { nota(740, 740, .1, 'triangle', .14); nota(554, 554, .2, 'triangle', .14, .1); }, carta: () => soffio(.12, 2600, 900, .14), livello: () => { [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => { nota(f, f, .3, 'triangle', .14, i * .075); nota(f * 1.5, f * 1.5, .4, 'sine', .05, .45 + i * .04); }); }, botto: () => { soffio(.45, 500, 90, .22); nota(160, 45, .3, 'sine', .16); }, vesti: () => { soffio(.14, 900, 2600, .14); nota(700, 1050, .1, 'triangle', .14, .06); }, chiuso: () => { nota(240, 200, .09, 'square', .07); nota(180, 160, .12, 'square', .07, .08); }, matita: () => soffio(.05, 3000, 2200, .06)
   };
   return n => { if (Dati.d.suono && E[n]) try { E[n](); } catch (e) { } };
 })();
@@ -132,13 +139,16 @@ let tAvv = 0;
 function avviso(art, testo) {
   $('#avviso')?.remove(); clearTimeout(tAvv); const a = document.createElement('div'); a.id = 'avviso'; a.setAttribute('role', 'status'); a.innerHTML = Art.tag(art, 42) + `<span>${esc(testo)}</span>`; document.body.append(a); tAvv = setTimeout(() => { a.classList.add('via'); setTimeout(() => a.remove(), 300); }, 2500);
 }
-function festa(n = 54) { // coriandoli di ingredienti che ruotano in 3D
+function stella(c, x, y, r, rot, col) { c.save(); c.translate(x, y); c.rotate(rot); c.beginPath(); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU - Math.PI / 2, k = i % 2 ? r * .46 : r; c.lineTo(Math.cos(a) * k, Math.sin(a) * k); } c.closePath(); c.fillStyle = col; c.fill(); c.restore(); }
+function festa(n = 54, tipo = Dati.d.look.festa) { // coriandoli scelti nel guardaroba
   if (CALMO()) return; $('#festa')?.remove(); const cv = document.createElement('canvas'); cv.id = 'festa'; document.body.append(cv); const w = innerWidth, h = innerHeight, c = cv.getContext('2d'); cv.width = w * Art.DPR; cv.height = h * Art.DPR;
-  const P = Array.from({ length: n }, (_, i) => { const sx = i % 2 ? -1 : 1; return { k: pick(Art.GIRI), x: sx > 0 ? -20 : w + 20, y: h * (.55 + Math.random() * .25), vx: sx * (160 + Math.random() * 620), vy: -560 - Math.random() * 720, g: Math.random(), vg: .6 + Math.random() * 1.6, r: Math.random() * 6, vr: (Math.random() - .5) * 5, s: 30 + Math.random() * 34, a: Math.random() * .35 }; });
-  let t0 = 0, last = 0;
+  const ORO = ['#ffd84a', '#fff3b8', '#ffb31c', '#ff8fb0', '#8fe0ff'], fu = tipo === 'fuochi', P = Array.from({ length: fu ? 0 : n }, (_, i) => { const sx = i % 2 ? -1 : 1; return { k: tipo === 'misto' ? pick(Art.GIRI) : tipo, x: sx > 0 ? -20 : w + 20, y: h * (.55 + Math.random() * .25), vx: sx * (160 + Math.random() * 620), vy: -560 - Math.random() * 720, g: Math.random(), vg: .6 + Math.random() * 1.6, r: Math.random() * 6, vr: (Math.random() - .5) * 5, s: 30 + Math.random() * 34, a: Math.random() * .35, col: pick(ORO) }; });
+  const F = fu ? Array.from({ length: Math.max(5, Math.round(n / 7)) }, (_, i) => { const hue = rnd(360), m = 34; return { x: w * (.14 + Math.random() * .72), y: h * (.12 + Math.random() * .38), t: i * .27, hue, R: 90 + Math.random() * 90, L: Array.from({ length: m }, (_, k) => [k / m * TAU + Math.random() * .1, .55 + Math.random() * .45, rnd(40)]) }; }) : []; let t0 = 0, last = 0;
   (function giro(t) {
     if (!cv.isConnected) return; if (!t0) t0 = last = t || 0; const dt = Math.min(.034, ((t || 0) - last) / 1000), T0 = ((t || 0) - t0) / 1000; last = t || 0; c.setTransform(Art.DPR, 0, 0, Art.DPR, 0, 0); c.clearRect(0, 0, w, h);
-    P.forEach(p => { if (T0 < p.a) return; p.vy += 1080 * dt; p.vx *= .995; p.x += p.vx * dt; p.y += p.vy * dt; p.g += p.vg * dt; p.r += p.vr * dt; Art.giro(c, p.k, p.x, p.y, p.s, p.g, p.r); }); if (T0 > 3.4) cv.remove(); else requestAnimationFrame(giro);
+    P.forEach(p => { if (T0 < p.a) return; p.vy += 1080 * dt; p.vx *= .995; p.x += p.vx * dt; p.y += p.vy * dt; p.g += p.vg * dt; p.r += p.vr * dt; if (tipo === 'misto') Art.giro(c, p.k, p.x, p.y, p.s, p.g, p.r); else if (tipo === 'stelle') stella(c, p.x, p.y, p.s * .42, p.r, p.col); else { const q = Math.cos(p.g * TAU); put(c, p.k, p.x, p.y, p.s * .9, p.r * .3, 1, Math.max(.08, Math.abs(q)), 1); } });
+    F.forEach(f => { const q = T0 - f.t; if (q < 0) return; if (q < .42) { const k = q / .42; c.fillStyle = `hsl(${f.hue} 100% 80%)`; for (let i = 0; i < 7; i++) { c.globalAlpha = 1 - i / 7; Art.disc(c, f.x, lerp(h + 10, f.y, Math.min(1, 1 - Math.pow(1 - k, 2) - i * .012)), 3.2 - i * .35, c.fillStyle); } c.globalAlpha = 1; return; } const k = (q - .42) / 1.25; if (k > 1) return; if (!f.b) { f.b = 1; Suono('botto'); } const e = 1 - Math.pow(1 - k, 3); c.save(); c.globalCompositeOperation = 'lighter'; f.L.forEach(([a, v, hh], i) => { const r = f.R * v * e, x = f.x + Math.cos(a) * r, y = f.y + Math.sin(a) * r + 70 * k * k; c.globalAlpha = Math.max(0, 1 - k) * (i % 3 ? 1 : .6 + .4 * Math.sin(q * 40 + i)); c.strokeStyle = `hsl(${f.hue + hh} 100% ${70 - k * 20}%)`; c.lineWidth = 3.2 * (1 - k) + .6; c.lineCap = 'round'; c.beginPath(); c.moveTo(f.x + Math.cos(a) * r * .82, f.y + Math.sin(a) * r * .82 + 62 * k * k); c.lineTo(x, y); c.stroke(); }); c.globalAlpha = Math.max(0, .5 - k * 2); Art.disc(c, f.x, f.y, f.R * .8, Art.rad(c, f.x, f.y, f.R * .8, `hsla(${f.hue},100%,85%,.9)`, 'rgba(255,255,255,0)')); c.restore(); });
+    if (T0 > 3.6) cv.remove(); else requestAnimationFrame(giro);
   })();
 }
 /* numero che sale */
@@ -161,20 +171,21 @@ function legaOpz(host, O, ch = () => { }) {
 }
 const levaO = (O, k, t, s = '') => `<div class="opz"><span>${t}${s ? `<small>${s}</small>` : ''}</span><button class="leva" role="switch" data-leva="${k}" aria-checked="${!!O[k]}" aria-label="${esc(t)}"></button></div>`;
 const VOLTI = ['pomodoro', 'fungo', 'bocconcino', 'peperonata', 'olivona', 'ananas', 'salame', 'basilico', 'uovo', 'impasto', 'fetta', 'peperoncino'];
-const volto = (i, m = 'ciao') => VOLTI[i % VOLTI.length] + '-' + m;
+/* il primo giocatore ha il personaggio scelto nel guardaroba */
+const facce = () => { const a = Dati.d.avatar; return [a, ...VOLTI.filter(v => v !== a)]; };
+const volto = (i, m = 'ciao') => { const F = facce(); return F[i % F.length] + '-' + m; };
 function nomiGiocatori(n) {
   const visti = {}; return Dati.d.nomi.slice(0, n || 99).map((n, i) => { n = n.trim() || (i === 0 && Dati.d.nome.trim()) || T('Giocatore {n}', { n: i + 1 }); const k = n.toLowerCase(); visti[k] = (visti[k] || 0) + 1; return visti[k] > 1 ? n + ' ' + visti[k] : n; });
 }
 function editorGiocatori(host, { min = 2, max = 16, fissi = 0, cambia = () => { } } = {}) {
   const D = Dati.d; while (D.nomi.length < min) D.nomi.push(''); const box = document.createElement('div'); box.className = 'pannello'; host.append(box);
-  const disegna = fuoco => {
-    box.innerHTML = `<h3>${T('Giocatori')}</h3><div class="gioc">${D.nomi.slice(0, fissi || max).map((n, i) => `<div>${Art.tag(volto(i), 44)}<input id="gioc-${i}" data-n="${i}" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="next" value="${esc(n)}" placeholder="${esc(i === 0 && D.nome ? D.nome : T('Giocatore {n}', { n: i + 1 }))}" aria-label="${T('Nome del giocatore {n}', { n: i + 1 })}">${!fissi && D.nomi.length > min ? `<button class="via" data-x="${i}" aria-label="${T('Togli il giocatore {n}', { n: i + 1 })}">${IC.x}</button>` : '<span></span>'}</div>`).join('')}</div>
-    ${fissi ? '' : `<button class="btn giallo basso" data-piu ${D.nomi.length >= max ? 'disabled' : ''}>${T('Aggiungi giocatore')}</button>`}`;
+  const disegna = (fuoco, nato) => {
+    const L = D.nomi.slice(0, fissi || max); box.innerHTML = `<div class="capos"><h3>${T('Giocatori')}</h3>${fissi ? '' : `<em>${L.length}</em>`}</div><div class="gioc ${L.length === 2 && fissi ? 'due' : ''}">${L.map((n, i) => `<div class="${nato === i ? 'nato' : ''}">${faccia(i, 62)}<input id="gioc-${i}" data-n="${i}" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="next" value="${esc(n)}" placeholder="${esc(i === 0 && D.nome ? D.nome : T('Giocatore {n}', { n: i + 1 }))}" aria-label="${T('Nome del giocatore {n}', { n: i + 1 })}">${!fissi && D.nomi.length > min ? `<button class="via" data-x="${i}" aria-label="${T('Togli il giocatore {n}', { n: i + 1 })}">${IC.x}</button>` : ''}</div>`).join('')}${fissi || L.length >= max ? '' : `<button class="aggiungi" data-piu><i>+</i><span>${T('Aggiungi giocatore')}</span></button>`}</div>`;
     if (fuoco != null) $(`[data-n="${fuoco}"]`, box)?.focus(); cambia(Math.min(max, D.nomi.length));
   };
   box.addEventListener('input', e => { if (e.target.dataset.n) { D.nomi[e.target.dataset.n] = e.target.value; Dati.salva(); } });
   box.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.n) { const n = +e.target.dataset.n + 1, x = $(`[data-n="${n}"]`, box); x ? x.focus() : e.target.blur(); } });
-  box.addEventListener('click', e => { const x = e.target.closest('[data-x]'); if (x) { D.nomi.splice(+x.dataset.x, 1); Suono('tap'); Dati.salva(); disegna(); } else if (e.target.closest('[data-piu]')) { D.nomi.push(''); Suono('pop'); Dati.salva(); disegna(D.nomi.length - 1); } });
+  box.addEventListener('click', e => { const x = e.target.closest('[data-x]'); if (x) { D.nomi.splice(+x.dataset.x, 1); Suono('tap'); Dati.salva(); disegna(); } else if (e.target.closest('[data-piu]')) { D.nomi.push(''); Suono('pop'); Dati.salva(); disegna(D.nomi.length - 1, D.nomi.length - 1); } });
   disegna(); return box;
 }
 
