@@ -1,0 +1,11 @@
+# Pizzaura Games
+
+23 giochi a tema pizza, da soli o in gruppo con un solo telefono. In italiano, inglese e spagnolo.
+
+## [Scarica l'app per Android](https://raw.githubusercontent.com/tengenuzui778ds-ops/pizzaura-games/main/pizzaura-games.apk)
+
+1. Apri il file appena scaricato.
+2. Se Android lo chiede, consenti l'installazione da questa origine.
+3. Tocca **Installa**.
+
+A ogni avvio l'app controlla se c'è una versione nuova e la installa da sola.
