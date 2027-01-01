@@ -29,8 +29,8 @@ const oggi = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1
 const impronta = s => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let g = 0; g < 900; g++) for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i) + g; a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); a ^= b >>> 13; b ^= a >>> 16; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
 const Dati = (() => {
   const KEY = 'pizzaura-v1', VT = { margherita: 'piazza', napoli: 'golfo', pesto: 'orto', fragola: 'dolce' }; // sfondi della versione 2.0
-  const base = () => ({ v: 1, ts: 0, azz: 0, nome: '', avatar: 'fetta', aura: 0, giocate: {}, record: {}, traguardi: {}, suono: true, vibra: true, calmo: false, lingua: '', tema: 'piazza', rise: null, nomi: ['', '', '', ''], ultimo: '', fuoco: { g: '', n: 0 }, mis: { g: '', p: {}, f: {} }, imp: { indizio: true, max: 1, sorpresa: true, cat: ['pizza'], mie: '', usate: [] }, opz: {}, s2048: null });
-  const unisci = ({ look, ...s }) => ({ ...base(), ...s, tema: VT[s.tema] || s.tema || 'piazza', imp: { ...base().imp, ...s.imp }, mis: { ...base().mis, ...s.mis }, fuoco: { ...base().fuoco, ...s.fuoco }, opz: { ...(s.opz || {}) } });
+  const base = () => ({ v: 1, ts: 0, azz: 0, nome: '', avatar: 'fetta', aura: 0, giocate: {}, record: {}, traguardi: {}, suono: true, vibra: true, calmo: false, lingua: '', tema: 'piazza', rise: null, nomi: ['', '', '', ''], ultimo: '', fuoco: { g: '', n: 0, max: 0, p: '' }, musica: true, volMusica: 55, muto: false, cornice: '', mis: { g: '', p: {}, f: {} }, imp: { indizio: true, max: 1, sorpresa: true, cat: ['pizza'], mie: '', usate: [] }, opz: {}, s2048: null });
+  const unisci = ({ look, ...s }) => ({ ...base(), ...s, tema: VT[s.tema] || s.tema || 'piazza', imp: { ...base().imp, ...s.imp }, mis: { ...base().mis, ...s.mis }, fuoco: { ...base().fuoco, ...s.fuoco, max: Math.max(s.fuoco?.max || 0, s.fuoco?.n || 0) }, musica: s.musica ?? s.suono !== false, opz: { ...(s.opz || {}) } });
   let d = base(), ref = null, timer = 0, occupato = false, sporco = false, mio = null; // mio = com'era il regno prima del codice
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) d = unisci(s); } catch (e) { }
   const regno = x => JSON.parse(JSON.stringify({ rise: x.rise || null })), daSalvare = () => mio ? { ...d, ...mio } : d;
@@ -43,7 +43,7 @@ const Dati = (() => {
     const nuovo = (r.ts || 0) > d.ts ? r : d, out = unisci(nuovo); out.aura = Math.max(d.aura, r.aura || 0); out.ts = Math.max(d.ts, r.ts || 0); const ra = d.rise, rb = r.rise, za = d.azzR || 0, zb = r.azzR || 0; out.azzR = Math.max(za, zb); out.rise = za !== zb ? (zb > za ? rb : ra) || null : ra && rb ? ((rb.visto || 0) > (ra.visto || 0) ? rb : ra) : ra || rb || null; out.giocate = {}; out.record = {};
     for (const k of new Set([...Object.keys(d.giocate), ...Object.keys(r.giocate || {})])) out.giocate[k] = Math.max(d.giocate[k] || 0, (r.giocate || {})[k] || 0);
     for (const k of new Set([...Object.keys(d.record), ...Object.keys(r.record || {})])) { const a = d.record[k], b = (r.record || {})[k], f = GIOCHI[k]?.basso ? Math.min : Math.max; out.record[k] = a == null ? b : b == null ? a : f(a, b); }
-    out.traguardi = { ...(r.traguardi || {}), ...d.traguardi }; if (mio) { mio = regno(out); out.rise = d.rise; } d = out;
+    { const a = d.fuoco, b = { n: 0, g: '', max: 0, p: '', ...r.fuoco }, q = a.g === b.g ? (a.n >= b.n ? a : b) : a.g > b.g ? a : b; out.fuoco = { ...q, max: Math.max(a.max || 0, b.max || 0, a.n, b.n), p: (a.p || '') > (b.p || '') ? a.p : b.p || '' }; } out.traguardi = { ...(r.traguardi || {}), ...d.traguardi }; if (mio) { mio = regno(out); out.rise = d.rise; } d = out;
   }
   const soloQui = r => { const s = JSON.parse(JSON.stringify(r)); s.nomi = d.nomi; s.imp = { ...(s.imp || {}), mie: d.imp.mie, usate: d.imp.usate }; if (d.opz.draft?.mie) { s.opz = s.opz || {}; s.opz.draft = { ...(s.opz.draft || d.opz.draft), mie: d.opz.draft.mie }; } return s; };
   async function online(poi) {
@@ -54,7 +54,7 @@ const Dati = (() => {
     } catch (e) { }
   }
   return {
-    get d() { return d; }, get tutto() { return !!mio; }, salva, online,
+    get d() { return d; }, get tutto() { return !!mio; }, salva, online, tieni: scrivi,
     /* codice in fondo al profilo: in Rise of Pizza tutto gratis e subito finché l'app resta aperta, senza salvare niente */
     codice(t) { if (impronta(t.trim().toLowerCase()) !== 'l0fx6q1bph7ab') return false; if (!mio) mio = regno(d); return true; },
     /* online: quello che si manda al server, senza i nomi degli amici e le parole scritte da voi, che restano qui */
@@ -105,14 +105,14 @@ function segnaMissioni(id, punti) {
   M.forEach((m, i) => { if (S.f[m.id]) return; const v = m.v === 'conta' ? S.k : m.v === 'diversi' ? S.d.length : m.g === id ? (m.v === 'max' ? Math.max(S.p[m.id] || 0, punti || 0) : 1) : S.p[m.id] || 0; S.p[m.id] = v; if (v >= m.n) { S.f[m.id] = 1; Dati.d.aura += 25; setTimeout(() => avviso(m.art, T('Missione compiuta: +25 aura')), 1500 + i * 500); } });
 }
 function accendiForno() { // giorni di fila
-  const F = Dati.d.fuoco, g = oggi(); if (F.g === g) return; const ieri = new Date(); ieri.setDate(ieri.getDate() - 1); F.n = F.g === oggi(ieri) ? F.n + 1 : 1; F.g = g;
+  const F = Dati.d.fuoco, g = oggi(); if (F.g === g) return; const ieri = new Date(); ieri.setDate(ieri.getDate() - 1); F.n = F.g === oggi(ieri) ? F.n + 1 : 1; F.g = g; F.max = Math.max(F.max || 0, F.n); Dati.tieni();
 }
 const giorniForno = () => { const F = Dati.d.fuoco, ieri = new Date(); ieri.setDate(ieri.getDate() - 1); return F.g === oggi() || F.g === oggi(ieri) ? F.n : 0; };
 
 /* ---------- suoni ---------- */
 const Suono = (() => {
   let ac = null, rum = null;
-  const sveglia = () => { if (!Dati.d.suono) return null; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume().catch(() => { }); } catch (e) { } return ac; };
+  const sveglia = () => { if (!Dati.d.suono || Dati.d.muto) return null; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume().catch(() => { }); } catch (e) { } return ac; };
   addEventListener('pointerdown', sveglia, { passive: true });
   function nota(f0, f1, dur, tipo = 'sine', vol = .18, quando = 0) {
     const a = sveglia(); if (!a) return; const t = a.currentTime + quando, o = a.createOscillator(), g = a.createGain(); o.type = tipo; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
@@ -129,7 +129,7 @@ const Suono = (() => {
     vinci: () => [523, 659, 784, 1047, 1319].forEach((f, i) => { nota(f, f, .22, 'triangle', .15, i * .09); nota(f * 2, f * 2, .18, 'sine', .04, i * .09); }), perdi: () => [392, 330, 262].forEach((f, i) => nota(f, f * .97, .24, 'triangle', .14, i * .14)), ala: () => soffio(.1, 500, 1100, .13), moneta: () => { nota(988, 988, .07, 'square', .06); nota(1319, 1319, .3, 'square', .06, .07); },
     pezzo: () => { nota(320, 180, .06, 'triangle', .3); soffio(.04, 1800, 900, .14); }, acqua: () => { soffio(.35, 1400, 300, .22); nota(500, 160, .22, 'sine', .1); }, martello: () => { nota(210, 90, .09, 'square', .16); soffio(.06, 1200, 400, .2); nota(210, 90, .09, 'square', .14, .16); soffio(.06, 1200, 400, .18, .16); }, scacco: () => { nota(740, 740, .1, 'triangle', .14); nota(554, 554, .2, 'triangle', .14, .1); }, carta: () => soffio(.12, 2600, 900, .14), livello: () => { [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => { nota(f, f, .3, 'triangle', .14, i * .075); nota(f * 1.5, f * 1.5, .4, 'sine', .05, .45 + i * .04); }); }, botto: () => { soffio(.45, 500, 90, .22); nota(160, 45, .3, 'sine', .16); }, vesti: () => { soffio(.14, 900, 2600, .14); nota(700, 1050, .1, 'triangle', .14, .06); }, chiuso: () => { nota(240, 200, .09, 'square', .07); nota(180, 160, .12, 'square', .07, .08); }, matita: () => soffio(.05, 3000, 2200, .06)
   };
-  return n => { if (Dati.d.suono && E[n]) try { E[n](); } catch (e) { } };
+  return n => { if (Dati.d.suono && !Dati.d.muto && E[n]) try { E[n](); } catch (e) { } };
 })();
 const vibra = p => { if (!Dati.d.vibra) return; try { if (window.PizzauraApp) window.PizzauraApp.vibra(Array.isArray(p) ? p.reduce((a, b, i) => i % 2 ? a : a + b, 0) : p); else navigator.vibrate && navigator.vibrate(p); } catch (e) { } };
 
