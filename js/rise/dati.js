@@ -135,7 +135,7 @@ const RP = {};
   }
   G.impara = () => { const n = []; G.abili().forEach(k => { if (!S.ab[k] && S.liv >= G.AB[k].lv) { S.ab[k] = 1; n.push(k); const i = S.sl.findIndex(x => !x); if (i >= 0) S.sl[i] = k; } }); return n; };
   G.carica = () => { S = Dati.d.rise && Dati.d.rise.imp ? Dati.d.rise : null; if (S) { S.cont = S.cont || {}; S.taglio = S.taglio || []; migra(); } return S; };
-  G.inizia = imp => { Dati.d.rise = S = nuovo(imp); Dati.salva(); };
+  G.inizia = imp => { Dati.d.rise = S = nuovo(imp); const r = Dati.d.doni; if (r) { for (const k in r) S.ris[k] = (S.ris[k] || 0) + r[k]; delete Dati.d.doni; } Dati.salva(); };
   G.salva = () => { if (S) { S.visto = ora(); Dati.salva(); } }; G.ascolta = f => { listen.add(f); return () => listen.delete(f); }; const avvisa = (ev, d) => listen.forEach(f => f(ev, d)); G.avvisa = avvisa;
   G.conta = (k, n = 1) => { S.cont[k] = (S.cont[k] || 0) + n; };
   G.tutto = () => Dati.tutto; // codice: tutto gratis e subito, senza salvare

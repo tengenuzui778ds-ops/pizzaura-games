@@ -1,0 +1,49 @@
+/* Pizzaura Games - online: salvataggi che seguono il giocatore e gestione con il codice.
+   Si gioca sempre anche senza rete: tutto sta sul telefono e va online appena si può. */
+const Rete = (() => {
+  const SERVER = window.PZ_SERVER || 'https://pizzaura-games.higgsfield.app', KEY = 'pizzaura-conto', TEL = 'pizzaura-telefono', ALFA = 'abcdefghijkmnpqrstuvwxyz23456789';
+  const leggi = (k, d) => { try { return { ...d, ...JSON.parse(localStorage.getItem(k) || '{}') }; } catch (e) { return { ...d }; } }, scrivi = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+  const caso = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => ALFA[b % ALFA.length]).join('');
+  let C = leggi(KEY, { id: '', k: '', base: 0, si: null, fatti: [] }), occupato = false, ancora = false, timer = 0, ultimo = 0, stato = '', g = null; // g = gettone di gestione, solo in memoria
+  const Telefono = { get d() { return leggi(TEL, {}); }, segna(k, v) { const d = leggi(TEL, {}); d[k] = v; scrivi(TEL, d); } }; // limiti che valgono per il telefono, qualunque profilo si usi
+  const linea = () => navigator.onLine !== false, serveRete = () => avviso('mappamondo', T('Devi essere online'));
+  async function chiedi(p, o, ms = 12000) { const a = new AbortController(), q = setTimeout(() => a.abort(), ms); try { const r = await fetch(SERVER + p, o === undefined ? { signal: a.signal, cache: 'no-store' } : { method: 'POST', body: JSON.stringify(o), signal: a.signal, cache: 'no-store', headers: { 'content-type': 'text/plain' } }); return { s: r.status, ...(await r.json()) }; } catch (e) { return { s: 0, e: 'rete' }; } finally { clearTimeout(q); } }
+  const conto = () => { if (!C.id) { C.id = caso(10); C.k = caso(24); C.base = 0; C.fatti = []; scrivi(KEY, C); } return C; };
+  /* una novità mandata da chi gestisce: si applica una volta sola */
+  function applica(o) {
+    if (C.fatti.includes(o.n)) return; if (o.tipo === 'azzera') { Dati.regno(null); avviso('impasto-zen', T('Il tuo regno di Rise of Pizza è stato azzerato')); if (qui === 'rise' || qui === 'profilo' || qui === 'home') mostra(qui === 'rise' ? 'home' : qui, null, 1); }
+    else if (o.tipo === 'dai') { const L = ['f', 'p', 'm', 'b', 's'].filter(k => +o.dati?.[k] > 0); Dati.dona(Object.fromEntries(L.map(k => [k, Math.floor(+o.dati[k])]))); if (L.length) { RP.avvisa?.('ris'); festa(40); Suono('moneta'); avviso(RP.RIS[L[0]][1], T('Regalo: {t}', { t: L.map(k => `+${RP.num(+o.dati[k])} ${T(RP.RIS[k][0])}`).join(', ') })); } }
+    C.fatti.push(o.n); scrivi(KEY, C);
+  }
+  async function sincronizza() {
+    if (!C.si || !linea()) { metti(C.si ? 'offline' : ''); return; } if (occupato) { ancora = true; return; } occupato = true; clearTimeout(timer); timer = 0; metti('invio'); conto(); let fine = 'errore';
+    for (let giro = 0; giro < 5; giro++) {
+      const dati = Dati.esporta(), r = await chiedi('/api/salva', { id: C.id, k: C.k, base: C.base, fatti: C.fatti, ver: VERSIONE, dati }); if (r.s === 0) { fine = 'offline'; break; } if (r.s === 403 || r.s === 400 && r.e === 'chiave') { C.id = ''; conto(); continue; } if (r.s !== 200) break;
+      if (r.ordini?.length) { r.ordini.forEach(applica); continue; } if (r.conflitto) { Dati.importa(r.dati); C.base = r.ts; scrivi(KEY, C); ridisegna(); continue; } C.base = r.ts; C.fatti = []; scrivi(KEY, C); fine = 'ok'; break;
+    }
+    ultimo = Date.now(); occupato = false; metti(fine); if (ancora) { ancora = false; programma(20000); }
+  }
+  const ridisegna = () => { if (!qui.startsWith('gioco-') && qui !== 'rise' && document.activeElement?.tagName !== 'INPUT') mostra(qui, null, 1); };
+  function programma(ms = 12000) { if (!C.si || timer) return; timer = setTimeout(() => { timer = 0; sincronizza(); }, Math.max(ms, 15000 - (Date.now() - ultimo))); }
+  function metti(s) { stato = s; const e = $('#stato-rete'); if (e) e.innerHTML = frase(); }
+  const frase = () => C.si === false ? T('Salvataggio online spento: i progressi restano solo su questo telefono.') : { ok: T('Tutto salvato online.'), invio: T('Sto salvando online...'), offline: T('Sei offline: puoi giocare lo stesso. I progressi restano sul telefono e vanno online appena torna la rete.'), errore: T('Il salvataggio online non risponde: riprovo tra poco. Sul telefono è tutto salvato.') }[stato] || T('I progressi si salvano sul telefono e, quando c\'è rete, anche online.');
+  addEventListener('online', () => { metti('invio'); sincronizza(); }); addEventListener('offline', () => metti('offline')); document.addEventListener('visibilitychange', () => { if (document.hidden && timer) sincronizza(); });
+
+  /* la prima volta si chiede, dicendo che cosa viene salvato e chi lo vede */
+  async function avvia() {
+    if (C.si === false) return; if (C.si) return sincronizza(); if (!linea() || (await chiedi('/api/ciao', undefined, 6000)).s !== 200 || qui.startsWith('gioco-') || qui === 'rise' || $('#foglio')) return;
+    foglio(`<div class="centro">${Art.tag('mappamondo', 92, 'galleggia')}</div><h2>${T('Salvare anche online?')}</h2><p>${T('Nome scelto nell\'app, punti e progressi vanno online, così non li perdi. Chi gestisce il gioco può vederli.')}</p>`, [{ t: T('Va bene'), f: () => { C.si = true; scrivi(KEY, C); sincronizza(); } }, { t: T('Solo su questo telefono'), c: 'chiaro', f: () => { C.si = false; scrivi(KEY, C); } }]);
+  }
+  /* codice per riprendere i progressi su un altro telefono */
+  const mostraCodice = () => { conto(); return C.id + '-' + C.k.match(/.{1,6}/g).join('-'); };
+  async function riprendi(t) {
+    const p = t.toLowerCase().replace(/[^a-z0-9]/g, ''), id = p.slice(0, 10), k = p.slice(10); if (p.length !== 34) return 'codice'; if (!linea()) return 'rete'; const r = await chiedi('/api/leggi', { id, k }); if (r.s === 0) return 'rete'; if (r.s !== 200) return 'codice';
+    C = { id, k, base: r.ts, si: true, fatti: [] }; scrivi(KEY, C); Dati.sostituisci(r.dati); metti('ok'); return '';
+  }
+  async function interruttore(si) { C.si = si; scrivi(KEY, C); if (si) return sincronizza(); metti(''); if (C.id && linea()) { const r = await chiedi('/api/elimina', { id: C.id, k: C.k }); if (r.ok) { C.id = ''; C.k = ''; C.base = 0; scrivi(KEY, C); } } }
+  return {
+    SERVER, Telefono, chiedi, linea, serveRete, avvia, sincronizza, cambiato: () => programma(), frase, riprendi, interruttore, mostraCodice, get si() { return C.si; }, get id() { return C.id; },
+    /* gestione: il codice lo controlla solo il server */
+    get gestore() { return !!g; }, async entraGestore(codice) { const r = await chiedi('/api/admin/entra', { codice }); if (r.ok) g = r.g; return r.ok ? '' : r.e || 'rete'; }, async gestisci(az, o = {}) { const r = await chiedi('/api/admin/' + az, { g, ...o }); if (r.e === 'sessione') g = null; return r; }
+  };
+})();

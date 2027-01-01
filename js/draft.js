@@ -1,5 +1,7 @@
 /* Pizzaura Games - draft all'asta */
-const DRAFT = { poteri: { n: 'Superpoteri', art: 'bomba', im: ['bomba', 'corona', 'peperoncino-wow', 'cappello', 'bocconcino-wow', 'basilico-wow'] }, condimenti: { n: 'Condimenti', art: 'salame', im: ['mozzarella', 'salame', 'fungo', 'prosciutto', 'patatina', 'bocconcino', 'ananas', 'gorgonzola', 'oliva', 'tonno', 'cipolla', 'basilico', 'salsiccia', 'uovo', 'rucola', 'wurstel', 'acciuga', 'peperone', 'cappero', 'salsiccia', 'pomodorino', 'olivona', 'mais', 'melanzana', 'mozzarella'] }, cibi: { n: 'Piatti preferiti', art: 'uovo', im: ['cappello', 'fetta', 'farina', 'mattarello', 'uovo'] }, vacanze: { n: 'Viaggi', art: 'mappamondo', im: ['mappamondo', 'ananas-ciao', 'corona', 'bocconcino-zen'] }, animali: { n: 'Animali da difesa', art: 'acciuga', im: ['peperoncino-wow', 'salame-wow', 'olivona-wow', 'acciuga'] }, isola: { n: 'Isola deserta', art: 'ananas', im: ['ananas-wow', 'mappamondo', 'cartone', 'farina'] }, rapina: { n: 'Banda della rapina', art: 'fedora', im: ['fedora', 'moneta', 'olivona-wow', 'martelletto'] }, sogni: { n: 'Vita da sogno', art: 'moneta', im: ['moneta', 'corona', 'trofeo', 'ciak'] } };
+const DRAFT = { poteri: { n: 'Superpoteri', art: 'em:poteri:0', im: [] }, condimenti: { n: 'Condimenti', art: 'salame', im: ['mozzarella', 'salame', 'fungo', 'prosciutto', 'patatina', 'bocconcino', 'ananas', 'gorgonzola', 'oliva', 'tonno', 'cipolla', 'basilico', 'salsiccia', 'uovo', 'rucola', 'wurstel', 'acciuga', 'peperone', 'cappero', 'salsiccia', 'pomodorino', 'olivona', 'mais', 'melanzana', 'mozzarella'] }, cibi: { n: 'Piatti preferiti', art: 'em:cibi:3', im: [] }, vacanze: { n: 'Viaggi', art: 'em:vacanze:2', im: [] }, animali: { n: 'Animali da difesa', art: 'em:animali:1', im: [] }, isola: { n: 'Isola deserta', art: 'em:isola:9', im: [] }, rapina: { n: 'Banda della rapina', art: 'em:rapina:9', im: [] }, sogni: { n: 'Vita da sogno', art: 'em:sogni:7', im: [] } };
+/* la figura di una carta: la sua emoji, o l'ingrediente vero per i condimenti */
+const figuraCarta = (k, i, v) => v in EMO.EX ? 'em:altro:' + EMO.EX[v] : EMO.ha(k, i) ? `em:${k}:${i}` : DRAFT[k].im[i % DRAFT[k].im.length] || 'corona';
 /* voto segreto a giro: ognuno tocca una scelta, poi il telefono passa */
 function votoSegreto(host, nomi, { domanda, scelte, poi, classe = '' }) {
   const V = []; let i = 0; const giro = () => {
@@ -20,7 +22,7 @@ GIOCHI.draft = {
       });
     }
     function parti() {
-      const nomi = nomiGiocatori(8), B = []; O.cat.forEach(k => { const L = k === 'mie' ? O.mie.split('\n').map(x => x.trim()).filter(Boolean) : voci(banca().draft[k] || ''); L.forEach((v, i) => B.push({ v, k, a: k === 'mie' ? pick(['corona', 'trofeo', 'moneta']) : DRAFT[k].im[i % DRAFT[k].im.length] })); });
+      const nomi = nomiGiocatori(8), B = []; O.cat.forEach(k => { const L = k === 'mie' ? O.mie.split('\n').map(x => x.trim()).filter(Boolean) : voci(banca().draft[k] || ''); L.forEach((v, i) => B.push({ v, k, a: k === 'mie' ? pick(['corona', 'trofeo', 'moneta']) : figuraCarta(k, i, v) })); });
       const serve = nomi.length * O.slot; if (B.length < serve) { avviso('impasto', T('Servono almeno {n} carte: aggiungi una categoria', { n: serve })); return false; } api.corso(true); api.titolo(''); asta(nomi, shuffle(B));
     }
     function asta(nomi, mazzo) {

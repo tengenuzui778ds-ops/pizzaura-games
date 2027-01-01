@@ -15,7 +15,7 @@ const Art = (() => {
     if (k === 'r') return 'r' + id; if (k === 'tema') return 'sf_' + id; if (k === 'mini') return 'sm_' + id;
     if (VOLTO.test(k)) return 'v_' + k; if (['piatto', 'legno', 'sugo', 'nube', 'logo', 'aura1'].includes(k) || /^n[2-5s]$/.test(k)) return k; return 's_' + k;
   };
-  const src = n => BASE + file(n) + '.webp';
+  const src = n => n.startsWith('em:') ? EMO.uri(n) : BASE + file(n) + '.webp'; // em: = emoji disegnate (emoji.js)
   /* ---------- caricamento ---------- */
   const IM = new Map(), CA = new Map();
   function img(n) { const f = file(n); let i = IM.get(f); if (!i) { i = new Image(); i.decoding = 'async'; i.src = BASE + f + '.webp'; IM.set(f, i); } return i; }

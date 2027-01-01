@@ -36,15 +36,16 @@ const Dati = (() => {
   const regno = x => JSON.parse(JSON.stringify({ rise: x.rise || null })), daSalvare = () => mio ? { ...d, ...mio } : d;
   const scrivi = () => { try { localStorage.setItem(KEY, JSON.stringify(daSalvare())); } catch (e) { } };
   async function invia() { if (!ref) return; if (occupato) { sporco = true; return; } occupato = true; sporco = false; try { await ref.set(JSON.parse(JSON.stringify(daSalvare()))); } catch (e) { } occupato = false; if (sporco) invia(); }
-  function salva() { d.ts = Date.now(); scrivi(); clearTimeout(timer); timer = setTimeout(invia, 2500); }
+  function salva() { d.ts = Date.now(); scrivi(); clearTimeout(timer); timer = setTimeout(invia, 2500); Rete.cambiato(); }
   function fondi(r) { // unisce il profilo salvato online con quello del telefono
     if (!r || r.v !== 1) return;
     if ((r.azz || 0) !== (d.azz || 0)) { if ((r.azz || 0) > (d.azz || 0)) d = unisci(r); return; }
-    const nuovo = (r.ts || 0) > d.ts ? r : d, out = unisci(nuovo); out.aura = Math.max(d.aura, r.aura || 0); out.ts = Math.max(d.ts, r.ts || 0); const ra = d.rise, rb = r.rise; out.rise = ra && rb ? ((rb.visto || 0) > (ra.visto || 0) ? rb : ra) : ra || rb || null; out.giocate = {}; out.record = {};
+    const nuovo = (r.ts || 0) > d.ts ? r : d, out = unisci(nuovo); out.aura = Math.max(d.aura, r.aura || 0); out.ts = Math.max(d.ts, r.ts || 0); const ra = d.rise, rb = r.rise, za = d.azzR || 0, zb = r.azzR || 0; out.azzR = Math.max(za, zb); out.rise = za !== zb ? (zb > za ? rb : ra) || null : ra && rb ? ((rb.visto || 0) > (ra.visto || 0) ? rb : ra) : ra || rb || null; out.giocate = {}; out.record = {};
     for (const k of new Set([...Object.keys(d.giocate), ...Object.keys(r.giocate || {})])) out.giocate[k] = Math.max(d.giocate[k] || 0, (r.giocate || {})[k] || 0);
     for (const k of new Set([...Object.keys(d.record), ...Object.keys(r.record || {})])) { const a = d.record[k], b = (r.record || {})[k], f = GIOCHI[k]?.basso ? Math.min : Math.max; out.record[k] = a == null ? b : b == null ? a : f(a, b); }
     out.traguardi = { ...(r.traguardi || {}), ...d.traguardi }; if (mio) { mio = regno(out); out.rise = d.rise; } d = out;
   }
+  const soloQui = r => { const s = JSON.parse(JSON.stringify(r)); s.nomi = d.nomi; s.imp = { ...(s.imp || {}), mie: d.imp.mie, usate: d.imp.usate }; if (d.opz.draft?.mie) { s.opz = s.opz || {}; s.opz.draft = { ...(s.opz.draft || d.opz.draft), mie: d.opz.draft.mie }; } return s; };
   async function online(poi) {
     try {
       const cl = window.claude; if (!cl || !cl.use) return; const [db, user] = await Promise.all([cl.use('db'), cl.use('user')]); if (!db || !user) return; const id = await user.id(); if (!id) return;
@@ -56,6 +57,11 @@ const Dati = (() => {
     get d() { return d; }, get tutto() { return !!mio; }, salva, online,
     /* codice in fondo al profilo: in Rise of Pizza tutto gratis e subito finché l'app resta aperta, senza salvare niente */
     codice(t) { if (impronta(t.trim().toLowerCase()) !== 'l0fx6q1bph7ab') return false; if (!mio) mio = regno(d); return true; },
+    /* online: quello che si manda al server, senza i nomi degli amici e le parole scritte da voi, che restano qui */
+    esporta() { const { nomi, ...s } = JSON.parse(JSON.stringify(daSalvare())); if (s.imp) { delete s.imp.mie; delete s.imp.usate; } if (s.opz?.draft) delete s.opz.draft.mie; return s; },
+    importa(r) { fondi(soloQui(r)); scrivi(); RP.carica(); }, sostituisci(r) { mio = null; d = unisci(soloQui(r)); scrivi(); RP.carica(); },
+    regno(r) { d.azzR = Date.now(); d.rise = r; if (mio) mio.rise = r; RP.carica(); salva(); },
+    dona(o) { const R = mio ? mio.rise : d.rise, v = R ? R.ris : d.doni = d.doni || {}; for (const k in o) v[k] = (v[k] || 0) + o[k]; if (mio && d.rise) for (const k in o) d.rise.ris[k] += o[k]; salva(); },
     azzera() { const l = d.lingua, n = base(); n.azz = Date.now(); n.lingua = l; mio = null; d = n; salva(); }
   };
 })();
@@ -141,6 +147,7 @@ function avviso(art, testo) {
 }
 function stella(c, x, y, r, rot, col) { c.save(); c.translate(x, y); c.rotate(rot); c.beginPath(); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU - Math.PI / 2, k = i % 2 ? r * .46 : r; c.lineTo(Math.cos(a) * k, Math.sin(a) * k); } c.closePath(); c.fillStyle = col; c.fill(); c.restore(); }
 function festa(n = 54, tipo = 'misto') {
+  if (tipo === 'misto' && qui === 'rise') tipo = 'fuochi'; // nel regno non cadono ingredienti: fuochi d'artificio
   if (CALMO()) return; $('#festa')?.remove(); const cv = document.createElement('canvas'); cv.id = 'festa'; document.body.append(cv); const w = innerWidth, h = innerHeight, c = cv.getContext('2d'); cv.width = w * Art.DPR; cv.height = h * Art.DPR;
   const ORO = ['#ffd84a', '#fff3b8', '#ffb31c', '#ff8fb0', '#8fe0ff'], fu = tipo === 'fuochi', P = Array.from({ length: fu ? 0 : n }, (_, i) => { const sx = i % 2 ? -1 : 1; return { k: tipo === 'misto' ? pick(Art.GIRI) : tipo, x: sx > 0 ? -20 : w + 20, y: h * (.55 + Math.random() * .25), vx: sx * (160 + Math.random() * 620), vy: -560 - Math.random() * 720, g: Math.random(), vg: .6 + Math.random() * 1.6, r: Math.random() * 6, vr: (Math.random() - .5) * 5, s: 30 + Math.random() * 34, a: Math.random() * .35, col: pick(ORO) }; });
   const F = fu ? Array.from({ length: Math.max(5, Math.round(n / 7)) }, (_, i) => { const hue = rnd(360), m = 34; return { x: w * (.14 + Math.random() * .72), y: h * (.12 + Math.random() * .38), t: i * .27, hue, R: 90 + Math.random() * 90, L: Array.from({ length: m }, (_, k) => [k / m * TAU + Math.random() * .1, .55 + Math.random() * .45, rnd(40)]) }; }) : []; let t0 = 0, last = 0;

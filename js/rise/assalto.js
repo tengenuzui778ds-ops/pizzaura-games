@@ -81,7 +81,8 @@
       else if (scelta === 'rinf') { if (!rinf || rinf.usati) return; Object.entries(rinf.tr).forEach(([k, n]) => { for (let i = 0; i < n; i++) unita(k, x + (Math.random() - .5) * 1.6, y + (Math.random() - .5) * 1.6); }); rinf.usati = true; Suono('pop'); scelta = Object.keys(G.TR).find(k => mano[k] > 0) || 'eroe'; }
       else { if (!mano[scelta]) { const k = Object.keys(G.TR).find(k => mano[k] > 0); if (!k) return; scelta = k; } mano[scelta]--; unita(scelta, x, y); Suono('pop'); vibra(6); const [sx, sy] = iso(x, y); fx.sbuffo(sx, sy, 5, '#f3e3c0', 60, 6); } if (!iniziato) { iniziato = true; G.conta('att'); } mazzo();
     }
-    const C = G.Camera(cv, { min: .42, max: 1.8, limiti: () => [-660, 20, 660, 800], tocca: schiera, lungo: schiera });
+    const BO = [1e9, 1e9, -1e9, -1e9, 90, 120]; parti.forEach(p => { const [a, b, w, h] = G.zollaR(p.x, p.y, p.n); BO[0] = Math.min(BO[0], a + 20); BO[1] = Math.min(BO[1], b); BO[2] = Math.max(BO[2], a + w - 20); BO[3] = Math.max(BO[3], b + h + 30); });
+    const C = G.Camera(cv, { min: .42, max: 1.8, bordi: () => BO, tocca: schiera, lungo: schiera });
     carte.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; const k = b.dataset.c; if (k === 'eroe' && eroe) { if (eroe.hp > 0 && sup <= 0) superE(); else if (eroe.hp > 0) Suono('no'); return; } Suono('tap'); scelta = k; mazzo(); });
     host.onclick = e => { if (e.target.closest('[data-vel]')) { vel = vel === 1 ? 2 : vel === 2 ? 4 : 1; $('[data-vel]', host).textContent = vel + 'x'; Suono('tap'); } else if (e.target.closest('[data-esci]')) { if (finito) return; Suono('tap'); if (!iniziato) return f.cambia(x => G.Mappa(host, x)); fine(); } };
     const annuncia = s => { const a = $('.rannun', host); a.textContent = s; a.classList.remove('su'); void a.offsetWidth; a.classList.add('su'); };
