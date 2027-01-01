@@ -44,6 +44,6 @@ const Rete = (() => {
   return {
     SERVER, Telefono, chiedi, linea, serveRete, avvia, sincronizza, cambiato: () => programma(), frase, riprendi, interruttore, mostraCodice, get si() { return C.si; }, get id() { return C.id; },
     /* gestione: il codice lo controlla solo il server */
-    get gestore() { return !!g; }, async entraGestore(codice) { const r = await chiedi('/api/admin/entra', { codice }); if (r.ok) g = r.g; return r.ok ? '' : r.e || 'rete'; }, async gestisci(az, o = {}) { const r = await chiedi('/api/admin/' + az, { g, ...o }); if (r.e === 'sessione') g = null; return r; }
+    get gestore() { return !!g; }, async entraGestore(codice, imposta) { const r = await chiedi('/api/admin/entra', { codice, ...(C.si && C.id ? { id: C.id, k: C.k } : {}), ...(imposta ? { imposta: 1 } : {}) }); if (r.ok) g = r.g; return r.ok ? '' : r.e || 'rete'; }, async gestisci(az, o = {}) { const r = await chiedi('/api/admin/' + az, { g, ...o }); if (r.e === 'sessione') g = null; return r; }
   };
 })();

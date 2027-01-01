@@ -89,7 +89,11 @@ boss¦bosses¦jefes
 Nessun regno¦No kingdom¦Sin reino
 adesso¦now¦ahora
 {t} fa¦{t} ago¦hace {t}
-La gestione non è ancora attiva sul server¦Management isn't active on the server yet¦La gestión aún no está activa en el servidor
+La gestione si attiva solo dal telefono del proprietario¦Only the owner's phone can turn on management¦La gestión solo se activa desde el móvil del dueño
+Il codice deve avere almeno 8 caratteri¦The code needs at least 8 characters¦El código debe tener al menos 8 caracteres
+Usare questo codice per la gestione?¦Use this code for management?¦¿Usar este código para la gestión?
+Lo scegli una volta sola, da questo telefono. Poi apre la gestione di Rise of Pizza su ogni telefono: non darlo a nessuno.¦You choose it once, from this phone. After that it opens Rise of Pizza management on any phone, so don't share it.¦Lo eliges una sola vez, desde este móvil. Después abre la gestión de Rise of Pizza en cualquier móvil: no se lo des a nadie.
+Usa questo codice¦Use this code¦Usar este código
 Troppi tentativi: riprova tra un quarto d'ora¦Too many tries: try again in fifteen minutes¦Demasiados intentos: prueba en un cuarto de hora
 Sessione finita: scrivi di nuovo il codice¦Session ended: type the code again¦Sesión terminada: escribe el código otra vez
 Per usare questo codice devi essere online¦You need to be online to use this code¦Para usar este código tienes que estar online
