@@ -29,11 +29,11 @@ const oggi = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1
 const impronta = s => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let g = 0; g < 900; g++) for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i) + g; a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); a ^= b >>> 13; b ^= a >>> 16; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
 const Dati = (() => {
   const KEY = 'pizzaura-v1', VT = { margherita: 'piazza', napoli: 'golfo', pesto: 'orto', fragola: 'dolce' }; // sfondi della versione 2.0
-  const base = () => ({ v: 1, ts: 0, azz: 0, nome: '', avatar: 'fetta', aura: 0, giocate: {}, record: {}, traguardi: {}, suono: true, vibra: true, calmo: false, lingua: '', tema: 'piazza', look: { cap: '', viso: '', cor: '', aura: '', cade: 'misto', festa: 'misto', tocco: '', tit: 't1', tasti: 'rosso', visto: 1 }, nomi: ['', '', '', ''], ultimo: '', fuoco: { g: '', n: 0 }, mis: { g: '', p: {}, f: {} }, imp: { indizio: true, max: 1, sorpresa: true, cat: ['pizza'], mie: '', usate: [] }, opz: {}, s2048: null });
-  const unisci = s => ({ ...base(), ...s, tema: VT[s.tema] || s.tema || 'piazza', look: { ...base().look, ...s.look }, imp: { ...base().imp, ...s.imp }, mis: { ...base().mis, ...s.mis }, fuoco: { ...base().fuoco, ...s.fuoco }, opz: { ...(s.opz || {}) } });
-  let d = base(), ref = null, timer = 0, occupato = false, sporco = false, mio = null; // mio = com'era vestito prima del codice
+  const base = () => ({ v: 1, ts: 0, azz: 0, nome: '', avatar: 'fetta', aura: 0, giocate: {}, record: {}, traguardi: {}, suono: true, vibra: true, calmo: false, lingua: '', tema: 'piazza', rise: null, nomi: ['', '', '', ''], ultimo: '', fuoco: { g: '', n: 0 }, mis: { g: '', p: {}, f: {} }, imp: { indizio: true, max: 1, sorpresa: true, cat: ['pizza'], mie: '', usate: [] }, opz: {}, s2048: null });
+  const unisci = ({ look, ...s }) => ({ ...base(), ...s, tema: VT[s.tema] || s.tema || 'piazza', imp: { ...base().imp, ...s.imp }, mis: { ...base().mis, ...s.mis }, fuoco: { ...base().fuoco, ...s.fuoco }, opz: { ...(s.opz || {}) } });
+  let d = base(), ref = null, timer = 0, occupato = false, sporco = false, mio = null; // mio = com'era il regno prima del codice
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) d = unisci(s); } catch (e) { }
-  const vestiti = x => JSON.parse(JSON.stringify({ avatar: x.avatar, tema: x.tema, look: x.look })), daSalvare = () => mio ? { ...d, ...mio } : d;
+  const regno = x => JSON.parse(JSON.stringify({ rise: x.rise || null })), daSalvare = () => mio ? { ...d, ...mio } : d;
   const scrivi = () => { try { localStorage.setItem(KEY, JSON.stringify(daSalvare())); } catch (e) { } };
   async function invia() { if (!ref) return; if (occupato) { sporco = true; return; } occupato = true; sporco = false; try { await ref.set(JSON.parse(JSON.stringify(daSalvare()))); } catch (e) { } occupato = false; if (sporco) invia(); }
   function salva() { d.ts = Date.now(); scrivi(); clearTimeout(timer); timer = setTimeout(invia, 2500); }
@@ -43,7 +43,7 @@ const Dati = (() => {
     const nuovo = (r.ts || 0) > d.ts ? r : d, out = unisci(nuovo); out.aura = Math.max(d.aura, r.aura || 0); out.ts = Math.max(d.ts, r.ts || 0); out.giocate = {}; out.record = {};
     for (const k of new Set([...Object.keys(d.giocate), ...Object.keys(r.giocate || {})])) out.giocate[k] = Math.max(d.giocate[k] || 0, (r.giocate || {})[k] || 0);
     for (const k of new Set([...Object.keys(d.record), ...Object.keys(r.record || {})])) { const a = d.record[k], b = (r.record || {})[k], f = GIOCHI[k]?.basso ? Math.min : Math.max; out.record[k] = a == null ? b : b == null ? a : f(a, b); }
-    out.traguardi = { ...(r.traguardi || {}), ...d.traguardi }; if (mio) { mio = vestiti(out); Object.assign(out, vestiti(d)); } d = out;
+    out.traguardi = { ...(r.traguardi || {}), ...d.traguardi }; if (mio) { mio = regno(out); out.rise = d.rise; } d = out;
   }
   async function online(poi) {
     try {
@@ -54,8 +54,8 @@ const Dati = (() => {
   }
   return {
     get d() { return d; }, get tutto() { return !!mio; }, salva, online,
-    /* codice in fondo al profilo: apre tutto il guardaroba finché l'app resta aperta, senza salvare niente */
-    codice(t) { if (impronta(t.trim().toLowerCase()) !== 'l0fx6q1bph7ab') return false; if (!mio) mio = vestiti(d); return true; },
+    /* codice in fondo al profilo: in Rise of Pizza tutto gratis e subito finché l'app resta aperta, senza salvare niente */
+    codice(t) { if (impronta(t.trim().toLowerCase()) !== 'l0fx6q1bph7ab') return false; if (!mio) mio = regno(d); return true; },
     azzera() { const l = d.lingua, n = base(); n.azz = Date.now(); n.lingua = l; mio = null; d = n; salva(); }
   };
 })();
@@ -140,7 +140,7 @@ function avviso(art, testo) {
   $('#avviso')?.remove(); clearTimeout(tAvv); const a = document.createElement('div'); a.id = 'avviso'; a.setAttribute('role', 'status'); a.innerHTML = Art.tag(art, 42) + `<span>${esc(testo)}</span>`; document.body.append(a); tAvv = setTimeout(() => { a.classList.add('via'); setTimeout(() => a.remove(), 300); }, 2500);
 }
 function stella(c, x, y, r, rot, col) { c.save(); c.translate(x, y); c.rotate(rot); c.beginPath(); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU - Math.PI / 2, k = i % 2 ? r * .46 : r; c.lineTo(Math.cos(a) * k, Math.sin(a) * k); } c.closePath(); c.fillStyle = col; c.fill(); c.restore(); }
-function festa(n = 54, tipo = Dati.d.look.festa) { // coriandoli scelti nel guardaroba
+function festa(n = 54, tipo = 'misto') {
   if (CALMO()) return; $('#festa')?.remove(); const cv = document.createElement('canvas'); cv.id = 'festa'; document.body.append(cv); const w = innerWidth, h = innerHeight, c = cv.getContext('2d'); cv.width = w * Art.DPR; cv.height = h * Art.DPR;
   const ORO = ['#ffd84a', '#fff3b8', '#ffb31c', '#ff8fb0', '#8fe0ff'], fu = tipo === 'fuochi', P = Array.from({ length: fu ? 0 : n }, (_, i) => { const sx = i % 2 ? -1 : 1; return { k: tipo === 'misto' ? pick(Art.GIRI) : tipo, x: sx > 0 ? -20 : w + 20, y: h * (.55 + Math.random() * .25), vx: sx * (160 + Math.random() * 620), vy: -560 - Math.random() * 720, g: Math.random(), vg: .6 + Math.random() * 1.6, r: Math.random() * 6, vr: (Math.random() - .5) * 5, s: 30 + Math.random() * 34, a: Math.random() * .35, col: pick(ORO) }; });
   const F = fu ? Array.from({ length: Math.max(5, Math.round(n / 7)) }, (_, i) => { const hue = rnd(360), m = 34; return { x: w * (.14 + Math.random() * .72), y: h * (.12 + Math.random() * .38), t: i * .27, hue, R: 90 + Math.random() * 90, L: Array.from({ length: m }, (_, k) => [k / m * TAU + Math.random() * .1, .55 + Math.random() * .45, rnd(40)]) }; }) : []; let t0 = 0, last = 0;
@@ -171,7 +171,7 @@ function legaOpz(host, O, ch = () => { }) {
 }
 const levaO = (O, k, t, s = '') => `<div class="opz"><span>${t}${s ? `<small>${s}</small>` : ''}</span><button class="leva" role="switch" data-leva="${k}" aria-checked="${!!O[k]}" aria-label="${esc(t)}"></button></div>`;
 const VOLTI = ['pomodoro', 'fungo', 'bocconcino', 'peperonata', 'olivona', 'ananas', 'salame', 'basilico', 'uovo', 'impasto', 'fetta', 'peperoncino'];
-/* il primo giocatore ha il personaggio scelto nel guardaroba */
+/* il primo giocatore ha l'ingrediente scelto nel profilo */
 const facce = () => { const a = Dati.d.avatar; return [a, ...VOLTI.filter(v => v !== a)]; };
 const volto = (i, m = 'ciao') => { const F = facce(); return F[i % F.length] + '-' + m; };
 function nomiGiocatori(n) {

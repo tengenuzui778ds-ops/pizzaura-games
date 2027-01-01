@@ -1,6 +1,6 @@
 # Pizzaura Games
 
-26 giochi a tema pizza, da soli o in gruppo con un solo telefono. In italiano, inglese e spagnolo.
+26 giochi a tema pizza, da soli o in gruppo con un solo telefono, più **Rise of Pizza**: scegli un impero tra sette gusti, costruisci il regno, attacca le isole e sfida otto boss. In italiano, inglese e spagnolo.
 
 ## [Scarica l'app per Android](https://raw.githubusercontent.com/tengenuzui778ds-ops/pizzaura-games/main/pizzaura-games.apk)
 

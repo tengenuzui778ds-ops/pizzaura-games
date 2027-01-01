@@ -11,7 +11,7 @@ function prepara(campo, api, g, { min, max, fissi, prima = '', extra = '', lega,
   $('[data-via]', campo).onclick = () => { api.menu(false); if (via() !== false) { Suono('pop'); vibra(15); } else api.menu(true); };
 }
 const vincitore = i => `<div class="vincitore">${i ? faccia(i, 118, 'wow', 'rimbalza') : Io(118, 'wow', { nudo: 1, look: { cap: '' }, cls: 'rimbalza' })}<img class="cor" src="${Art.src('corona')}" alt=""></div>`;
-const finaleGruppo = (html, ancora, impostazioni) => foglio(`<div class="centro">${html}<span class="auraplus">+30 aura</span>${usaPremi()}</div>`, [{ t: T('Rivincita'), f: ancora }, { t: T('Cambia impostazioni'), c: 'chiaro', f: impostazioni }]);
+const finaleGruppo = (html, ancora, impostazioni) => foglio(`<div class="centro">${html}<span class="auraplus">+30 aura</span>${usaLivello()}</div>`, [{ t: T('Rivincita'), f: ancora }, { t: T('Cambia impostazioni'), c: 'chiaro', f: impostazioni }]);
 
 /* pizza sul piatto che si alza col dito, con la mozzarella che fila */
 function Alzata(host, { gusto, nome, scritta, ferma = false, alto = .56, quota = .56, aperta = () => { } }) {
@@ -137,7 +137,7 @@ GIOCHI.impostor = {
     }
     function fine() {
       const s = S(), piu = s.imp.length > 1; api.segna(''); api.corso(false); if (!s.dato) { s.dato = 1; api.premia(30); }
-      base(`<div class="prep fine"><h1 class="domanda">${s.esito === 'innocenti' ? T('Vincono gli innocenti') : s.esito === 'impostor' ? (piu ? T('Vincono gli impostori') : T("Vince l'impostore")) : T('Carte scoperte')}</h1><div class="svela"><div class="sosp">${s.imp.map(i => `<div>${faccia(i, 84, s.esito === 'impostor' ? 'ciao' : 'ko')}<b>${esc(s.nomi[i])}</b></div>`).join('')}</div><p>${piu ? T('Erano gli impostori') : T("Era l'impostore")}</p></div><div class="pannello parolona"><span>${T('La parola era')}</span><b>${esc(s.parola)}</b><small>${esc(s.cat)}${s.indizio ? `, ${T('indizio')}: ${esc(s.ind)}` : ''}</small></div><span class="auraplus" style="justify-self:center;color:#35100c">+30 aura</span>${usaPremi()}</div><div class="piede pila"><button class="btn giallo" data-a>${T('Altra partita')}</button><button class="btn vino" data-im>${T('Cambia impostazioni')}</button></div>`); if (s.esito === 'innocenti') festa();
+      base(`<div class="prep fine"><h1 class="domanda">${s.esito === 'innocenti' ? T('Vincono gli innocenti') : s.esito === 'impostor' ? (piu ? T('Vincono gli impostori') : T("Vince l'impostore")) : T('Carte scoperte')}</h1><div class="svela"><div class="sosp">${s.imp.map(i => `<div>${faccia(i, 84, s.esito === 'impostor' ? 'ciao' : 'ko')}<b>${esc(s.nomi[i])}</b></div>`).join('')}</div><p>${piu ? T('Erano gli impostori') : T("Era l'impostore")}</p></div><div class="pannello parolona"><span>${T('La parola era')}</span><b>${esc(s.parola)}</b><small>${esc(s.cat)}${s.indizio ? `, ${T('indizio')}: ${esc(s.ind)}` : ''}</small></div><span class="auraplus" style="justify-self:center;color:#35100c">+30 aura</span>${usaLivello()}</div><div class="piede pila"><button class="btn giallo" data-a>${T('Altra partita')}</button><button class="btn vino" data-im>${T('Cambia impostazioni')}</button></div>`); if (s.esito === 'innocenti') festa();
       $('[data-a]').onclick = () => { Suono('pop'); nuova(); }; $('[data-im]').onclick = () => { Suono('tap'); impostazioni(); };
     }
     if (salvato && salvato.fase && salvato.nomi) { IMP = JSON.parse(JSON.stringify(salvato)); if (IMP.fase === 'verdetto') IMP.fase = 'voto'; api.corso(true); ({ passa, inizia, voto, fine })[IMP.fase]?.(); } else impostazioni();

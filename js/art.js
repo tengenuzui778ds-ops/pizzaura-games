@@ -12,7 +12,7 @@ const Art = (() => {
   const file = n => {
     const [k, id] = n.split(':');
     if (k === 'pizza') return 'p_' + id; if (k === 'copertina') return 'c_' + id; if (k === 'giro') return 't_' + id; if (k === 'scacchi') return 'x_' + id;
-    if (k === 'acc') return 'a_' + id; if (k === 'cornice') return 'k_' + id; if (k === 'tema') return 'sf_' + id; if (k === 'mini') return 'sm_' + id;
+    if (k === 'r') return 'r' + id; if (k === 'tema') return 'sf_' + id; if (k === 'mini') return 'sm_' + id;
     if (VOLTO.test(k)) return 'v_' + k; if (['piatto', 'legno', 'sugo', 'nube', 'logo', 'aura1'].includes(k) || /^n[2-5s]$/.test(k)) return k; return 's_' + k;
   };
   const src = n => BASE + file(n) + '.webp';

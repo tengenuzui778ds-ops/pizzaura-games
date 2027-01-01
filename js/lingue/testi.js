@@ -503,17 +503,12 @@ Africa¦Africa¦África
 America del Nord¦North America¦América del Norte
 America del Sud¦South America¦América del Sur
 Oceania¦Oceania¦Oceanía
-Stile¦Style¦Estilo
 Al livello {n} sblocchi¦At level {n} you unlock¦En el nivel {n} desbloqueas
-Ti mancano {n} aura¦{n} aura to go¦Te faltan {n} de aura
-Cambia look¦Change your look¦Cambiar de look
 Tutto sbloccato fino alla chiusura dell'app¦Everything unlocked until you close the app¦Todo desbloqueado hasta que cierres la app
 Hai un codice?¦Got a code?¦¿Tienes un código?
 Codice¦Code¦Código
 Usa¦Use¦Usar
-Perdi nome, punti aura, premi sbloccati, record e ingredienti della tua pizza. Non si può annullare.¦You lose your name, aura points, unlocked prizes, records and pizza toppings. This can't be undone.¦Pierdes nombre, puntos de aura, premios, récords e ingredientes de tu pizza. No se puede deshacer.
 Codice non valido¦That code doesn't work¦Código no válido
-Livello {n}: ci sono nuovi premi in Stile¦Level {n}: new prizes in Style¦Nivel {n}: hay premios nuevos en Estilo
 Tempo per disegnare¦Time to draw¦Tiempo para dibujar
 Scegli una parola, senza dirla a nessuno.¦Pick a word and don't tell anyone.¦Elige una palabra sin decírsela a nadie.
 Guarda il disegno e scrivi che cosa vedi.¦Look at the drawing and write what you see.¦Mira el dibujo y escribe lo que ves.
@@ -569,29 +564,13 @@ Question Pizzimpostor¦Question Pizzimpostor¦Question Pizzimpostor
 Risposte scritte, e una domanda che non torna¦Written answers, and one question that doesn't add up¦Respuestas escritas y una pregunta que no cuadra
 A turno scrivete di nascosto una risposta. L'impostore ha una domanda diversa e non lo sa. Poi si legge la domanda vera e si cerca la risposta che stona.¦Take turns secretly writing an answer. The impostor has a different question and doesn't know it. Then you read the real question and look for the answer that doesn't fit.¦Por turnos escribís en secreto una respuesta. El impostor tiene otra pregunta y no lo sabe. Luego se lee la pregunta real y se busca la respuesta que desentona.
 Livello {n}!¦Level {n}!¦¡Nivel {n}!
-Hai sbloccato¦You unlocked¦Has desbloqueado
 Personaggi¦Characters¦Personajes
-Cappelli¦Hats¦Sombreros
-Viso¦Face¦Cara
 Cornici¦Frames¦Marcos
-Aure¦Auras¦Auras
-Sfondi¦Backgrounds¦Fondos
 Pioggia¦Rain¦Lluvia
-Coriandoli¦Confetti¦Confeti
-Tocco¦Touch¦Toque
-Pulsanti¦Buttons¦Botones
-Titoli¦Titles¦Títulos
 Più è difficile, più punti vale ogni risposta.¦The harder it is, the more points each answer is worth.¦Cuanto más difícil, más puntos vale cada respuesta.
 Scegli argomenti e difficoltà, poi rispondi prima che la pizza finisca. Da soli si punta al record, in gruppo si risponde a turno.¦Pick topics and difficulty, then answer before the pizza runs out. Solo you chase the record, in a group you take turns.¦Elige temas y dificultad y responde antes de que se acabe la pizza. A solas buscas el récord, en grupo se responde por turnos.
 "{p}" non è nel dizionario¦"{p}" isn't in the dictionary¦"{p}" no está en el diccionario
 Indovina la parola di cinque lettere: valgono solo parole vere. Verde: lettera al posto giusto. Giallo: c'è, ma altrove. Si va avanti finché indovini.¦Guess the five-letter word: only real words count. Green: right letter, right place. Yellow: it's there, but elsewhere. You keep going as long as you guess.¦Adivina la palabra de cinco letras: solo valen palabras reales. Verde: letra en su sitio. Amarillo: está, pero en otro lugar. Sigues mientras aciertes.
-{a} premi su {b}¦{a} of {b} prizes¦{a} de {b} premios
-Niente¦Nothing¦Nada
-Tocca un premio per provarlo¦Tap a prize to try it on¦Toca un premio para probártelo
-Si sblocca al livello {n}: ti mancano {a} aura¦Unlocks at level {n}: {a} aura to go¦Se desbloquea en el nivel {n}: te faltan {a} de aura
-Ce l'hai addosso¦You're wearing it¦Lo llevas puesto
-Il tuo personaggio¦Your character¦Tu personaje
-Look a caso¦Random look¦Look al azar
 Tutto sbloccato¦All unlocked¦Todo abierto
 Apri il cartone¦Open the box¦Abre la caja
 Tu sei il punto di domanda: non farti dire niente.¦You are the question mark: don't let anyone tell you.¦Tú eres el signo de interrogación: que nadie te lo diga.
@@ -620,43 +599,19 @@ Formaggio¦Cheese¦Queso
 Fetta d'oro¦Golden slice¦Porción de oro
 Cosmo¦Cosmos¦Cosmos
 Festa¦Party¦Fiesta
-Berretto¦Beanie¦Gorro
-Paglia¦Straw hat¦De paja
-Cuffie¦Headphones¦Auriculares
 Pirata¦Pirate¦Pirata
 Detective¦Detective¦Detective
 Mago¦Wizard¦Mago
-Vichingo¦Viking¦Vikingo
-Diavoletto¦Little devil¦Diablillo
-Aureola¦Halo¦Aureola
 Imperatore¦Emperor¦Emperador
 Astronauta¦Astronaut¦Astronauta
-Corona¦Crown¦Corona
-Da sole¦Sunglasses¦De sol
-Tondi¦Round¦Redondas
-Cuori¦Hearts¦Corazones
-Baffi¦Moustache¦Bigote
 Pixel¦Pixel¦Píxel
-Da sci¦Ski goggles¦De esquí
 Crosta¦Crust¦Corteza
-Tovaglia¦Tablecloth¦Mantel
 Bosco¦Woodland¦Bosque
-Maiolica¦Majolica¦Mayólica
 Filante¦Melted cheese¦Queso fundido
 Ghiaccio¦Ice¦Hielo
 Fuoco¦Fire¦Fuego
-Neon¦Neon¦Neón
-Limoni¦Lemons¦Limones
-Galassia¦Galaxy¦Galaxia
 Drago¦Dragon¦Dragón
-Reale¦Royal¦Real
-Luce calda¦Warm light¦Luz cálida
-Bolle¦Bubbles¦Burbujas
-Brace¦Embers¦Brasas
 Neve¦Snow¦Nieve
-Fulmini¦Lightning¦Rayos
-Arcobaleno¦Rainbow¦Arcoíris
-Pioggia d'oro¦Golden rain¦Lluvia de oro
 La piazza¦The square¦La plaza
 L'orto¦The garden¦El huerto
 Luna di pizza¦Pizza moon¦Luna de pizza
@@ -670,32 +625,11 @@ Ingredienti¦Toppings¦Ingredientes
 Pomodorini¦Cherry tomatoes¦Tomatitos
 Monete¦Coins¦Monedas
 Peperoncini¦Chillies¦Guindillas
-Corone¦Crowns¦Coronas
-Ingredienti d'oro¦Golden toppings¦Ingredientes de oro
 Stelle¦Stars¦Estrellas
-Fuochi d'artificio¦Fireworks¦Fuegos artificiales
 Farina¦Flour¦Harina
-Scintille¦Sparks¦Chispas
-Fiamme¦Flames¦Llamas
-Stelle cadenti¦Shooting stars¦Estrellas fugaces
 Mare¦Sea¦Mar
 Notte¦Night¦Noche
 Oro¦Gold¦Oro
-Nuovo in cucina¦New in the kitchen¦Nuevo en la cocina
-Assaggiatore¦Taster¦Catador
-Lavapiatti¦Dishwasher¦Lavaplatos
-Re della crosta¦King of the crust¦Rey de la corteza
-Cacciatore di fette¦Slice hunter¦Cazador de porciones
-Spia in cucina¦Kitchen spy¦Espía de cocina
-Lanciatore di impasti¦Dough thrower¦Lanzador de masas
-Capotavola¦Head of the table¦Cabeza de mesa
-Mani in pasta¦Hands in the dough¦Manos en la masa
-Incubo degli impostori¦Impostors' nightmare¦Pesadilla de los impostores
-Chef stellato¦Star chef¦Chef con estrella
-Domatore di forni¦Oven tamer¦Domador de hornos
-Aura infinita¦Infinite aura¦Aura infinita
-Imperatore della pizza¦Pizza emperor¦Emperador de la pizza
-Divinità della pizza¦Pizza deity¦Divinidad de la pizza
 Comune¦Common¦Común
 Raro¦Rare¦Raro
 Epico¦Epic¦Épico
