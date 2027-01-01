@@ -4,13 +4,18 @@ const RP = {};
   const G = RP;
   /* ---------- imperi: un gusto, un comandante, due bonus per sempre ---------- */
   G.IMPERI = {
-    diavola: { n: 'Diavola', com: 'Generale Vesuvio', c: '#d2301c', d: 'Piccante e senza paura: le sue truppe colpiscono più forte di tutte.', bonus: [['atk', .08], ['addestra', .2]], arma: 'pala', sup: 'eruzione' },
-    formaggi: { n: 'Quattro formaggi', com: 'Re Gorgo', c: '#e0a62a', d: 'Ricco e goloso: le sue dispense non si svuotano mai.', bonus: [['prod_m', .25], ['cap', .2]], arma: 'sugo', sup: 'fonduta' },
-    capricciosa: { n: 'Capricciosa', com: 'Lady Carciofa', c: '#6f9c35', d: 'Studia tutto: scopre le ricette prima degli altri.', bonus: [['ricerca', .25], ['dif', .1]], arma: 'rotella', sup: 'foglie' },
-    napoli: { n: 'Napoli', com: 'Capitan Acciuga', c: '#4f86b8', d: 'Pirata del mare di sugo: torna sempre con più bottino.', bonus: [['bottino', .2], ['vel', .12]], arma: 'forchettone', sup: 'mareggiata' },
-    ortolana: { n: 'Ortolana', com: 'Druida Melanzana', c: '#7a4aa6', d: "Parla con le piante: il bosco si apre quasi da solo.", bonus: [['alberi', .3], ['prod_p', .2]], arma: 'fionda', sup: 'bosco' },
-    hawaiana: { n: 'Hawaiana', com: 'Tiki Ananas', c: '#ef8a1c', d: 'O la ami o la odi, ma nessuno resiste quanto lui.', bonus: [['eroe_v', .15], ['ricarica', .15]], arma: 'calzone', sup: 'tempesta' },
-    americana: { n: 'Würstel e patatine', com: 'Sergente Patatina', c: '#7d8a3a', d: 'Muratori velocissimi e accampamenti sempre pieni.', bonus: [['costruisci', .25], ['campo', .1]], arma: 'macinapepe', sup: 'friggitrice' }
+    diavola: { n: 'Diavola', com: 'Generale Vesuvio', c: '#d2301c', d: 'Piccante e senza paura: le sue truppe colpiscono più forte di tutte.', bonus: [['atk', .08], ['addestra', .2]], arma: 'pala', sup: 'eruzione', st: [1.02, 1.12, 1], dote: 'brace' },
+    formaggi: { n: 'Quattro formaggi', com: 'Re Gorgo', c: '#e0a62a', d: 'Ricco e goloso: le sue dispense non si svuotano mai.', bonus: [['prod_m', .25], ['cap', .2]], arma: 'sugo', sup: 'fonduta', st: [1.18, 0.9, 0.94], dote: 'scorza' },
+    capricciosa: { n: 'Capricciosa', com: 'Lady Carciofa', c: '#6f9c35', d: 'Studia tutto: scopre le ricette prima degli altri.', bonus: [['ricerca', .25], ['dif', .1]], arma: 'rotella', sup: 'foglie', st: [0.9, 1.1, 1.08], dote: 'quinto' },
+    napoli: { n: 'Napoli', com: 'Capitan Acciuga', c: '#4f86b8', d: 'Pirata del mare di sugo: torna sempre con più bottino.', bonus: [['bottino', .2], ['vel', .12]], arma: 'forchettone', sup: 'mareggiata', st: [1.06, 1.1, 1.05], dote: 'vento' },
+    ortolana: { n: 'Ortolana', com: 'Druida Melanzana', c: '#7a4aa6', d: "Parla con le piante: il bosco si apre quasi da solo.", bonus: [['alberi', .3], ['prod_p', .2]], arma: 'fionda', sup: 'bosco', st: [1.03, 0.95, 1], dote: 'linfa' },
+    hawaiana: { n: 'Hawaiana', com: 'Tiki Ananas', c: '#ef8a1c', d: 'O la ami o la odi, ma nessuno resiste quanto lui.', bonus: [['eroe_v', .15], ['ricarica', .15]], arma: 'calzone', sup: 'tempesta', st: [1.03, 1.14, 1], dote: 'botto' },
+    americana: { n: 'Würstel e patatine', com: 'Sergente Patatina', c: '#7d8a3a', d: 'Muratori velocissimi e accampamenti sempre pieni.', bonus: [['costruisci', .25], ['campo', .1]], arma: 'macinapepe', sup: 'friggitrice', st: [0.95, 1.08, 1.03], dote: 'ritmo' }
+  };
+  /* la dote: una regola che vale solo per quel comandante */
+  G.DOTI = {
+    brace: ['Mani di brace', 'Ogni colpo lascia una scottatura che brucia ancora.'], scorza: ['Scorza dura', 'Sotto metà vita subisce il 25% di danni in meno.'], quinto: ['Quinta foglia', 'Un colpo ogni cinque è sempre critico.'], vento: ['Vento in poppa', 'I suoi colpi vanno più lontano e più veloci.'],
+    linfa: ['Linfa vitale', 'Recupera vita da solo, anche mentre combatte.'], botto: ['Botto tropicale', 'Le sue esplosioni sono molto più larghe.'], ritmo: ['Ritmo serrato', 'Più colpi mette a segno di fila, più fanno male.']
   };
   G.BONUS = { atk: 'Attacco delle truppe +{n}%', vita: 'Vita delle truppe +{n}%', addestra: 'Addestramento +{n}% veloce', prod_f: 'Farina +{n}%', prod_p: 'Pomodoro +{n}%', prod_m: 'Mozzarella +{n}%', cap: 'Spazio nelle dispense +{n}%', ricerca: 'Ricerca +{n}% veloce', dif: 'Difese +{n}%', bottino: 'Bottino +{n}%', vel: 'Truppe +{n}% veloci', alberi: 'Alberi -{n}% di costo', eroe_v: 'Vita del comandante +{n}%', eroe_a: 'Attacco del comandante +{n}%', ricarica: 'Abilità +{n}% veloci', costruisci: 'Costruzione +{n}% veloce', campo: 'Posti per le truppe +{n}%' };
   G.testoBonus = ([k, v]) => T(G.BONUS[k], { n: Math.round(v * 100) });
@@ -21,25 +26,26 @@ const RP = {};
 
   /* ---------- edifici: lato in caselle, costo del livello 1, crescita, tempo, quanti se ne possono avere ---------- */
   const mx = s => s.split(',').map(Number);
-  G.ED = {
-    forno: { n: 'Gran Forno', l: 3, c: { f: 700, p: 700 }, g: 1.95, t: 2.4, max: mx('1,1,1,1,1,1,1,1,1,1'), d: 'Il cuore del regno. Salendo di livello sblocca nuovi edifici.' },
-    mulino: { n: 'Mulino', l: 2, c: { p: 120 }, g: 1.7, t: 1, max: mx('2,2,3,3,4,4,5,5,6,6'), r: 'f', d: 'Macina farina anche mentre non giochi.' },
-    serra: { n: 'Serra', l: 2, c: { f: 120 }, g: 1.7, t: 1, max: mx('2,2,3,3,4,4,5,5,6,6'), r: 'p', d: 'Fa crescere pomodori anche mentre non giochi.' },
-    caseificio: { n: 'Caseificio', l: 2, c: { f: 150, p: 150 }, g: 1.7, t: 1.2, max: mx('1,2,2,3,3,4,4,5,5,6'), r: 'm', d: 'Produce mozzarella anche mentre non giochi.' },
-    dispensa: { n: 'Dispensa', l: 2, c: { f: 200, p: 120 }, g: 1.7, t: 1.1, max: mx('1,1,2,2,3,3,4,4,5,5'), d: 'Più spazio per farina, pomodoro e mozzarella.' },
-    casa: { n: 'Casa del pizzaiolo', l: 2, c: { f: 400, m: 300 }, g: 3.2, t: 2, max: mx('1,1,2,2,3,3,3,4,4,4'), unico: 1, d: 'Ogni casa dà un costruttore in più.' },
-    campo: { n: 'Accampamento', l: 2, c: { f: 200, p: 200 }, g: 1.72, t: 1.1, max: mx('1,2,2,3,3,3,4,4,4,5'), d: 'Qui dormono le truppe: più posti, esercito più grande.' },
-    caserma: { n: 'Caserma', l: 2, c: { f: 220, p: 220 }, g: 1.75, t: 1.3, max: mx('1,1,1,1,1,1,1,1,1,1'), d: 'Addestra le truppe e ne sblocca di nuove.' },
-    portale: { n: 'Portale dei boss', l: 2, c: { f: 250, m: 200 }, g: 1.75, t: 1.3, max: mx('1,1,1,1,1,1,1,1,1,1'), d: 'Porta il comandante nelle arene dei boss.' },
-    torre: { n: 'Torre delle olive', l: 2, c: { f: 260, m: 120 }, g: 1.72, t: 1.2, max: mx('1,2,2,3,3,4,5,5,6,7'), dif: 1, d: 'Lancia olive a chi attacca il regno.' },
-    accademia: { n: 'Accademia', l: 2, c: { f: 300, p: 300, m: 150 }, g: 1.78, t: 1.6, max: mx('0,1,1,1,1,1,1,1,1,1'), d: 'Studia ricette che migliorano tutto il regno.' },
-    fucina: { n: 'Fucina', l: 2, c: { f: 320, m: 260 }, g: 1.78, t: 1.5, max: mx('0,1,1,1,1,1,1,1,1,1'), d: "Potenzia armi, elmi e armature del comandante." },
-    circolo: { n: 'Circolo del clan', l: 2, c: { f: 350, p: 350 }, g: 1.8, t: 1.4, max: mx('0,1,1,1,1,1,1,1,1,1'), d: 'Il clan aiuta a costruire e manda rinforzi.' },
-    cannone: { n: 'Cannone a calzoni', l: 2, c: { f: 420, m: 300 }, g: 1.72, t: 1.4, max: mx('0,0,1,1,2,2,3,3,4,5'), dif: 1, d: 'Spara calzoni che esplodono sulle truppe vicine.' },
-    mercato: { n: 'Mercato', l: 2, c: { f: 500, p: 500 }, g: 1.75, t: 1.4, max: mx('0,0,1,1,1,1,1,1,1,1'), d: 'Scambia le risorse che ti avanzano.' },
-    fontana: { n: 'Fontana della fetta', l: 2, c: { m: 900, f: 900 }, g: 1.9, t: 1.8, max: mx('0,0,0,1,1,1,1,1,1,1'), d: "Ogni giorno regala basilico d'oro." }
+  G.ED = { // g: quanto cresce il costo a ogni livello; t: quanto dura rispetto agli altri; t1: secondi del primo
+    forno: { n: 'Gran Forno', l: 3, c: { f: 700, p: 700 }, g: 2.3, t: 1, max: mx('1,1,1,1,1,1,1,1,1,1'), d: 'Il cuore del regno. Salendo di livello sblocca nuovi edifici.' },
+    mulino: { n: 'Mulino', l: 2, c: { p: 120 }, g: 2.12, t: 1, max: mx('2,2,3,3,4,4,5,5,6,6'), r: 'f', d: 'Macina farina anche mentre non giochi.' },
+    serra: { n: 'Serra', l: 2, c: { f: 120 }, g: 2.12, t: 1, max: mx('2,2,3,3,4,4,5,5,6,6'), r: 'p', d: 'Fa crescere pomodori anche mentre non giochi.' },
+    caseificio: { n: 'Caseificio', l: 2, c: { f: 150, p: 150 }, g: 2.12, t: 1.1, max: mx('1,2,2,3,3,4,4,5,5,6'), r: 'm', d: 'Produce mozzarella anche mentre non giochi.' },
+    dispensa: { n: 'Dispensa', l: 2, c: { f: 200, p: 120 }, g: 2.12, t: 1, max: mx('1,1,2,2,3,3,4,4,5,5'), d: 'Più spazio per farina, pomodoro e mozzarella.' },
+    casa: { n: 'Casa del pizzaiolo', l: 2, c: {}, g: 1, t: 1, max: mx('1,1,2,2,3,3,3,4,4,4'), unico: 1, d: 'Ogni casa dà un costruttore in più.' },
+    campo: { n: 'Accampamento', l: 2, c: { f: 200, p: 200 }, g: 2.14, t: 1.1, max: mx('1,2,2,3,3,3,4,4,4,5'), d: 'Qui dormono le truppe: più posti, esercito più grande.' },
+    caserma: { n: 'Caserma', l: 2, c: { f: 220, p: 220 }, g: 2.16, t: 1.25, max: mx('1,1,1,1,1,1,1,1,1,1'), d: 'Addestra le truppe e ne sblocca di nuove.' },
+    fucina: { n: 'Fucina', l: 2, c: { f: 250, m: 200 }, g: 2.18, t: 1.3, max: mx('1,1,1,1,1,1,1,1,1,1'), d: "Potenzia armi, elmi e armature del comandante." },
+    portale: { n: 'Portale dei boss', l: 2, c: { f: 600, p: 400, m: 400 }, g: 2.14, t: 1.2, t1: 30, max: mx('1,1,1,1,1,1,1,1,1,1'), d: 'Porta il comandante nelle arene dei boss.' },
+    torre: { n: 'Torre delle olive', l: 2, c: { f: 300, m: 140 }, g: 2.12, t: 1.1, t1: 60, max: mx('1,2,2,3,3,4,5,5,6,7'), dif: 1, d: 'Lancia olive a chi attacca il regno.' },
+    fontana: { n: 'Fontana della fetta', l: 2, c: { m: 1500, f: 1500 }, g: 2.1, t: 1.2, t1: 1800, max: mx('0,1,1,1,1,1,1,1,1,1'), d: "Ogni giorno regala basilico d'oro." },
+    accademia: { n: 'Accademia', l: 2, c: { f: 900, p: 900, m: 400 }, g: 2.15, t: 1.3, t1: 600, max: mx('0,1,1,1,1,1,1,1,1,1'), d: 'Studia ricette che migliorano tutto il regno.' },
+    circolo: { n: 'Circolo del clan', l: 2, c: { f: 800, p: 800 }, g: 2.12, t: 1.1, t1: 300, max: mx('0,1,1,1,1,1,1,1,1,1'), d: 'Il clan aiuta a costruire, manda rinforzi e combatte i boss con te.' },
+    cannone: { n: 'Cannone a calzoni', l: 2, c: { f: 1800, m: 1200 }, g: 2.1, t: 1.2, t1: 1200, max: mx('0,0,1,1,2,2,3,3,4,5'), dif: 1, d: 'Spara calzoni che esplodono sulle truppe vicine.' },
+    mercato: { n: 'Mercato', l: 2, c: { f: 2500, p: 2500 }, g: 2.1, t: 1.1, t1: 1800, max: mx('0,0,1,1,1,1,1,1,1,1'), d: 'Scambia le risorse che ti avanzano.' }
   };
-  const TEMPI = [6, 25, 80, 260, 720, 1800, 3900, 7500, 13500, 23400];
+  /* tempi per arrivare a ogni livello: 8 secondi, minuti, ore, poi giorni. Il Gran Forno ha i suoi */
+  const TEMPI = [8, 300, 1500, 5400, 14400, 36000, 72000, 129600, 216000, 345600], TFORNO = [0, 1800, 10800, 28800, 64800, 129600, 216000, 345600, 518400, 777600], CASE = [[{}, 0], [{ f: 400, m: 300 }, 60], [{ f: 12e3, m: 6e3 }, 7200], [{ f: 9e4, m: 45e3 }, 36000], [{ f: 65e4, m: 32e4 }, 129600]];
   G.N = 24; G.LIVMAX = 10;
 
   /* ---------- truppe ---------- */
@@ -54,6 +60,8 @@ const RP = {};
     colosso: { n: 'Colosso di Formaggio', p: 8, t: 42, c: { p: 320, m: 160 }, hp: 1500, dps: 78, r: 1.1, v: 1.1, liv: 8, pref: 'dif', d: 'Enorme. Lento. Inarrestabile.' }
   };
 
+  for (const t of Object.values(G.TR)) { t.t = Math.round(t.t * 2.2); for (const r in t.c) t.c[r] = Math.round(t.c[r] * 2.2 / 5) * 5; }
+
   /* ---------- ricerche ---------- */
   G.TEC = {
     lievito: { n: 'Lievito veloce', a: 'impasto', k: 'costruisci', v: .04 }, campi: { n: 'Campi fertili', a: 'basilico', k: ['prod_f', 'prod_p', 'prod_m'], v: .05 }, scaffali: { n: 'Scaffali alti', a: 'cartone', k: 'cap', v: .06 },
@@ -61,7 +69,7 @@ const RP = {};
     boscaioli: { n: 'Boscaioli esperti', a: 'mattarello', k: 'alberi', v: .03 }, mira: { n: 'Mira perfetta', a: 'oliva', k: 'dif', v: .05 }, tattica: { n: 'Tende a castello', a: 'farina', k: 'campo', v: .03 },
     saccheggio: { n: 'Tasche profonde', a: 'moneta', k: 'bottino', v: .04 }, coraggio: { n: 'Cuore da comandante', a: 'cuore', k: 'eroe_v', v: .04 }, spezie: { n: 'Spezie segrete', a: 'peperoncino', k: 'eroe_a', v: .04 }
   };
-  const TRIC = [20, 70, 220, 600, 1500, 3300, 6300, 11000, 18000, 28800];
+  const TRIC = [120, 900, 3600, 10800, 28800, 57600, 100800, 172800, 259200, 388800];
 
   /* ---------- equipaggiamento ---------- */
   G.RARE = [['Comune', '#8fa3ad', 1], ['Raro', '#3d9be0', 1.4], ['Epico', '#a855e0', 1.95], ['Leggendario', '#f2a516', 2.8]];
@@ -78,33 +86,55 @@ const RP = {};
   G.statOgg = o => { const b = G.OG[o.t], k = G.RARE[o.r][2] * (1 + .11 * (o.l - 1)), s = {}; ['atk', 'hp'].forEach(x => { if (b[x]) s[x] = Math.round(b[x] * k); }); PERC.forEach(x => { if (b[x]) s[x] = b[x] * (.75 + .25 * G.RARE[o.r][2]) * (1 + .05 * (o.l - 1)); }); return s; };
   G.scriviStat = (k, v) => PERC.includes(k) ? '+' + (v * 100 < 2 ? (v * 100).toFixed(1).replace('.0', '').replace('.', lingua() === 'en' ? '.' : ',') : Math.round(v * 100)) + (k === 'cura' ? '%/s' : '%') : '+' + G.num(v);
 
-  /* ---------- abilità del comandante ---------- */
+  /* ---------- abilità: quattro per comandante, nessuna in comune. lv = livello del comandante che la sblocca ---------- */
   G.AB = {
-    scatto: { n: 'Scatto al burro', a: 'mozzarella', c: '#f2c230', cd: 5, d: 'Scivola veloce e travolge chi incontra.' }, onda: { n: 'Onda di sugo', a: 'pomodoro', c: '#e03a22', cd: 8, d: 'Un anello di sugo spinge via i nemici.' },
-    sorso: { n: 'Sorso di basilico', a: 'basilico', c: '#3f9f3c', cd: 16, boss: 'ratto', d: 'Recuperi subito una parte della vita.' }, olive: { n: 'Pioggia di olive', a: 'olivona', c: '#7d9a2c', cd: 10, boss: 'forchetta', d: 'Olive pesanti cadono sul nemico.' },
-    scudo: { n: 'Scudo di crosta', a: 'fetta', c: '#c98336', cd: 15, boss: 'cipolla', d: 'Una crosta assorbe i prossimi danni.' }, filante: { n: 'Trappola filante', a: 'bocconcino', c: '#f0d9a0', cd: 12, boss: 'golem', d: 'Formaggio appiccicoso: chi ci passa rallenta.' },
-    torretta: { n: 'Torretta peperoncino', a: 'peperoncino', c: '#d0221a', cd: 16, boss: 'drago', d: 'Spara da sola per qualche secondo.' }, vortice: { n: 'Vortice di farina', a: 'farina', c: '#d9c7a4', cd: 14, boss: 'polpo', d: 'Risucchia i nemici e li trita.' },
-    furia: { n: 'Furia piccante', a: 'bomba', c: '#ff6a1a', cd: 18, boss: 'forno', d: 'Per 6 secondi attacchi molto più veloce.' }, meteora: { n: 'Meteora di mozzarella', a: 'mozzarella', c: '#8fd4f0', cd: 18, boss: 'imperatore', d: 'La più potente: una mozzarella gigante dal cielo.' }
+    carica: { imp: 'diavola', lv: 1, n: 'Carica di fuoco', a: 'peperoncino', c: '#ff5a1c', cd: 6, d: 'Scatta avanti e lascia una scia che brucia.' }, brace: { imp: 'diavola', lv: 4, n: 'Cerchio di brace', a: 'pomodoro', c: '#d2301c', cd: 9, d: 'Un anello di brace scotta tutti e li spinge via.' },
+    olio: { imp: 'diavola', lv: 10, n: 'Olio piccante', a: 'bomba', c: '#ff8a1c', cd: 18, d: 'Per 6 secondi attacchi a velocità doppia.' }, vulcano: { imp: 'diavola', lv: 18, n: 'Vulcano tascabile', a: 'pomodorino', c: '#a81c0e', cd: 20, d: 'Un vulcano lancia lava sul nemico per 9 secondi.' },
+    colata: { imp: 'formaggi', lv: 1, n: 'Colata filante', a: 'mozzarella', c: '#f2c230', cd: 9, d: 'Un lago di formaggio rallenta e scotta chi ci cammina.' }, crosta: { imp: 'formaggi', lv: 4, n: 'Crosta reale', a: 'corona', c: '#c98336', cd: 15, d: 'Una crosta assorbe i prossimi danni.' },
+    forma: { imp: 'formaggi', lv: 10, n: 'Forma dal cielo', a: 'bocconcino', c: '#e0a62a', cd: 18, d: 'Una forma gigante piomba sul nemico.' }, tassa: { imp: 'formaggi', lv: 18, n: 'Tassa del re', a: 'moneta', c: '#8a5ab0', cd: 16, d: 'Ruba vita al nemico e la tiene per sé.' },
+    petali: { imp: 'capricciosa', lv: 1, n: 'Ventaglio di petali', a: 'basilico', c: '#6f9c35', cd: 6, d: 'Nove petali affilati trapassano tutto.' }, ombra: { imp: 'capricciosa', lv: 4, n: "Passo d'ombra", a: 'olivona', c: '#4a3a6a', cd: 10, d: 'Appare alle spalle del nemico: il colpo dopo è triplo.' },
+    spine: { imp: 'capricciosa', lv: 10, n: 'Corazza di spine', a: 'rucola', c: '#3f8f3c', cd: 16, d: 'Per 6 secondi subisce metà danni e li restituisce.' }, marchio: { imp: 'capricciosa', lv: 18, n: 'Marchio della Lady', a: 'rotella', c: '#c0397a', cd: 18, d: 'Il nemico segnato subisce il 40% di danni in più per 8 secondi.' },
+    ancora: { imp: 'napoli', lv: 1, n: "Lancio dell'ancora", a: 'r:q_forchettone', c: '#4f86b8', cd: 7, d: "Un'ancora pesante va, colpisce e torna indietro." }, onda: { imp: 'napoli', lv: 4, n: 'Onda di sugo', a: 'pomodoro', c: '#e03a22', cd: 9, d: "Un'onda spinge via i nemici e cancella i loro colpi." },
+    ciurma: { imp: 'napoli', lv: 10, n: 'Ciurma di acciughe', a: 'r:f_napoli', c: '#2f93a6', cd: 15, d: 'Sei acciughe inseguono il nemico e mordono.' }, bordata: { imp: 'napoli', lv: 18, n: 'Bordata', a: 'oliva', c: '#35506a', cd: 18, d: 'Dieci palle di cannone in fila verso il nemico.' },
+    radici: { imp: 'ortolana', lv: 1, n: 'Radici', a: 'cipolla', c: '#7a4aa6', cd: 9, d: 'Radici che bloccano quasi del tutto chi ci passa.' }, sorso: { imp: 'ortolana', lv: 4, n: 'Sorso di basilico', a: 'basilico', c: '#3f9f3c', cd: 16, d: 'Recupera subito una parte della vita.' },
+    semi: { imp: 'ortolana', lv: 10, n: 'Semi vivi', a: 'peperone', c: '#5fa83a', cd: 17, d: 'Tre piantine sparano semi per 8 secondi.' }, vortice: { imp: 'ortolana', lv: 18, n: 'Vortice di foglie', a: 'rucola', c: '#9ccf5a', cd: 16, d: 'Risucchia i nemici e li trita.' },
+    rimbalzo: { imp: 'hawaiana', lv: 1, n: 'Ananas rimbalzante', a: 'ananas', c: '#ef8a1c', cd: 7, d: 'Rimbalza quattro volte ed esplode a ogni salto.' }, surf: { imp: 'hawaiana', lv: 4, n: 'Surf sul sugo', a: 'pomodoro', c: '#35a8c8', cd: 8, d: 'Una scivolata lunghissima in cui niente lo colpisce.' },
+    totem: { imp: 'hawaiana', lv: 10, n: 'Totem tiki', a: 'r:f_hawaiana', c: '#c0662a', cd: 20, d: 'Vicino al totem recupera vita e attacca più veloce.' }, cocchi: { imp: 'hawaiana', lv: 18, n: 'Pioggia di cocchi', a: 'fungo', c: '#8a5a2a', cd: 16, d: 'Quattordici cocchi cadono intorno al nemico.' },
+    granata: { imp: 'americana', lv: 1, n: 'Granata ketchup', a: 'bomba', c: '#c1260f', cd: 7, d: 'Una grande esplosione e una pozza che scotta.' }, torretta: { imp: 'americana', lv: 4, n: 'Torretta würstel', a: 'wurstel', c: '#b5651d', cd: 16, d: 'Spara da sola per 9 secondi.' },
+    raffica: { imp: 'americana', lv: 10, n: 'Raffica totale', a: 'patatina', c: '#e0a62a', cd: 17, d: 'Trenta patatine a ventaglio in tre secondi, anche mentre corre.' }, trincea: { imp: 'americana', lv: 18, n: 'Trincea di pane', a: 'fetta', c: '#9a6a2a', cd: 18, d: 'Un muro di casse e una protezione per ripararsi.' }
   };
+  G.abili = imp => Object.keys(G.AB).filter(k => G.AB[k].imp === (imp || S.imp));
   G.SUPER = { eruzione: ['Eruzione', 'Tre ondate di lava in tutte le direzioni.'], fonduta: ['Fonduta reale', 'Un lago di formaggio rallenta e scotta i nemici.'], foglie: ['Danza delle foglie', 'Foglie taglienti ti girano intorno.'], mareggiata: ['Mareggiata', "Un'onda enorme travolge tutto davanti a te."], bosco: ['Bosco antico', 'Un giardino ti cura e blocca chi entra.'], tempesta: ['Tempesta di ananas', 'Dodici ananas esplosivi dal cielo.'], friggitrice: ['Friggitrice', 'Patatine roventi ovunque per tre secondi.'] };
 
-  /* ---------- boss ---------- */
+  /* ---------- boss: vita e attacco nascono dalla sfida, qui c'è il carattere (hp e atk sono pesi) ---------- */
   G.BOSS = {
-    ratto: { n: 'Ratto Mangiacrosta', d: 'Ruba le croste e carica a testa bassa.', hp: 2600, atk: 46, v: 2.5, r: .85, h: 2.5, tema: 'vicolo' }, forchetta: { n: 'Ser Forchettone', d: 'Infilza tutto quello che si muove.', hp: 3600, atk: 58, v: 2.1, r: .8, h: 2.9, tema: 'salone' },
-    cipolla: { n: 'Regina Cipolla', d: 'Fa piangere interi eserciti.', hp: 4300, atk: 54, v: 1.7, r: .9, h: 2.6, tema: 'orto' }, golem: { n: 'Golem di Parmigiano', d: 'Ogni pugno fa tremare la terra.', hp: 6600, atk: 82, v: 1.35, r: 1.15, h: 3, tema: 'formaggio' },
-    drago: { n: 'Drago Calzone', d: 'Ripieno di lava di pomodoro.', hp: 7200, atk: 84, v: 1.9, r: 1.15, h: 2.9, tema: 'lava' }, polpo: { n: 'Polpo Fritto', d: 'Otto tentacoli croccanti e cattivissimi.', hp: 8200, atk: 86, v: 1.3, r: 1.15, h: 2.8, tema: 'mare' },
-    forno: { n: 'Forno Maledetto', d: 'Brucia tutto, anche le pizze buone.', hp: 9600, atk: 94, v: 1.5, r: 1.1, h: 3.2, tema: 'lava' }, imperatore: { n: 'Imperatore Surgelato', d: 'Vuole un mondo di pizze surgelate. Fermalo.', hp: 12500, atk: 108, v: 1.9, r: 1.05, h: 3.3, tema: 'ghiaccio' }
+    ratto: { n: 'Ratto Mangiacrosta', d: 'Ruba le croste e carica a testa bassa.', hp: 1, atk: 1, v: 2.6, r: .85, h: 2.5, tema: 'vicolo' }, forchetta: { n: 'Ser Forchettone', d: 'Infilza tutto quello che si muove.', hp: .95, atk: 1.08, v: 2.25, r: .8, h: 2.9, tema: 'salone' },
+    cipolla: { n: 'Regina Cipolla', d: 'Fa piangere interi eserciti.', hp: 1, atk: .98, v: 1.9, r: .9, h: 2.6, tema: 'orto' }, golem: { n: 'Golem di Parmigiano', d: 'Ogni pugno fa tremare la terra.', hp: 1.28, atk: 1.15, v: 1.5, r: 1.15, h: 3, tema: 'formaggio' },
+    drago: { n: 'Drago Calzone', d: 'Ripieno di lava di pomodoro.', hp: 1.12, atk: 1.1, v: 2.1, r: 1.15, h: 2.9, tema: 'lava' }, polpo: { n: 'Polpo Fritto', d: 'Otto tentacoli croccanti e cattivissimi.', hp: 1.15, atk: 1.1, v: 1.5, r: 1.15, h: 2.8, tema: 'mare' },
+    forno: { n: 'Forno Maledetto', d: 'Brucia tutto, anche le pizze buone.', hp: 1.2, atk: 1.06, v: 1.7, r: 1.1, h: 3.2, tema: 'lava' }, imperatore: { n: 'Imperatore Surgelato', d: 'Vuole un mondo di pizze surgelate. Fermalo.', hp: 1.35, atk: 1.15, v: 2.1, r: 1.05, h: 3.3, tema: 'ghiaccio' }
   };
   G.BO = Object.keys(G.BOSS);
+  /* quattro difficoltà: la successiva si apre solo battendo la precedente */
+  G.DIF = [['Normale', '#4f9f3a', 'Difficile già così: arriva preparato.'], ['Difficile', '#3d86c6', 'Colpi più veloci e aiutanti che tornano.'], ['Estremo', '#a855e0', 'Due attacchi insieme e quasi nessuna pausa.'], ['Incubo', '#c1260f', 'Sempre infuriato, e il cielo ti cade addosso.']];
+  G.potDa = e => e.atk * 9 * (1 + (e.crit ?? .07)) + e.hp * .55 / (1 - e.dif);
+  /* potenza consigliata di ogni sfida: da qui nascono vita e attacco del boss, così a parità di potenza è sempre una lotta vera */
+  const SFIDE = [[1700, 2600, 3900, 5800, 8600, 12500, 18e3, 26e3], [3200, 4800, 7e3, 1e4, 14500, 21e3, 3e4, 42e3], [7500, 10500, 14500, 2e4, 28e3, 38e3, 52e3, 7e4], [22e3, 29e3, 38e3, 5e4, 65e3, 84e3, 108e3, 14e4]];
+  G.sfida = (k, d) => { const b = G.BOSS[k], pot = SFIDE[d][G.BO.indexOf(k)]; return { pot, cons: Math.round(pot * [1, 1.05, 1.25, 1.9][d] / 50) * 50, hp: pot * .058 * 125 * b.hp * (1 + .08 * d), atk: pot * .72 * .115 * b.atk * [1, 1, .86, .68][d] }; };
 
   /* ---------- stato ---------- */
   let S = null, V = 0; const ora = () => Date.now(), listen = new Set();
   Object.defineProperty(G, 'S', { get: () => S }); G.ora = ora;
   const nuovo = imp => {
     const t = ora(); let id = 1; const e = (k, x, y, l = 1) => ({ id: id++, k, x, y, l, tb: t });
-    return { v: 2, imp, nato: t, visto: t, ris: { f: 1300, p: 1300, m: 600, b: 40, s: 60 }, ed: [e('forno', 10, 10), e('casa', 15, 11), e('dispensa', 11, 15)], nid: 20, alb: {}, tagli: 0, taglio: [], tr: { fante: 6 }, coda: [], codaT: 0, ric: {}, studio: null, liv: 1, xp: 0, inv: [{ id: 1, t: G.IMPERI[imp].arma, r: 0, l: 1 }, { id: 2, t: 'c_cartone', r: 0, l: 1 }], nog: 3, eq: { arma: 1, corazza: 2 }, ab: { scatto: 1, onda: 1 }, sl: ['scatto', 'onda', ''], boss: {}, tro: 0, vill: [], vseme: 1 + rnd(9e5), clan: null, diario: [], mis: 0, cont: {}, font: '', scudo: t + 36e5 * 8, tutto: 0 };
+    return { v: 3, imp, nato: t, visto: t, ris: { f: 1300, p: 1300, m: 700, b: 10, s: 20 }, ed: [e('forno', 10, 10), e('casa', 15, 11), e('dispensa', 11, 15)], nid: 20, alb: {}, tagli: 0, taglio: [], tr: { fante: 6 }, coda: [], codaT: 0, ric: {}, studio: null, liv: 1, xp: 0, inv: [{ id: 1, t: G.IMPERI[imp].arma, r: 0, l: 1 }, { id: 2, t: 'c_cartone', r: 0, l: 1 }], nog: 3, eq: { arma: 1, corazza: 2 }, ab: { [G.abili(imp)[0]]: 1 }, sl: [G.abili(imp)[0], '', ''], boss: {}, tro: 0, mare: {}, terre: {}, vseme: 1 + rnd(9e5), clan: null, diario: [], mis: 0, cont: {}, font: '', scudo: t + 36e5 * 8, tutto: 0 };
   };
-  G.carica = () => { S = Dati.d.rise && Dati.d.rise.imp ? Dati.d.rise : null; if (S) { S.cont = S.cont || {}; S.taglio = S.taglio || []; if ((S.v || 1) < 2) { S.v = 2; S.mis += 2; } } /* v2: due obiettivi nuovi all'inizio, Mulino e Serra */ return S; };
+  /* regni delle versioni prima: abilità nuove, difficoltà dei boss, basilico d'oro raro, mare infinito */
+  function migra() {
+    if ((S.v || 1) >= 3) { S.mare = S.mare || {}; S.terre = S.terre || {}; return; } S.v = 3; S.nov = 1; S.mare = {}; S.terre = {}; delete S.vill; S.ris.b = Math.min(10, S.ris.b); const L = Object.values(S.ab || {}).sort((a, b) => b - a), A = G.abili(S.imp); S.ab = {}; A.forEach((k, i) => { if (S.liv >= G.AB[k].lv) S.ab[k] = clamp(L[i] || 1, 1, 10); }); S.sl = [0, 1, 2].map(i => S.ab[A[i]] ? A[i] : '');
+    for (const k in S.boss) S.boss[k] = S.boss[k] >= 5 ? 2 : S.boss[k] ? 1 : 0; S.mis = G.MIS.findIndex(m => m[1]() < m[2]); if (S.mis < 0) S.mis = G.MIS.length;
+  }
+  G.impara = () => { const n = []; G.abili().forEach(k => { if (!S.ab[k] && S.liv >= G.AB[k].lv) { S.ab[k] = 1; n.push(k); const i = S.sl.findIndex(x => !x); if (i >= 0) S.sl[i] = k; } }); return n; };
+  G.carica = () => { S = Dati.d.rise && Dati.d.rise.imp ? Dati.d.rise : null; if (S) { S.cont = S.cont || {}; S.taglio = S.taglio || []; migra(); } return S; };
   G.inizia = imp => { Dati.d.rise = S = nuovo(imp); Dati.salva(); };
   G.salva = () => { if (S) { S.visto = ora(); Dati.salva(); } }; G.ascolta = f => { listen.add(f); return () => listen.delete(f); }; const avvisa = (ev, d) => listen.forEach(f => f(ev, d)); G.avvisa = avvisa;
   G.conta = (k, n = 1) => { S.cont[k] = (S.cont[k] || 0) + n; };
@@ -113,22 +143,26 @@ const RP = {};
   /* ---------- numeri ---------- */
   G.num = n => { n = Math.round(n); if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 1 : 2).replace(/\.?0+$/, '').replace('.', lingua() === 'en' ? '.' : ',') + 'M'; if (n >= 1e5) return Math.round(n / 1e3) + 'k'; return n.toLocaleString({ it: 'it-IT', en: 'en-GB', es: 'es-ES' }[lingua()], { useGrouping: n >= 1e4 || lingua() !== 'es' }); };
   G.numC = n => innerWidth < 352 && n >= 1e4 && n < 1e5 ? (Math.floor(n / 100) / 10 + 'k').replace('.', lingua() === 'en' ? '.' : ',') : G.num(n); G.nomeImp = k => T('Impero {n}', { n: T(G.IMPERI[k].n).replace(/^De (?=la |los )/, 'de ') });
-  G.tempo = s => { s = Math.max(0, Math.ceil(s)); if (s < 60) return s + ' s'; if (s < 3600) return Math.floor(s / 60) + ' min' + (s < 600 && s % 60 ? ' ' + s % 60 + ' s' : ''); const h = Math.floor(s / 3600), m = Math.round(s % 3600 / 60); return h + ' h' + (m ? ' ' + m + ' min' : ''); };
-  const bonus = k => { let v = 0; if (!S) return 0; G.IMPERI[S.imp].bonus.forEach(([x, n]) => { if (x === k) v += n; }); for (const [t, l] of Object.entries(S.ric)) { const q = G.TEC[t]; if (q && (q.k === k || q.k.includes?.(k) && Array.isArray(q.k))) v += q.v * l; } if (S.clan) v += RP.Clan?.bonus(k) || 0; return v; };
+  G.tempo = s => { s = Math.max(0, Math.ceil(s)); if (s < 60) return s + ' s'; if (s < 3600) return Math.floor(s / 60) + ' min' + (s < 600 && s % 60 ? ' ' + s % 60 + ' s' : ''); if (s >= 86400) { const g = Math.floor(s / 86400), h = Math.round(s % 86400 / 3600); return g + (lingua() === 'it' ? ' g' : ' d') + (h ? ' ' + h + ' h' : ''); } const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h + ' h' + (m ? ' ' + m + ' min' : ''); };
+  const bonus = k => { let v = 0; if (!S) return 0; G.IMPERI[S.imp].bonus.forEach(([x, n]) => { if (x === k) v += n; }); for (const [t, l] of Object.entries(S.ric)) { const q = G.TEC[t]; if (q && (q.k === k || q.k.includes?.(k) && Array.isArray(q.k))) v += q.v * l; } if (S.clan) v += RP.Clan?.bonus(k) || 0; for (const t in S.terre || {}) G.TERRE[t].bonus.forEach(([x, n]) => { if (x === k) v += n; }); return v; };
   G.bonus = bonus; const di = k => S.ed.filter(e => e.k === k), liv = k => Math.max(0, ...di(k).filter(e => !(e.fine && e.nuovo)).map(e => e.l)); G.di = di; G.liv = liv;
   G.th = () => liv('forno') || 1; G.costruttori = () => 1 + di('casa').filter(e => !(e.fine && e.nuovo)).length; G.occupati = () => S.ed.filter(e => e.fine).length + S.taglio.length;
   const scala = (c, k) => Object.fromEntries(Object.entries(c).map(([r, v]) => [r, Math.round(v * k / 10) * 10]));
-  G.costoEd = (k, l) => G.tutto() ? {} : scala(G.ED[k].c, Math.pow(G.ED[k].g, l - 1)); // per arrivare al livello l
-  G.tempoEd = (k, l) => G.tutto() ? .6 : TEMPI[Math.min(9, l - 1)] * G.ED[k].t / (1 + bonus('costruisci'));
-  G.capacita = () => G.tutto() ? 9e6 : Math.round(((2200 * Math.pow(1.52, G.th() - 1)) + di('dispensa').filter(e => !(e.fine && e.nuovo)).reduce((a, e) => a + 2400 * Math.pow(1.52, e.l - 1), 0)) * (1 + bonus('cap')) / 50) * 50;
-  G.ritmo = e => 1500 * Math.pow(1.34, e.l - 1) * (1 + bonus('prod_' + G.ED[e.k].r)); // all'ora
-  G.pieno = e => G.ritmo(e) * (5 + e.l * .5);
+  const tondo = v => { const q = Math.pow(10, Math.max(1, Math.floor(Math.log10(v || 1)) - 1)); return Math.round(v / q) * q; }, per = (c, k) => Object.fromEntries(Object.entries(c).map(([r, v]) => [r, tondo(v * k)]));
+  G.costoEd = (k, l) => { if (G.tutto()) return {}; if (k === 'forno') { const v = 3200 * Math.pow(2.3, l - 2); return per({ f: v, p: v, ...(l > 3 ? { m: v * .5 } : {}) }, 1); } return per(G.ED[k].c, l < 2 ? 1 : 2.5 * Math.pow(G.ED[k].g, l - 1)); }; // per arrivare al livello l
+  G.tempoEd = (k, l) => G.tutto() ? .6 : (k === 'forno' ? TFORNO[Math.min(9, l - 1)] : TEMPI[Math.min(9, l - 1)] * G.ED[k].t) / (1 + bonus('costruisci'));
+  /* il primo di ogni tipo è svelto, i successivi costano e durano di più */
+  G.costoNuovo = k => { if (G.tutto()) return {}; const n = di(k).length; return G.ED[k].unico ? CASE[Math.min(4, n)][0] : per(G.ED[k].c, 1 + n * n * 2.2); };
+  G.tempoNuovo = k => { if (G.tutto()) return .6; const n = di(k).length; return (G.ED[k].unico ? CASE[Math.min(4, n)][1] : n ? 240 * n * n * G.ED[k].t : G.ED[k].t1 || 8) / (1 + bonus('costruisci')); };
+  G.capacita = () => G.tutto() ? 9e6 : Math.round(((2400 * Math.pow(2.2, G.th() - 1)) + di('dispensa').filter(e => !(e.fine && e.nuovo)).reduce((a, e) => a + 2200 * Math.pow(1.96, e.l - 1), 0)) * (1 + bonus('cap')) / 50) * 50;
+  G.ritmo = e => 520 * Math.pow(1.56, e.l - 1) * (1 + bonus('prod_' + G.ED[e.k].r)); // all'ora
+  G.pieno = e => G.ritmo(e) * (7 + e.l * .5);
   G.pronto = e => e.fine ? 0 : Math.min(G.pieno(e), G.ritmo(e) * (ora() - e.tb) / 36e5);
   G.posti = () => Math.round(di('campo').filter(e => !(e.fine && e.nuovo)).reduce((a, e) => a + 14 + 7 * (e.l - 1), 10) * (1 + bonus('campo')));
   G.pesoTr = o => Object.entries(o).reduce((a, [k, n]) => a + (G.TR[k]?.p || 0) * n, 0); G.inCoda = () => S.coda.reduce((a, c) => a + G.TR[c.k].p * c.n, 0);
-  G.tempoTr = k => G.tutto() ? .05 : G.TR[k].t / (1 + .12 * (liv('caserma') - 1)) / (1 + bonus('addestra')); G.forzaTr = () => 1 + .1 * (Math.max(1, liv('caserma')) - 1);
-  G.costoTec = (k, l) => G.tutto() ? {} : { m: Math.round(140 * Math.pow(1.72, l - 1) / 10) * 10, f: Math.round(90 * Math.pow(1.72, l - 1) / 10) * 10 }; G.tempoTec = l => G.tutto() ? .6 : TRIC[Math.min(9, l - 1)] / (1 + bonus('ricerca'));
-  G.gemme = s => G.tutto() ? 0 : Math.max(1, Math.ceil(Math.pow(Math.max(0, s) / 60, .78) * 1.15));
+  G.tempoTr = k => G.tutto() ? .05 : G.TR[k].t * ((S.cont.tr || 0) < 8 ? .4 : 1) / (1 + .12 * (liv('caserma') - 1)) / (1 + bonus('addestra')); G.forzaTr = () => 1 + .1 * (Math.max(1, liv('caserma')) - 1);
+  G.costoTec = (k, l) => G.tutto() ? {} : per({ m: 420, f: 300 }, Math.pow(2.2, l - 1)); G.tempoTec = l => G.tutto() ? .6 : TRIC[Math.min(9, l - 1)] / (1 + bonus('ricerca'));
+  G.gemme = s => G.tutto() ? 0 : Math.max(1, Math.ceil(Math.pow(Math.max(0, s) / 1200, .88))); // venti minuti costano 1, un giorno intero 43
 
   G.puo = c => Object.entries(c).every(([k, v]) => S.ris[k] >= v || G.tutto()); G.paga = c => { if (!G.puo(c)) return false; if (!G.tutto()) for (const k in c) S.ris[k] -= c[k]; avvisa('ris'); return true; };
   G.dai = (k, n) => { const c = 'fpm'.includes(k) ? G.capacita() : 1e9, p = S.ris[k]; S.ris[k] = Math.max(p, Math.min(c, p + Math.round(n))); avvisa('ris'); return S.ris[k] - p; };
@@ -139,20 +173,33 @@ const RP = {};
   const RADURA = ['TTT.TTTTT.TT', 'TTTTT.TTTTTT', 'TT.T....TTTT', 'TTT......T.T', 'T.........TT', 'TT..........', '...........T', 'TT........TT', 'T.T......TTT', 'TTTT....T.TT', 'TT.TTTT.TTTT', 'TTTT.TTTT.TT'], centro = (bx, by) => RADURA[by][bx] === '.';
   G.alberiIn = () => { let n = 0; for (let x = 0; x < 12; x++) for (let y = 0; y < 12; y++) if (!centro(x, y)) n++; return n; }; G.alberiRestano = () => { let n = 0; for (let x = 0; x < 12; x++) for (let y = 0; y < 12; y++) if (G.albero(x, y)) n++; return n; };
   G.albero = (bx, by) => bx >= 0 && by >= 0 && bx < 12 && by < 12 && !centro(bx, by) && !S.alb[bx + '_' + by]; G.tipoAlbero = (bx, by) => G.ALBERI[(bx * 7 + by * 13 + bx * by * 5) % G.ALBERI.length];
-  G.libera = (x, y) => x >= 0 && y >= 0 && x < G.N && y < G.N && !G.albero(x >> 1, y >> 1);
+  G.libera = (x, y) => (x >= 0 && y >= 0 && x < G.N && y < G.N && !G.albero(x >> 1, y >> 1)) || (!!S.terre && !!S.terre[G.terraIn(x, y)]);
   G.raggiungibile = (bx, by) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => { const x = bx + a, y = by + b; return x >= 0 && y >= 0 && x < 12 && y < 12 && !G.albero(x, y); });
-  G.costoTaglio = () => G.tutto() ? {} : { f: Math.round((60 + 16 * Math.pow(S.tagli, 1.62)) * (1 - Math.min(.7, bonus('alberi'))) / 5) * 5 }; G.tempoTaglio = () => G.tutto() ? .5 : Math.min(1500, 4 + 1.6 * Math.pow(S.tagli, 1.45)) / (1 + bonus('costruisci'));
+  G.costoTaglio = () => G.tutto() ? {} : per({ f: 80 + 60 * Math.pow(S.tagli, 2.05) }, 1 - Math.min(.7, bonus('alberi'))); G.tempoTaglio = () => G.tutto() ? .5 : Math.min(43200, 5 + 14 * Math.pow(S.tagli, 1.9)) / (1 + bonus('costruisci'));
   G.taglia = (bx, by) => { if (G.occupati() >= G.costruttori()) return 'occupati'; if (!G.raggiungibile(bx, by)) return 'lontano'; const c = G.costoTaglio(); if (!G.paga(c)) return 'ris'; const t = ora(); S.taglio.push({ bx, by, ini: t, fine: t + G.tempoTaglio() * 1000 }); S.tagli++; G.salva(); return ''; };
+
+  /* ---------- terre oltre il mare: si comprano, emergono dal sugo e un ponte le unisce al regno ---------- */
+  G.TERRE = {
+    grano: { n: 'Isola del Grano', x: 30, y: 6, l: 12, th: 2, c: { f: 9e3, p: 9e3, m: 5e3 }, bonus: [['prod_f', .25]], piu: { mulino: 1, dispensa: 1 }, e: 'mulino', d: 'Campi dorati: la farina cresce più in fretta.' },
+    orto: { n: 'Isola dei Pomodori', x: 6, y: 30, l: 12, th: 4, c: { f: 6e4, p: 6e4, m: 35e3 }, bonus: [['prod_p', .25]], piu: { serra: 1, campo: 1 }, e: 'serra', d: 'Terra rossa, pomodori enormi.' },
+    latte: { n: 'Isola del Latte', x: -18, y: 6, l: 12, th: 6, c: { f: 4e5, p: 4e5, m: 2e5 }, bonus: [['prod_m', .25], ['cap', .1]], piu: { caseificio: 1, torre: 1, dispensa: 1 }, e: 'caseificio', d: 'Pascoli morbidi e mozzarella ovunque.' },
+    vulcano: { n: 'Isola del Vulcano', x: 6, y: -18, l: 12, th: 8, c: { f: 22e5, p: 22e5, m: 12e5 }, bonus: [['atk', .1], ['eroe_a', .1]], piu: { campo: 1, cannone: 1, torre: 1 }, e: 'fucina', d: 'Il fuoco che tempra truppe e comandante.' }
+  };
+  G.terraIn = (x, y) => { for (const k in G.TERRE) { const t = G.TERRE[k]; if (x >= t.x && y >= t.y && x < t.x + t.l && y < t.y + t.l) return k; } return ''; };
+  G.costoTerra = k => G.tutto() ? {} : G.TERRE[k].c;
+  G.compraTerra = k => { const t = G.TERRE[k]; if (S.terre[k]) return 'max'; if (G.th() < t.th && !G.tutto()) return 'forno'; if (!G.paga(G.costoTerra(k))) return 'ris'; S.terre[k] = ora(); G.conta('terre'); G.salva(); return ''; };
 
   /* ---------- costruire ---------- */
   G.cabe = (k, x, y, io = 0) => { const n = G.ED[k].l; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (!G.libera(x + i, y + j)) return false; return !S.ed.some(e => { if (e.id === io) return false; const m = G.ED[e.k].l; return x < e.x + m && x + n > e.x && y < e.y + m && y + n > e.y; }); };
-  G.massimo = k => G.ED[k].max[G.th() - 1]; G.sbloccoEd = k => { const n = di(k).length, i = G.ED[k].max.findIndex(v => v > n); return i + 1; };
-  G.posa = (k, x, y) => { if (di(k).length >= G.massimo(k)) return 'max'; if (G.occupati() >= G.costruttori()) return 'occupati'; if (!G.cabe(k, x, y)) return 'posto'; const c = G.costoEd(k, G.ED[k].unico ? di(k).length : 1); if (!G.paga(c)) return 'ris'; const t = ora(), e = { id: S.nid++, k, x, y, l: 1, nuovo: 1, ini: t, fine: t + G.tempoEd(k, 1) * 1000, tb: t }; S.ed.push(e); G.salva(); return e; };
+  G.massimo = k => { let n = G.ED[k].max[G.th() - 1]; for (const t in S.terre) n += G.TERRE[t].piu[k] || 0; return n; }; G.sbloccoEd = k => { const n = di(k).length - G.massimo(k) + G.ED[k].max[G.th() - 1], i = G.ED[k].max.findIndex(v => v > n); return i + 1; };
+  /* perché qui non ci sta: '' se va bene, altrimenti che cosa c'è sotto */
+  G.ostacolo = (k, x, y, io = 0) => { const n = G.ED[k].l; for (const e of S.ed) { if (e.id === io) continue; const m = G.ED[e.k].l; if (x < e.x + m && x + n > e.x && y < e.y + m && y + n > e.y) return e.k; } for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (!G.libera(x + i, y + j)) return G.albero((x + i) >> 1, (y + j) >> 1) ? 'albero' : 'mare'; return ''; };
+  G.posa = (k, x, y) => { if (di(k).length >= G.massimo(k)) return 'max'; if (G.occupati() >= G.costruttori()) return 'occupati'; if (!G.cabe(k, x, y)) return 'posto'; const s1 = G.tempoNuovo(k); if (!G.paga(G.costoNuovo(k))) return 'ris'; const t = ora(), e = { id: S.nid++, k, x, y, l: 1, nuovo: 1, ini: t, fine: t + s1 * 1000, tb: t }; S.ed.push(e); G.salva(); return e; };
   G.miglioraOk = e => e.fine ? 'lavori' : e.l >= G.LIVMAX || G.ED[e.k].unico ? 'max' : e.k !== 'forno' && e.l >= G.th() ? 'forno' : '';
   G.migliora = e => { const m = G.miglioraOk(e); if (m) return m; if (G.occupati() >= G.costruttori()) return 'occupati'; if (!G.paga(G.costoEd(e.k, e.l + 1))) return 'ris'; if (G.ED[e.k].r) G.raccogli(e); const t = ora(); e.ini = t; e.fine = t + G.tempoEd(e.k, e.l + 1) * 1000; G.salva(); return ''; };
   G.raccogli = e => { const q = Math.floor(G.pronto(e)); if (q < 1) return 0; const k = G.ED[e.k].r, d = G.dai(k, q); e.tb = ora() - (q - d) / G.ritmo(e) * 36e5; if (d > 0) G.conta('racc', d); return d; };
   function finisci(e) { delete e.fine; delete e.ini; delete e.aiuti; if (e.nuovo) delete e.nuovo; else e.l++; e.tb = ora(); G.conta('ed'); avvisa('fatto', e); }
-  function tagliato(t) { S.alb[t.bx + '_' + t.by] = 1; const k = G.tipoAlbero(t.bx, t.by), r = rng(t.bx * 99 + t.by * 7 + S.nato % 1000), q = 20 + S.tagli * 6; let b = 0; G.dai({ basilico: 'f', broccolo: 'f', olivo: 'f', pomodori: 'p', peperone: 'p', cipolla: 'p' }[k] || 'm', q); if (r() < .34) { b = 1 + Math.floor(r() * 3); S.ris.b += b; } G.conta('alberi'); avvisa('tagliato', { ...t, b, k }); }
+  function tagliato(t) { S.alb[t.bx + '_' + t.by] = 1; const k = G.tipoAlbero(t.bx, t.by), r = rng(t.bx * 99 + t.by * 7 + S.nato % 1000), q = 20 + 9 * Math.pow(S.tagli, 1.7); let b = 0; G.dai({ basilico: 'f', broccolo: 'f', olivo: 'f', pomodori: 'p', peperone: 'p', cipolla: 'p' }[k] || 'm', q); if (r() < .05) { b = 1; S.ris.b++; } G.conta('alberi'); avvisa('tagliato', { ...t, b, k }); }
   G.accelera = (che, x) => { // finisce subito spendendo basilico d'oro
     const f = che === 'ed' || che === 'taglio' ? x.fine : S.studio.fine, g = G.gemme((f - ora()) / 1000); if (S.ris.b < g) return false; S.ris.b -= g; if (che === 'ed') finisci(x); else if (che === 'taglio') { S.taglio.splice(S.taglio.indexOf(x), 1); tagliato(x); } else studiato(); avvisa('ris'); G.salva(); return true;
   };
@@ -169,27 +216,40 @@ const RP = {};
     let n = 0; while (S.coda.length && n++ < 4000) { const c = S.coda[0], d = G.tempoTr(c.k) * 1000; if (t < S.codaT + d) break; S.codaT += d; S.tr[c.k] = (S.tr[c.k] || 0) + 1; G.conta('tr'); if (--c.n <= 0) S.coda.shift(); avvisa('truppa', c.k); } if (!S.coda.length) S.codaT = t; RP.Clan?.passa(t);
   };
 
+  G.regalo = l => l >= 10 ? 3 : l >= 5 ? 2 : 1; // basilico d'oro al giorno dalla fontana
+
   /* ---------- comandante ---------- */
-  G.xpPer = l => Math.round(80 * Math.pow(l, 1.55)); G.esperienza = n => { S.xp += Math.round(n); let su = 0; while (S.liv < 60 && S.xp >= G.xpPer(S.liv)) { S.xp -= G.xpPer(S.liv); S.liv++; su++; } return su; };
+  G.xpPer = l => Math.round(80 * Math.pow(l, 1.55)); G.esperienza = n => { S.xp += Math.round(n); let su = 0; while (S.liv < 60 && S.xp >= G.xpPer(S.liv)) { S.xp -= G.xpPer(S.liv); S.liv++; su++; } if (su) G.appena = G.impara(); return su; };
   G.ogg = id => S.inv.find(o => o.id === id); G.indossati = () => Object.values(S.eq).map(G.ogg).filter(Boolean);
-  G.eroe = () => { const s = { atk: 34, hp: 620, dif: 0, vel: 0, ric: 0, crit: .05, cura: 0, sup: 0, spine: 0 }, k = Math.pow(1.058, S.liv - 1); G.indossati().forEach(o => { const q = G.statOgg(o); for (const x in q) s[x] += q[x]; }); const a = G.ogg(S.eq.arma); s.arma = a ? a.t : G.IMPERI[S.imp].arma; s.pref = s.arma === G.IMPERI[S.imp].arma; s.atk *= k * (1 + bonus('eroe_a')) * (s.pref ? 1.15 : 1); s.hp *= k * (1 + bonus('eroe_v')); s.dif = Math.min(.6, s.dif); s.ric = Math.min(.55, s.ric + bonus('ricarica')); s.atk = Math.round(s.atk); s.hp = Math.round(s.hp); return s; };
-  G.potenza = () => { const e = G.eroe(); return Math.round(e.atk * 9 * (1 + e.crit) + e.hp * .55 / (1 - e.dif) + Object.values(S.ab).reduce((a, l) => a + l * 14, 0)); };
+  G.eroe = () => { const s = { atk: 34, hp: 620, dif: 0, vel: 0, ric: 0, crit: .05, cura: 0, sup: 0, spine: 0 }, k = Math.pow(1.058, S.liv - 1); G.indossati().forEach(o => { const q = G.statOgg(o); for (const x in q) s[x] += q[x]; }); const a = G.ogg(S.eq.arma); s.arma = a ? a.t : G.IMPERI[S.imp].arma; s.pref = s.arma === G.IMPERI[S.imp].arma; const [qh, qa, qv] = G.IMPERI[S.imp].st; s.atk *= k * (1 + bonus('eroe_a')) * (s.pref ? 1.15 : 1) * qa; s.hp *= k * (1 + bonus('eroe_v')) * qh; s.vel += qv - 1; s.dif = Math.min(.6, s.dif); s.ric = Math.min(.55, s.ric + bonus('ricarica')); s.atk = Math.round(s.atk); s.hp = Math.round(s.hp); return s; };
+  G.potenza = () => { const e = G.eroe(); return Math.round(G.potDa(e) * (1 + .012 * Object.values(S.ab).reduce((a, l) => a + l - 1, 0))); };
+  /* il meglio per ogni posto: prova tutto quello che c'è e tiene ciò che dà più potenza */
+  G.meglio = () => { const prima = JSON.stringify(S.eq), val = o => G.statOgg(o); for (const p of ['arma', 'corazza', 'elmo', 'amuleto']) { let b = S.eq[p], v = -1; for (const o of S.inv) { if (G.OG[o.t].p !== p) continue; S.eq[p] = o.id; const q = val(o), w = G.potenza() * (1 + (q.ric || 0) * .5 + (q.vel || 0) * .4 + (q.cura || 0) * 6 + (q.sup || 0) * .4 + (q.spine || 0) * .2); if (w > v) { v = w; b = o.id; } } if (b) S.eq[p] = b; } G.salva(); return JSON.stringify(S.eq) !== prima; };
   G.nuovoOgg = (r, p) => { const L = Object.keys(G.OG).filter(k => !p || G.OG[k].p === p), o = { id: S.nog++, t: pick(L), r, l: 1, nuovo: 1 }; S.inv.push(o); return o; };
   G.costoOgg = o => G.tutto() ? 0 : Math.round(14 * Math.pow(1.38, o.l - 1) * (1 + o.r * .55)); G.maxOgg = () => Math.max(2, liv('fucina') * 2 + 1); G.vendita = o => Math.round((10 + 12 * o.r) * (1 + o.l * .4));
   G.costoAb = l => G.tutto() ? 0 : Math.round(26 * Math.pow(1.52, l - 1));
-  G.potBoss = (k, l) => Math.round((560 + G.BO.indexOf(k) * 330) * Math.pow(1.2, l - 1)); G.bossLiv = k => (S.boss[k] || 0) + 1; G.bossAperto = k => { const i = G.BO.indexOf(k); return G.tutto() || !i || (S.boss[G.BO[i - 1]] || 0) >= 1; };
+  G.vinte = k => S.boss[k] || 0; G.bossAperto = (k, d = 0) => { const i = G.BO.indexOf(k); return G.tutto() || (d ? G.vinte(k) >= d : !i || G.vinte(G.BO[i - 1]) >= 1); };
 
   /* ---------- obiettivi: uno alla volta, per imparare ---------- */
-  const fatti = k => di(k).filter(e => !(e.fine && e.nuovo)).length; // conta quando è finito, non quando si comincia
+  const fatti = k => di(k).filter(e => !(e.fine && e.nuovo)).length, diff = n => G.BO.filter(k => G.vinte(k) >= n).length; // conta quando è finito, non quando si comincia
   G.MIS = [
-    ['Costruisci un Mulino', () => fatti('mulino'), 1, 6, 'costruisci', 'mulino'], ['Costruisci una Serra', () => fatti('serra'), 1, 6, 'costruisci', 'serra'], ['Costruisci un Caseificio', () => fatti('caseificio'), 1, 8, 'costruisci', 'caseificio'], ['Togli 1 albero', () => S.cont.alberi || 0, 1, 8, 'base'], ['Costruisci la Caserma', () => fatti('caserma'), 1, 10, 'costruisci', 'caserma'], ["Costruisci l'Accampamento", () => fatti('campo'), 1, 10, 'costruisci', 'campo'],
-    ['Addestra 8 truppe', () => S.cont.tr || 0, 8, 10, 'truppe'], ["Attacca un'isola", () => S.cont.att || 0, 1, 15, 'mappa'], ['Costruisci il Portale dei boss', () => fatti('portale'), 1, 10, 'costruisci', 'portale'], ['Sconfiggi il Ratto Mangiacrosta', () => S.boss.ratto || 0, 1, 20, 'boss'],
-    ['Porta il Gran Forno al livello 2', () => G.th(), 2, 20, 'base'], ["Costruisci l'Accademia", () => fatti('accademia'), 1, 12, 'costruisci', 'accademia'], ['Completa 2 ricerche', () => S.cont.ric || 0, 2, 15, 'ricerca'], ['Entra in un clan', () => S.clan ? 1 : 0, 1, 15, 'clan'], ['Costruisci la Fucina', () => fatti('fucina'), 1, 12, 'costruisci', 'fucina'],
-    ['Potenzia un oggetto', () => S.cont.pot || 0, 1, 15, 'eroe'], ['Togli 10 alberi', () => S.cont.alberi || 0, 10, 25, 'base'], ['Vinci 5 attacchi', () => S.cont.vinti || 0, 5, 25, 'mappa'], ['Porta il Gran Forno al livello 3', () => G.th(), 3, 30, 'base'], ['Sconfiggi 3 boss diversi', () => Object.keys(S.boss).length, 3, 35, 'boss'],
-    ['Togli 30 alberi', () => S.cont.alberi || 0, 30, 40, 'base'], ['Conquista 10 isole con 3 stelle', () => S.cont.perf || 0, 10, 50, 'mappa'], ['Porta il Gran Forno al livello 5', () => G.th(), 5, 60, 'base'], ['Sconfiggi 6 boss diversi', () => Object.keys(S.boss).length, 6, 70, 'boss'], ["Sconfiggi l'Imperatore Surgelato", () => S.boss.imperatore || 0, 1, 120, 'boss'], ['Togli tutti gli alberi', () => G.alberiIn() - G.alberiRestano(), 75, 200, 'base'], ['Porta il Gran Forno al livello 10', () => G.th(), 10, 300, 'base']
+    ['Costruisci un Mulino', () => fatti('mulino'), 1, { p: 120 }, 'costruisci', 'mulino'], ['Costruisci una Serra', () => fatti('serra'), 1, { f: 120 }, 'costruisci', 'serra'], ['Costruisci un Caseificio', () => fatti('caseificio'), 1, { f: 150 }, 'costruisci', 'caseificio'], ['Togli 1 albero', () => S.cont.alberi || 0, 1, { f: 150 }, 'base'], ['Costruisci la Caserma', () => fatti('caserma'), 1, { p: 250 }, 'costruisci', 'caserma'], ["Costruisci l'Accampamento", () => fatti('campo'), 1, { p: 250 }, 'costruisci', 'campo'],
+    ['Addestra 8 truppe', () => S.cont.tr || 0, 8, { p: 300 }, 'truppe'], ["Vinci un attacco a un'isola", () => S.cont.vinti || 0, 1, { s: 20 }, 'mappa'], ['Costruisci la Fucina', () => fatti('fucina'), 1, { m: 250 }, 'costruisci', 'fucina'], ['Potenzia un oggetto', () => S.cont.pot || 0, 1, { s: 20 }, 'eroe'], ['Porta il Gran Forno al livello 2', () => G.th(), 2, { s: 30 }, 'base'],
+    ['Porta il comandante al livello 4', () => S.liv, 4, { s: 40 }, 'mappa'], ['Costruisci il Portale dei boss', () => fatti('portale'), 1, { s: 40 }, 'costruisci', 'portale'], ['Sconfiggi il Ratto Mangiacrosta', () => S.boss.ratto || 0, 1, { s: 80 }, 'boss'],
+    ['Costruisci la Fontana della fetta', () => fatti('fontana'), 1, { m: 800 }, 'costruisci', 'fontana'], ["Costruisci l'Accademia", () => fatti('accademia'), 1, { s: 50 }, 'costruisci', 'accademia'], ['Entra in un clan', () => S.clan ? 1 : 0, 1, { s: 50 }, 'clan'], ['Completa 2 ricerche', () => S.cont.ric || 0, 2, { s: 60 }, 'ricerca'], ['Compra una nuova terra', () => Object.keys(S.terre).length, 1, { s: 150 }, 'terre'],
+    ['Porta il Gran Forno al livello 3', () => G.th(), 3, { s: 120 }, 'base'], ['Vinci 15 attacchi', () => S.cont.vinti || 0, 15, { s: 150 }, 'mappa'], ['Sconfiggi 3 boss diversi', () => diff(1), 3, { s: 250 }, 'boss'], ['Togli 15 alberi', () => S.cont.alberi || 0, 15, { s: 200 }, 'base'], ['Batti un boss a Difficile', () => diff(2), 1, { s: 300 }, 'boss'], ['Conquista 20 isole con 3 stelle', () => S.cont.perf || 0, 20, { s: 400 }, 'mappa'],
+    ['Porta il Gran Forno al livello 5', () => G.th(), 5, { b: 2 }, 'base'], ['Sconfiggi 6 boss diversi', () => diff(1), 6, { s: 900 }, 'boss'], ['Batti un boss a Estremo', () => diff(3), 1, { s: 1200 }, 'boss'], ["Sconfiggi l'Imperatore Surgelato", () => S.boss.imperatore || 0, 1, { b: 3 }, 'boss'], ['Compra tutte le terre', () => Object.keys(S.terre).length, 4, { s: 4000 }, 'terre'],
+    ['Togli tutti gli alberi', () => G.alberiIn() - G.alberiRestano(), 75, { b: 3 }, 'base'], ['Batti un boss a Incubo', () => diff(4), 1, { s: 5000 }, 'boss'], ['Porta il Gran Forno al livello 10', () => G.th(), 10, { b: 5 }, 'base'], ['Batti tutti i boss a Incubo', () => diff(4), 8, { b: 10 }, 'boss']
   ];
-  G.missione = () => { const m = G.MIS[S.mis]; if (!m) return null; const v = Math.min(m[2], m[1]()); return { t: T(m[0]), v, n: m[2], b: m[3], va: m[4], ok: v >= m[2] }; };
-  G.riscuoti = () => { const m = G.missione(); if (!m || !m.ok) return 0; S.ris.b += m.b; S.mis++; avvisa('ris'); G.salva(); return m.b; };
+  G.missione = () => { const m = G.MIS[S.mis]; if (!m) return null; const v = Math.min(m[2], m[1]()), [r, q] = Object.entries(m[3])[0]; return { t: T(m[0]), v, n: m[2], r, q, va: m[4], ok: v >= m[2] }; };
+  const premia = o => { for (const r in o) 'fpm'.includes(r) ? G.dai(r, o[r]) : S.ris[r] += o[r]; avvisa('ris'); }; G.premia = premia;
+  G.riscuoti = () => { const m = G.missione(); if (!m || !m.ok) return null; premia(G.MIS[S.mis][3]); S.mis++; G.salva(); return m; };
+
+  /* ---------- ordini del giorno: tre, diversi ogni giorno, e un baule se li fai tutti ---------- */
+  const ORD = { vinti: ['Vinci {n} attacchi', () => 2 + rnd(2)], stelle: ['Ottieni {n} stelle', () => 5 + rnd(4)], tr: ['Addestra {n} truppe', () => 15 + 5 * G.th()], racc: ['Raccogli {n} risorse', () => Math.round(G.capacita() * .35 / 100) * 100], sfide: ['Sfida {n} boss', () => 2], ed: ['Completa {n} lavori', () => 2], doni: ['Dona {n} volte al clan', () => 2] };
+  G.ordini = () => { const g = oggi(); if (S.ord?.g !== g) { const K = shuffle(Object.keys(ORD).filter(k => (k !== 'doni' || S.clan) && (k !== 'sfide' || G.liv('portale')))).slice(0, 3); S.ord = { g, l: K.map(k => ({ k, n: ORD[k][1](), da: S.cont[k] || 0 })), ok: 0 }; G.salva(); } return S.ord.l.map(o => ({ ...o, t: T(ORD[o.k][0], { n: G.num(o.n) }), v: Math.min(o.n, (S.cont[o.k] || 0) - o.da), s: Math.round(14 * Math.pow(1.45, G.th() - 1)) })); };
+  G.ORD = ORD; G.ritiraOrdine = i => { const o = G.ordini()[i]; if (!o || o.preso || o.v < o.n) return 0; S.ord.l[i].preso = 1; S.ris.s += o.s; avvisa('ris'); G.salva(); return o.s; };
+  G.ordiniPronti = () => { if (!S) return 0; const L = G.ordini(); return L.filter(o => !o.preso && o.v >= o.n).length + (L.every(o => o.preso) && !S.ord.ok ? 1 : 0); };
 })();
 /* codice segreto: regno di prova con tutto il meglio, non viene salvato */
-RP.sblocca = () => { if (!RP.carica()) RP.inizia('diavola'); const S = RP.S; S.ris = { f: 9e5, p: 9e5, m: 9e5, b: 9999, s: 99999 }; S.liv = Math.max(S.liv, 30); Object.keys(RP.OG).forEach(t => S.inv.push({ id: S.nog++, t, r: 3, l: 5 })); Object.keys(RP.AB).forEach(k => { S.ab[k] = Math.max(S.ab[k] || 0, 5); }); };
+RP.sblocca = () => { if (!RP.carica()) RP.inizia('diavola'); const S = RP.S; S.ris = { f: 9e5, p: 9e5, m: 9e5, b: 9999, s: 99999 }; S.liv = Math.max(S.liv, 30); Object.keys(RP.OG).forEach(t => S.inv.push({ id: S.nog++, t, r: 3, l: 5 })); RP.abili().forEach(k => { S.ab[k] = Math.max(S.ab[k] || 0, 5); }); };

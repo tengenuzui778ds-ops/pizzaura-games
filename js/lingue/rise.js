@@ -59,7 +59,6 @@ Studia ricette che migliorano tutto il regno.¦Studies recipes that improve the 
 Fucina¦Forge¦Forja
 Potenzia armi, elmi e armature del comandante.¦Upgrades your commander's weapons, helmets and armour.¦Mejora armas, cascos y armaduras del comandante.
 Circolo del clan¦Clan hall¦Sede del clan
-Il clan aiuta a costruire e manda rinforzi.¦Your clan helps you build and sends reinforcements.¦El clan ayuda a construir y manda refuerzos.
 Cannone a calzoni¦Calzone cannon¦Cañón de calzones
 Spara calzoni che esplodono sulle truppe vicine.¦Fires calzones that explode on nearby troops.¦Dispara calzones que explotan sobre las tropas.
 Mercato¦Market¦Mercado
@@ -135,26 +134,10 @@ Collana d'aglio¦Garlic necklace¦Collar de ajo
 Ciondolo basilico¦Basil pendant¦Colgante de albahaca
 Anello di mozzarella¦Mozzarella ring¦Anillo de mozzarella
 Ciondolo ardente¦Blazing pendant¦Colgante ardiente
-Scatto al burro¦Butter dash¦Carrera con mantequilla
-Scivola veloce e travolge chi incontra.¦Slide fast and knock down anyone in the way.¦Te deslizas rápido y arrollas a quien pillas.
 Onda di sugo¦Sauce wave¦Onda de salsa
-Un anello di sugo spinge via i nemici.¦A ring of sauce pushes enemies away.¦Un anillo de salsa empuja a los enemigos.
 Sorso di basilico¦Sip of basil¦Sorbo de albahaca
-Recuperi subito una parte della vita.¦Recover part of your health at once.¦Recuperas al momento parte de la vida.
-Pioggia di olive¦Olive rain¦Lluvia de aceitunas
-Olive pesanti cadono sul nemico.¦Heavy olives fall on the enemy.¦Aceitunas pesadas caen sobre el enemigo.
-Scudo di crosta¦Crust shield¦Escudo de corteza
 Una crosta assorbe i prossimi danni.¦A crust absorbs the next hits.¦Una corteza absorbe los próximos golpes.
-Trappola filante¦Cheesy trap¦Trampa de queso
-Formaggio appiccicoso: chi ci passa rallenta.¦Sticky cheese: anyone crossing it slows down.¦Queso pegajoso: quien pasa va más lento.
-Torretta peperoncino¦Chili turret¦Torreta de guindilla
-Spara da sola per qualche secondo.¦Shoots on its own for a few seconds.¦Dispara sola durante unos segundos.
-Vortice di farina¦Flour whirlwind¦Torbellino de harina
 Risucchia i nemici e li trita.¦Sucks enemies in and grinds them.¦Absorbe a los enemigos y los tritura.
-Furia piccante¦Spicy rage¦Furia picante
-Per 6 secondi attacchi molto più veloce.¦For 6 seconds you attack much faster.¦Durante 6 segundos atacas mucho más rápido.
-Meteora di mozzarella¦Mozzarella meteor¦Meteorito de mozzarella
-La più potente: una mozzarella gigante dal cielo.¦The strongest: a giant mozzarella from the sky.¦La más potente: una mozzarella gigante del cielo.
 Eruzione¦Eruption¦Erupción
 Tre ondate di lava in tutte le direzioni.¦Three waves of lava in every direction.¦Tres oleadas de lava en todas direcciones.
 Fonduta reale¦Royal fondue¦Fondue real
@@ -199,12 +182,8 @@ Completa 2 ricerche¦Finish 2 research projects¦Completa 2 investigaciones
 Entra in un clan¦Join a clan¦Entra en un clan
 Costruisci la Fucina¦Build the Forge¦Construye la Forja
 Potenzia un oggetto¦Upgrade an item¦Mejora un objeto
-Togli 10 alberi¦Clear 10 trees¦Quita 10 árboles
-Vinci 5 attacchi¦Win 5 attacks¦Gana 5 ataques
 Porta il Gran Forno al livello 3¦Get the Great Oven to level 3¦Sube el Gran Horno al nivel 3
 Sconfiggi 3 boss diversi¦Defeat 3 different bosses¦Derrota a 3 jefes distintos
-Togli 30 alberi¦Clear 30 trees¦Quita 30 árboles
-Conquista 10 isole con 3 stelle¦Conquer 10 islands with 3 stars¦Conquista 10 islas con 3 estrellas
 Porta il Gran Forno al livello 5¦Get the Great Oven to level 5¦Sube el Gran Horno al nivel 5
 Sconfiggi 6 boss diversi¦Defeat 6 different bosses¦Derrota a 6 jefes distintos
 Sconfiggi l'Imperatore Surgelato¦Defeat the Frozen Emperor¦Derrota al Emperador Congelado
@@ -212,11 +191,9 @@ Togli tutti gli alberi¦Clear every tree¦Quita todos los árboles
 Porta il Gran Forno al livello 10¦Get the Great Oven to level 10¦Sube el Gran Horno al nivel 10
 Torna alla base¦Back to base¦Volver a la base
 Mare di sugo¦Sauce sea¦Mar de salsa
-Altre isole¦Other islands¦Otras islas
 Impero {n}¦{n} empire¦Imperio {n}
 Bottino¦Loot¦Botín
 Difese¦Defences¦Defensas
-Isola conquistata¦Island conquered¦Isla conquistada
 Attacca¦Attack¦Atacar
 Hai poche truppe: addestrane altre, oppure vai con il solo comandante.¦You have few troops: train more, or go with just your commander.¦Tienes pocas tropas: entrena más o ve solo con el comandante.
 Il tuo regno¦Your kingdom¦Tu reino
@@ -288,7 +265,6 @@ Nuova abilità¦New ability¦Nueva habilidad
 Apri il baule¦Open the chest¦Abrir el cofre
 Sconfitto¦Defeated¦Derrotado
 Al boss restava il {n}% di vita.¦The boss had {n}% health left.¦Al jefe le quedaba el {n}% de vida.
-Potenzia armi e abilità con le spezie, poi riprova.¦Upgrade weapons and abilities with spices, then try again.¦Mejora armas y habilidades con especias y vuelve a intentarlo.
 Riprova¦Try again¦Reintentar
 Comandante¦Commander¦Comandante
 Gratis¦Free¦Gratis
@@ -351,16 +327,12 @@ Costruisci il Portale dei boss per entrare nelle arene.¦Build the Boss portal t
 La tua potenza¦Your power¦Tu poder
 Cresce con livello, armi, armature e abilità.¦Grows with level, weapons, armour and abilities.¦Crece con nivel, armas, armaduras y habilidades.
 Alla pari¦Even match¦Igualado
-Durissimo¦Brutal¦Durísimo
 Prima sconfiggi {n}¦First defeat {n}¦Antes derrota a {n}
-Insegna: {n}¦Teaches: {n}¦Enseña: {n}
-Nuovi oggetti nei bauli dei boss.¦Find new items in boss chests.¦Nuevos objetos en los cofres de los jefes.
 Con la Fucina li potenzi.¦The Forge lets you upgrade them.¦Con la Forja los mejoras.
 Fondi 3 oggetti uguali per rarità¦Fuse 3 items of the same rarity¦Funde 3 objetos de la misma rareza
 Super¦Super¦Súper
 Scegli l'abilità da mettere in questo posto.¦Choose the ability for this slot.¦Elige la habilidad para este hueco.
 Tocca un posto per cambiare abilità.¦Tap a slot to change ability.¦Toca un hueco para cambiar de habilidad.
-La insegna {n}¦Taught by {n}¦La enseña {n}
 Potenza¦Power¦Poder
 Equipaggiamento¦Equipment¦Equipo
 Abilità¦Abilities¦Habilidades
@@ -394,7 +366,6 @@ Non c'è posto: togli qualche albero¦No room: clear some trees¦No hay sitio: q
 Ti manca basilico d'oro¦You need more golden basil¦Te falta albahaca de oro
 Costruttori liberi. Con una Casa del pizzaiolo ne avrai uno in più.¦Builders are free. A Pizza maker's house gives you one more.¦Constructores libres. Con una Casa del pizzero tendrás uno más.
 Costruttori liberi¦Builders are free¦Constructores libres
-Ti mancano spezie: sconfiggi i boss¦You need spices: defeat bosses¦Te faltan especias: derrota jefes
 Tocca prima un posto in alto¦Tap a slot at the top first¦Toca primero un hueco de arriba
 Hai già preso il regalo di oggi. Torna domani!¦You already took today's gift. Come back tomorrow!¦Ya has cogido el regalo de hoy. ¡Vuelve mañana!
 Ricominciare il regno?¦Restart your kingdom?¦¿Reiniciar el reino?
@@ -433,7 +404,6 @@ Qualcuno ha spezie da vendere?¦Anyone got spices to sell?¦¿Alguien vende espe
 Ho tolto altri dieci alberi, che fatica¦Cleared ten more trees, I'm exhausted¦He quitado otros diez árboles, qué cansancio
 Il Golem di Parmigiano è durissimo¦The Parmesan Golem is brutal¦El Gólem de Parmesano es durísimo
 Mandati i rinforzi!¦Reinforcements sent!¦¡Refuerzos enviados!
-Oggi provo la Meteora di mozzarella¦Trying out the Mozzarella meteor today¦Hoy pruebo el Meteorito de mozzarella
 Gran bella base, complimenti!¦Great base, well done!¦¡Qué base tan bonita, enhorabuena!
 Domani do il massimo in guerra¦I'll give it my all in the war tomorrow¦Mañana lo doy todo en la guerra
 Benvenuto nel clan!¦Welcome to the clan!¦¡Te damos la bienvenida al clan!
@@ -460,11 +430,9 @@ Chiudi qui, che abbiamo da fare.¦Close this, we've got work to do.¦Cierra esto
 Largo! Ogni albero in meno è un pezzo di regno in più.¦Make way! One less tree means a bit more kingdom.¦¡Paso! Un árbol menos es un trozo más de reino.
 Tocca Togli: ci guadagni pure qualche ingrediente.¦Tap Remove: you even get a few ingredients out of it.¦Toca Quitar: encima ganas algún ingrediente.
 Ora facciamo spazio. Tocca questo albero.¦Now let's make some room. Tap this tree.¦Ahora hagamos sitio. Toca este árbol.
-Il Gran Forno sta crescendo. Intanto raccogli e costruisci.¦The Great Oven is growing. Meanwhile, collect and build.¦El Gran Horno está creciendo. Mientras, recoge y construye.
 Tocca Migliora: se mancano risorse, raccoglile dagli edifici.¦Tap Upgrade: if you're short on resources, collect them from your buildings.¦Toca Mejorar: si faltan recursos, recógelos en los edificios.
 Tocca il Gran Forno e miglioralo: sblocca nuovi edifici.¦Tap the Great Oven and upgrade it: it unlocks new buildings.¦Toca el Gran Horno y mejóralo: desbloquea edificios nuevos.
 Un regno senza soldati dura poco. Costruisci la Caserma.¦A kingdom without soldiers doesn't last. Build the Barracks.¦Un reino sin soldados dura poco. Construye el Cuartel.
-Hai fretta? Finisci ora: costa pochissimo basilico d'oro.¦In a hurry? Finish now: it costs next to no golden basil.¦¿Tienes prisa? Termina ya: cuesta poquísima albahaca de oro.
 Si stanno allenando. Chiudi pure, finiscono da soli.¦They're training. You can close this, they'll finish on their own.¦Están entrenando. Cierra si quieres, acaban solos.
 Le truppe si stanno allenando: un attimo e sono pronte.¦The troops are training: they'll be ready in a moment.¦Las tropas están entrenando: en un momento estarán listas.
 Tocca +5 due volte: il Fante Pomodoro costa poco ed è coraggioso.¦Tap +5 twice: the Tomato Soldier is cheap and brave.¦Toca +5 dos veces: el Soldado Tomate cuesta poco y es valiente.
@@ -504,4 +472,222 @@ Poi manda il comandante. Quando il suo ritratto si illumina, toccalo di nuovo: f
 Che spettacolo! Sai costruire, attaccare e battere i boss: non mi servi più… cioè, non ti servo più!¦What a show! You can build, attack and beat bosses: I don't need you any more… I mean, you don't need me!¦¡Qué espectáculo! Sabes construir, atacar y vencer a los jefes: ya no te necesito… digo, ¡ya no me necesitas!
 Da qui vai da solo. Quando vuoi un consiglio, tocca la mia faccia in alto: io sono sempre in giro per il regno.¦You're on your own from here. Whenever you want advice, tap my face at the top: I'm always around the kingdom.¦Desde aquí sigues tú. Cuando quieras un consejo, toca mi cara arriba: siempre ando por el reino.
 Questo regno è perfetto, capo. Io mi siedo, tu goditi la vista.¦This kingdom is perfect, boss. I'll take a seat, you enjoy the view.¦Este reino está perfecto, jefe. Yo me siento, tú disfruta de la vista.
+Il clan aiuta a costruire, manda rinforzi e combatte i boss con te.¦The clan helps you build, sends reinforcements and fights bosses with you.¦El clan ayuda a construir, manda refuerzos y lucha contra los jefes contigo.
+Carica di fuoco¦Fire charge¦Carga de fuego
+Scatta avanti e lascia una scia che brucia.¦Dashes forward and leaves a burning trail.¦Se lanza hacia delante y deja una estela que quema.
+Cerchio di brace¦Ember ring¦Círculo de brasas
+Un anello di brace scotta tutti e li spinge via.¦A ring of embers burns everyone and pushes them back.¦Un anillo de brasas quema a todos y los aparta.
+Olio piccante¦Chilli oil¦Aceite picante
+Per 6 secondi attacchi a velocità doppia.¦Double attack speed for 6 seconds.¦Durante 6 segundos atacas al doble de velocidad.
+Vulcano tascabile¦Pocket volcano¦Volcán de bolsillo
+Un vulcano lancia lava sul nemico per 9 secondi.¦A volcano throws lava at the enemy for 9 seconds.¦Un volcán lanza lava al enemigo durante 9 segundos.
+Colata filante¦Cheese flow¦Colada de queso
+Un lago di formaggio rallenta e scotta chi ci cammina.¦A lake of cheese slows and burns anyone who walks on it.¦Un lago de queso frena y quema a quien lo pisa.
+Crosta reale¦Royal crust¦Corteza real
+Forma dal cielo¦Wheel from above¦Queso del cielo
+Una forma gigante piomba sul nemico.¦A giant wheel of cheese crashes onto the enemy.¦Un queso gigante cae sobre el enemigo.
+Tassa del re¦King's tax¦Impuesto del rey
+Ruba vita al nemico e la tiene per sé.¦Steals health from the enemy and keeps it.¦Roba vida al enemigo y se la queda.
+Ventaglio di petali¦Petal fan¦Abanico de pétalos
+Nove petali affilati trapassano tutto.¦Nine sharp petals cut through everything.¦Nueve pétalos afilados lo atraviesan todo.
+Passo d'ombra¦Shadow step¦Paso de sombra
+Appare alle spalle del nemico: il colpo dopo è triplo.¦Appears behind the enemy: the next hit does triple damage.¦Aparece detrás del enemigo: el siguiente golpe es triple.
+Corazza di spine¦Thorn armour¦Coraza de espinas
+Per 6 secondi subisce metà danni e li restituisce.¦For 6 seconds takes half damage and sends it back.¦Durante 6 segundos recibe la mitad de daño y lo devuelve.
+Marchio della Lady¦Lady's mark¦Marca de la Lady
+Il nemico segnato subisce il 40% di danni in più per 8 secondi.¦The marked enemy takes 40% more damage for 8 seconds.¦El enemigo marcado recibe un 40% más de daño durante 8 segundos.
+Lancio dell'ancora¦Anchor throw¦Lanzamiento de ancla
+Un'ancora pesante va, colpisce e torna indietro.¦A heavy anchor flies out, hits and comes back.¦Un ancla pesada va, golpea y vuelve.
+Un'onda spinge via i nemici e cancella i loro colpi.¦A wave pushes enemies away and wipes out their shots.¦Una ola aparta a los enemigos y borra sus disparos.
+Ciurma di acciughe¦Anchovy crew¦Tripulación de anchoas
+Sei acciughe inseguono il nemico e mordono.¦Six anchovies chase the enemy and bite.¦Seis anchoas persiguen al enemigo y muerden.
+Bordata¦Broadside¦Andanada
+Dieci palle di cannone in fila verso il nemico.¦Ten cannonballs in a line towards the enemy.¦Diez balas de cañón en fila hacia el enemigo.
+Radici¦Roots¦Raíces
+Radici che bloccano quasi del tutto chi ci passa.¦Roots that almost stop anyone who crosses them.¦Raíces que casi paran a quien pasa por encima.
+Recupera subito una parte della vita.¦Recovers part of your health right away.¦Recupera al momento parte de la vida.
+Semi vivi¦Living seeds¦Semillas vivas
+Tre piantine sparano semi per 8 secondi.¦Three little plants shoot seeds for 8 seconds.¦Tres plantitas disparan semillas durante 8 segundos.
+Vortice di foglie¦Leaf whirlwind¦Torbellino de hojas
+Ananas rimbalzante¦Bouncing pineapple¦Piña saltarina
+Rimbalza quattro volte ed esplode a ogni salto.¦Bounces four times and explodes at every jump.¦Rebota cuatro veces y explota en cada salto.
+Surf sul sugo¦Sauce surfing¦Surf en la salsa
+Una scivolata lunghissima in cui niente lo colpisce.¦A very long slide during which nothing can hit him.¦Un deslizamiento larguísimo en el que nada le da.
+Totem tiki¦Tiki totem¦Tótem tiki
+Vicino al totem recupera vita e attacca più veloce.¦Near the totem he heals and attacks faster.¦Cerca del tótem recupera vida y ataca más rápido.
+Pioggia di cocchi¦Coconut rain¦Lluvia de cocos
+Quattordici cocchi cadono intorno al nemico.¦Fourteen coconuts fall around the enemy.¦Catorce cocos caen alrededor del enemigo.
+Granata ketchup¦Ketchup grenade¦Granada de kétchup
+Una grande esplosione e una pozza che scotta.¦A big explosion and a scalding puddle.¦Una gran explosión y un charco que quema.
+Torretta würstel¦Sausage turret¦Torreta de salchicha
+Spara da sola per 9 secondi.¦Shoots on its own for 9 seconds.¦Dispara sola durante 9 segundos.
+Raffica totale¦Full burst¦Ráfaga total
+Trenta patatine a ventaglio in tre secondi, anche mentre corre.¦Thirty fries in a spread over three seconds, even on the run.¦Treinta patatas en abanico en tres segundos, incluso corriendo.
+Trincea di pane¦Bread trench¦Trinchera de pan
+Un muro di casse e una protezione per ripararsi.¦A wall of crates and a shield to take cover.¦Un muro de cajas y una protección para cubrirse.
+Mani di brace¦Ember hands¦Manos de brasa
+Ogni colpo lascia una scottatura che brucia ancora.¦Every hit leaves a burn that keeps hurting.¦Cada golpe deja una quemadura que sigue ardiendo.
+Scorza dura¦Tough rind¦Corteza dura
+Sotto metà vita subisce il 25% di danni in meno.¦Below half health he takes 25% less damage.¦Por debajo de media vida recibe un 25% menos de daño.
+Quinta foglia¦Fifth leaf¦Quinta hoja
+Un colpo ogni cinque è sempre critico.¦Every fifth hit is always critical.¦Uno de cada cinco golpes es siempre crítico.
+Vento in poppa¦Tailwind¦Viento en popa
+I suoi colpi vanno più lontano e più veloci.¦His shots fly further and faster.¦Sus disparos llegan más lejos y más rápido.
+Linfa vitale¦Lifesap¦Savia vital
+Recupera vita da solo, anche mentre combatte.¦Heals on his own, even in the middle of a fight.¦Recupera vida solo, incluso mientras lucha.
+Botto tropicale¦Tropical blast¦Estallido tropical
+Le sue esplosioni sono molto più larghe.¦His explosions are much wider.¦Sus explosiones son mucho más amplias.
+Ritmo serrato¦Tight rhythm¦Ritmo intenso
+Più colpi mette a segno di fila, più fanno male.¦The more hits he lands in a row, the more they hurt.¦Cuantos más golpes seguidos acierta, más duelen.
+Normale¦Normal¦Normal
+Difficile già così: arriva preparato.¦Already tough: come prepared.¦Ya es difícil así: ven preparado.
+Colpi più veloci e aiutanti che tornano.¦Faster attacks and helpers that keep coming.¦Golpes más rápidos y ayudantes que vuelven.
+Estremo¦Extreme¦Extremo
+Due attacchi insieme e quasi nessuna pausa.¦Two attacks at once and almost no breaks.¦Dos ataques a la vez y casi sin pausas.
+Incubo¦Nightmare¦Pesadilla
+Sempre infuriato, e il cielo ti cade addosso.¦Always enraged, and the sky falls on you.¦Siempre furioso, y el cielo se te cae encima.
+Isola del Grano¦Wheat Island¦Isla del Trigo
+Campi dorati: la farina cresce più in fretta.¦Golden fields: flour grows faster.¦Campos dorados: la harina crece más rápido.
+Isola dei Pomodori¦Tomato Island¦Isla de los Tomates
+Terra rossa, pomodori enormi.¦Red soil, huge tomatoes.¦Tierra roja, tomates enormes.
+Isola del Latte¦Milk Island¦Isla de la Leche
+Pascoli morbidi e mozzarella ovunque.¦Soft pastures and mozzarella everywhere.¦Pastos suaves y mozzarella por todas partes.
+Isola del Vulcano¦Volcano Island¦Isla del Volcán
+Il fuoco che tempra truppe e comandante.¦The fire that hardens troops and commander.¦El fuego que templa a tropas y comandante.
+Vinci {n} attacchi¦Win {n} attacks¦Gana {n} ataques
+Ottieni {n} stelle¦Get {n} stars¦Consigue {n} estrellas
+Addestra {n} truppe¦Train {n} troops¦Entrena {n} tropas
+Raccogli {n} risorse¦Collect {n} resources¦Recoge {n} recursos
+Sfida {n} boss¦Challenge {n} bosses¦Desafía a {n} jefes
+Completa {n} lavori¦Finish {n} building jobs¦Completa {n} obras
+Dona {n} volte al clan¦Donate to the clan {n} times¦Dona {n} veces al clan
+Vinci un attacco a un'isola¦Win an attack on an island¦Gana un ataque a una isla
+Porta il comandante al livello 4¦Get your commander to level 4¦Sube al comandante al nivel 4
+Costruisci la Fontana della fetta¦Build the Slice fountain¦Construye la Fuente de la porción
+Compra una nuova terra¦Buy a new land¦Compra una tierra nueva
+Vinci 15 attacchi¦Win 15 attacks¦Gana 15 ataques
+Togli 15 alberi¦Remove 15 trees¦Quita 15 árboles
+Batti un boss a Difficile¦Beat a boss on Hard¦Vence a un jefe en Difícil
+Conquista 20 isole con 3 stelle¦Conquer 20 islands with 3 stars¦Conquista 20 islas con 3 estrellas
+Batti un boss a Estremo¦Beat a boss on Extreme¦Vence a un jefe en Extremo
+Compra tutte le terre¦Buy all the lands¦Compra todas las tierras
+Batti un boss a Incubo¦Beat a boss on Nightmare¦Vence a un jefe en Pesadilla
+Batti tutti i boss a Incubo¦Beat every boss on Nightmare¦Vence a todos los jefes en Pesadilla
+Si ripopola tra {t}¦Repopulates in {t}¦Se repuebla en {t}
+Conquista prima un'isola vicina¦Conquer a nearby island first¦Conquista antes una isla cercana
+Mina!¦Mine!¦¡Mina!
+Il regno può crescere: tocca qui e guarda le isole in vendita.¦The kingdom can grow: tap here and see the islands for sale.¦El reino puede crecer: toca aquí y mira las islas en venta.
+Il Gran Forno cresce: ci vuole un po'. Intanto attacca altre isole, oppure torna più tardi.¦The Great Oven is growing: it takes a while. Meanwhile attack more islands, or come back later.¦El Gran Horno está creciendo: tarda un poco. Mientras, ataca más islas o vuelve más tarde.
+Il comandante sale di livello combattendo: conquista altre isole!¦Your commander levels up by fighting: conquer more islands!¦El comandante sube de nivel luchando: ¡conquista más islas!
+Quel boss è più forte di noi. Attacca le isole e potenzia le armi, poi torniamo.¦That boss is stronger than us. Attack islands and power up your weapons, then we'll be back.¦Ese jefe es más fuerte que nosotros. Ataca islas y mejora las armas, luego volvemos.
+Tocca Potenzia: costa qualche spezia.¦Tap Power up: it costs a few spices.¦Toca Mejorar: cuesta unas especias.
+Tocca l'arma che indossi.¦Tap the weapon you're using.¦Toca el arma que llevas.
+{n} combatte con te¦{n} is fighting with you¦{n} lucha contigo
+{n} ti chiede aiuto contro un boss: guarda nel clan¦{n} wants help with a boss: check the clan¦{n} te pide ayuda contra un jefe: mira en el clan
+Boss insieme¦Bosses together¦Jefes juntos
+Con i compagni il boss ha più vita, ma attacca anche loro. Le spezie aumentano per ogni compagno.¦With clan mates the boss has more health, but attacks them too. You get more spices for every mate.¦Con compañeros el jefe tiene más vida, pero también los ataca a ellos. Hay más especias por cada compañero.
+In attesa...¦Waiting...¦Esperando...
+Entra nell'arena¦Enter the arena¦Entra en la arena
+Potenza consigliata¦Recommended power¦Poder recomendado
+Prima vinci a {n}¦Win on {n} first¦Primero gana en {n}
+Richieste di oggi: {n}¦Requests today: {n}¦Peticiones de hoy: {n}
+I compagni sono guidati dal gioco.¦Clan mates are controlled by the game.¦Los compañeros los controla el juego.
+Per oggi hai già chiesto tre volte¦You've already asked three times today¦Hoy ya lo has pedido tres veces
+{n} ti chiede aiuto¦{n} is asking for help¦{n} te pide ayuda
+Vado¦I'm in¦Voy
+No¦No¦No
+Squadra pronta: {n}¦Team ready: {n}¦Equipo listo: {n}
+Chiedi ai compagni di combattere con te¦Ask your mates to fight with you¦Pide a los compañeros que luchen contigo
+Tocca per comprarla¦Tap to buy it¦Toca para comprarla
+A terra! I compagni resistono¦You're down! Your mates hold on¦¡Has caído! Los compañeros resisten
+{n} perde la pazienza: colpi più forti!¦{n} loses patience: harder hits!¦{n} pierde la paciencia: ¡golpes más fuertes!
+Arrivano gli aiutanti!¦Here come the helpers!¦¡Llegan los ayudantes!
+Di nuovo in piedi!¦Back on your feet!¦¡De nuevo en pie!
+Ti rialzi tra {n}¦Back up in {n}¦Te levantas en {n}
+Sbloccata la difficoltà {n}¦{n} difficulty unlocked¦Dificultad {n} desbloqueada
+Consigliata¦Recommended¦Recomendado
+Attacca le isole: danno spezie, esperienza e bauli per diventare più forte.¦Attack islands: they give spices, experience and chests to make you stronger.¦Ataca islas: dan especias, experiencia y cofres para hacerte más fuerte.
+La potenza c'è: studia i suoi colpi e riprova.¦You have the power: study the boss's attacks and try again.¦Tienes el poder: estudia sus golpes y vuelve a intentarlo.
+Attacca le isole¦Attack islands¦Atacar islas
+Dote¦Trait¦Don
+Ordini del giorno¦Orders of the day¦Órdenes del día
+Nuove terre¦New lands¦Tierras nuevas
+Nuova terra: {n}!¦New land: {n}!¦Tierra nueva: ¡{n}!
+Qui va bene!¦This spot works!¦¡Aquí va bien!
+Occupato da un albero¦Blocked by a tree¦Ocupado por un árbol
+Qui c'è il mare di sugo¦That's the sauce sea¦Aquí está el mar de salsa
+Occupato: {n}¦Taken: {n}¦Ocupado: {n}
+Sei più forte¦You're stronger¦Eres más fuerte
+Molto dura¦Very tough¦Muy duro
+Quasi impossibile¦Nearly impossible¦Casi imposible
+Cresce con livello, armi, armature e abilità. Le spezie si trovano attaccando le isole.¦It grows with level, weapons, armour and abilities. You get spices by attacking islands.¦Crece con nivel, armas, armaduras y habilidades. Las especias se consiguen atacando islas.
+Chiedi al clan di combattere con te¦Ask the clan to fight with you¦Pide al clan que luche contigo
+Isole sommerse vicino al regno. Quando ne compri una, emerge dal sugo e un ponte la unisce a casa.¦Sunken islands near your kingdom. When you buy one, it rises from the sauce and a bridge links it to home.¦Islas hundidas cerca del reino. Cuando compras una, emerge de la salsa y un puente la une a casa.
+Vai a vederla¦Go and see it¦Ir a verla
+Compra¦Buy¦Comprar
+Tre ordini nuovi ogni giorno. Cambiano tra {t}.¦Three new orders every day. They change in {t}.¦Tres órdenes nuevas cada día. Cambian en {t}.
+Preso¦Taken¦Cobrado
+Baule già aperto: torna domani¦Chest already opened: come back tomorrow¦Cofre ya abierto: vuelve mañana
+Baule del giorno¦Daily chest¦Cofre del día
+Si apre quando ritiri tutti e tre i premi.¦It opens once you've taken all three rewards.¦Se abre cuando cobras los tres premios.
+Equipaggia il meglio¦Equip the best¦Equipar lo mejor
+Nuovi oggetti nei bauli di boss, tesori e ordini del giorno.¦New items come from boss, treasure and daily chests.¦Hay objetos nuevos en los cofres de jefes, tesoros y órdenes del día.
+Si sblocca al livello {n}¦Unlocks at level {n}¦Se desbloquea al nivel {n}
+In guerra¦At war¦En la guerra
+Super in guerra¦Super at war¦Súper en la guerra
+Ti mancano spezie: attacca le isole¦You need more spices: attack islands¦Te faltan especias: ataca islas
+Fatto: potenza {n}¦Done: power {n}¦Hecho: poder {n}
+Indossi già il meglio¦You're already wearing the best¦Ya llevas lo mejor
+Comprare {n}?¦Buy {n}?¦¿Comprar {n}?
+Resta tua per sempre.¦It's yours forever.¦Es tuya para siempre.
+Non ora¦Not now¦Ahora no
+Qualcuno viene con me contro un boss?¦Anyone coming with me against a boss?¦¿Alguien viene conmigo contra un jefe?
+Chi viene con me contro il boss?¦Who's coming with me against the boss?¦¿Quién viene conmigo contra el jefe?
+Arrivo io!¦I'm coming!¦¡Voy yo!
+Prato¦Meadow¦Pradera
+Dune di farina¦Flour dunes¦Dunas de harina
+Neve di mozzarella¦Mozzarella snow¦Nieve de mozzarella
+Terra piccante¦Spicy land¦Tierra picante
+Bosco di pesto¦Pesto woods¦Bosque de pesto
+Melanzana viola¦Purple eggplant¦Berenjena morada
+Soffio di fuoco¦Fire breath¦Soplo de fuego
+Incendia tutti gli edifici davanti a sé, che continuano a bruciare.¦Sets every building ahead on fire, and they keep burning.¦Incendia todos los edificios que tiene delante, que siguen ardiendo.
+Un anello di lava intorno a lui brucia ogni cosa.¦A ring of lava around him burns everything.¦Un anillo de lava a su alrededor lo quema todo.
+Mazzata filante¦Cheesy smash¦Mazazo de queso
+Colpo lento e pesante: danneggia tutto intorno e gli ridà un po' di vita.¦A slow, heavy blow: damages everything around and gives him back some health.¦Golpe lento y pesado: daña todo alrededor y le devuelve algo de vida.
+Copre le truppe vicine con uno scudo di formaggio.¦Covers nearby troops with a cheese shield.¦Cubre a las tropas cercanas con un escudo de queso.
+Foglie che rimbalzano¦Bouncing leaves¦Hojas que rebotan
+Ogni foglia colpisce fino a tre edifici.¦Each leaf hits up to three buildings.¦Cada hoja golpea hasta tres edificios.
+Gira come una trottola: niente la ferisce e taglia tutto.¦She spins like a top: nothing hurts her and she cuts everything.¦Gira como una peonza: nada la hiere y lo corta todo.
+Cannonata da lontano¦Long-range cannon¦Cañonazo de lejos
+Spara da lontanissimo e mira prima alle difese.¦Fires from very far away and aims at defences first.¦Dispara desde lejísimos y apunta antes a las defensas.
+Un'onda travolge tutti gli edifici in fila.¦A wave sweeps through every building in line.¦Una ola arrasa todos los edificios en fila.
+Semi curativi¦Healing seeds¦Semillas curativas
+Ogni colpo cura le truppe vicine.¦Every shot heals nearby troops.¦Cada golpe cura a las tropas cercanas.
+Cura tutto l'esercito e addormenta le difese per 5 secondi.¦Heals the whole army and puts defences to sleep for 5 seconds.¦Cura a todo el ejército y duerme las defensas durante 5 segundos.
+Ananas a grappolo¦Cluster pineapple¦Piña de racimo
+Esplosione larga che rimbalza su un secondo edificio.¦A wide explosion that bounces onto a second building.¦Explosión amplia que rebota en un segundo edificio.
+Nove ananas cadono sugli edifici più vicini.¦Nine pineapples fall on the nearest buildings.¦Nueve piñas caen sobre los edificios más cercanos.
+Mitraglia di mais¦Corn machine gun¦Metralleta de maíz
+Raffica continua, velocissima.¦A non-stop, super fast burst.¦Ráfaga continua y rapidísima.
+Per 8 secondi tutto l'esercito attacca e corre più veloce.¦For 8 seconds the whole army attacks and runs faster.¦Durante 8 segundos todo el ejército ataca y corre más rápido.
+Isola ricca¦Rich island¦Isla rica
+Bottino più che doppio.¦More than double the loot.¦Más del doble de botín.
+Fortezza¦Fortress¦Fortaleza
+Molte difese in più, ma tante spezie.¦Many more defences, but lots of spices.¦Muchas más defensas, pero muchas especias.
+Isola del tesoro¦Treasure island¦Isla del tesoro
+Con 3 stelle trovi un baule.¦Get 3 stars to find a chest.¦Con 3 estrellas encuentras un cofre.
+Ci sono!¦I'm here!¦¡Aquí estoy!
+Arrivo, prendo le armi¦Coming, just grabbing my weapons¦Voy, cojo las armas
+Con te ovunque, andiamo!¦With you anywhere, let's go!¦Contigo adonde sea, ¡vamos!
+Che squadra!¦What a team!¦¡Menudo equipo!
+Lo abbiamo steso!¦We flattened it!¦¡Lo hemos tumbado!
+Il prossimo lo vogliamo più grosso¦We want the next one bigger¦El próximo lo queremos más grande
+La Fontana regala basilico d'oro ogni giorno: è l'unico modo per averlo spesso.¦The Fountain gives golden basil every day: it's the only way to get it often.¦La Fuente regala albahaca de oro cada día: es la única forma de tenerla a menudo.
+Per il Gran Forno servono più risorse: il bottino delle isole è la strada più veloce!¦The Great Oven needs more resources: island loot is the fastest way!¦El Gran Horno necesita más recursos: ¡el botín de las islas es lo más rápido!
+Ci mancano risorse: andiamo a prendercele sulle isole!¦We're short on resources: let's go and get them on the islands!¦Nos faltan recursos: ¡vamos a por ellos a las islas!
+Capo, qui è cambiato tutto! Il tuo comandante ora ha quattro abilità solo sue, e i boss hanno quattro difficoltà: si aprono una alla volta.¦Boss, everything has changed! Your commander now has four abilities of their own, and bosses have four difficulties that open one at a time.¦¡Jefe, aquí ha cambiado todo! Tu comandante tiene ahora cuatro habilidades solo suyas y los jefes, cuatro dificultades que se abren de una en una.
+Intorno al regno ci sono isole sommerse da comprare, e il mare non finisce più: più vai lontano, più le isole sono forti.¦There are sunken islands to buy around the kingdom, and the sea never ends: the further you go, the stronger the islands get.¦Alrededor del reino hay islas hundidas para comprar y el mar ya no se acaba: cuanto más lejos vas, más fuertes son las islas.
+Il basilico d'oro è diventato raro: te ne restano al massimo dieci, poi uno al giorno dalla Fontana. Usalo bene!¦Golden basil is rare now: you keep ten at most, then you get one a day from the Fountain. Use it well!¦La albahaca de oro ahora es rara: te quedan diez como mucho y luego una al día de la Fuente. ¡Úsala bien!
+Costa più di quanto sta nelle dispense: migliora la Dispensa¦It costs more than your pantries can hold: upgrade the Pantry¦Cuesta más de lo que cabe en las despensas: mejora la Despensa
 `.trim().split('\n').forEach(r => { const [it, en, es] = r.split('¦'); DIZ.en[it] = en; DIZ.es[it] = es; });
