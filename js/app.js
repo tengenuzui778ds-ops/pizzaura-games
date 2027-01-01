@@ -1,5 +1,5 @@
 /* Pizzaura Games - cielo, avvio, schermate, partite */
-const VERSIONE = '3.1.1';
+const VERSIONE = '3.2.0';
 
 /* ---------- sfondo dipinto, con le cose che cadono davanti ---------- */
 const Cielo = (() => {
@@ -27,10 +27,9 @@ const Cielo = (() => {
     else if (g === 'oro') N(44, q => { const y = ((q.y + t * (.025 + q.z * .05)) % 1) * h, a = Math.abs(Math.sin(t * (1.5 + q.z * 2) + q.o)); c.globalAlpha = a; stella(c, q.x * w + Math.sin(t * .6 + q.o) * 14, y, 1.5 + q.z * 4 * a, q.o, q.i % 4 ? '#ffd85a' : '#fff6cf'); });
     c.restore();
   }
-  /* dentro ai giochi i pezzi spariscono del tutto dietro a scritte e pulsanti, invece di intravedersi */
-  let buchi = [], tb = 0; function cercaBuchi() { buchi = []; if (!dentro) return; dentro.querySelectorAll('.barra *, .campo *').forEach(e => { if (!(e.tagName === 'BUTTON' || e.tagName === 'INPUT' || [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim()))) return; const r = e.getBoundingClientRect(); if (r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < h) buchi.push([r.left - 5, r.top - 4, r.right + 5, r.bottom + 4]); }); }
+  /* i pezzi cadono sempre, in ogni schermata: la tela sta in fondo a tutto, dietro a scritte, carte e pulsanti */
   function disegna() {
-    c.setTransform(Art.DPR, 0, 0, Art.DPR, 0, 0); c.clearRect(0, 0, w, h); if (dentro && performance.now() - tb > 260) { tb = performance.now(); cercaBuchi(); } const cadi = p => { const x = p.x + ox * (4 + p.z * 26), y = p.y - sy * (.05 + p.z * .3); let a = 1; if (dentro) { const r = p.s * .46, cop = buchi.some(b => x > b[0] - r && x < b[2] + r && y > b[1] - r && y < b[3] + r); p.a = clamp((p.a ?? 1) + (cop ? -.16 : .1), 0, 1); if (CALMO() && cop) p.a = 0; a = p.a; if (a <= 0) return; } Art.giro(c, p.k, x, y, p.s, p.g, p.r, a); };
+    c.setTransform(Art.DPR, 0, 0, Art.DPR, 0, 0); c.clearRect(0, 0, w, h); const cadi = p => Art.giro(c, p.k, p.x + ox * (4 + p.z * 26), p.y - sy * (.05 + p.z * .3), p.s, p.g, p.r);
     P.forEach(p => p.z < .5 && cadi(p)); if (!dentro) grani(tema()); P.forEach(p => p.z >= .5 && cadi(p));
   }
   function passo(dt) { t += dt; ox += (tx - ox) * Math.min(1, dt * 4); P.forEach(p => { p.y += p.v * dt * forza; p.x += Math.sin(t + p.o) * 10 * dt; p.g += p.vg * dt * (forza > 1 ? 3 : 1); p.r += p.vg * .5 * dt; if (p.y - sy * (.05 + p.z * .3) > h + 70) { nuovo(p, true); p.y += sy * (.05 + p.z * .3); } }); }
@@ -38,7 +37,7 @@ const Cielo = (() => {
   addEventListener('resize', () => { misura(); if (acceso) disegna(); }); addEventListener('pointermove', e => { tx = (e.clientX / w - .5) * 2; }, { passive: true }); misura();
   return {
     /* la stessa cascata vale per tutte le schermate: dentro = la sezione del gioco che la ospita dietro di sé */
-    accendi(si, dove = null) { if (si === acceso && giro && dove === dentro) return; if (dove !== dentro || cv.parentNode !== (dove || document.body)) { dentro = dove; buchi = []; tb = 0; dove ? dove.prepend(cv) : sf.after(cv); } sy = 0; acceso = si; giro++; sf.hidden = !si || !!dove; if (si) { if (CALMO()) disegna(); else requestAnimationFrame(loop); } }, tocca() { forza = 6; setTimeout(() => forza = 1, 900); },
+    accendi(si, dove = null) { if (si === acceso && giro && dove === dentro) return; if (dove !== dentro || cv.parentNode !== (dove || document.body)) { dentro = dove; dove ? dove.prepend(cv) : sf.after(cv); } sy = 0; acceso = si; giro++; sf.hidden = !si || !!dove; if (si) { if (CALMO()) disegna(); else requestAnimationFrame(loop); } }, tocca() { forza = 6; setTimeout(() => forza = 1, 900); },
     scorri(y) { sy = y; sf.style.setProperty('--sy', (-Math.min(60, y * .07)).toFixed(1) + 'px'); if (CALMO() && acceso) disegna(); }, ridisegna: disegna, sfondo, semina
   };
 })();

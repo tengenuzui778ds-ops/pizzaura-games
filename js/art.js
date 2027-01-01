@@ -13,7 +13,7 @@ const Art = (() => {
     const [k, id] = n.split(':');
     if (k === 'pizza') return 'p_' + id; if (k === 'copertina') return 'c_' + id; if (k === 'giro') return 't_' + id; if (k === 'scacchi') return 'x_' + id;
     if (k === 'r') return 'r' + id; if (k === 'tema') return 'sf_' + id; if (k === 'mini') return 'sm_' + id;
-    if (VOLTO.test(k)) return 'v_' + k; if (['piatto', 'legno', 'sugo', 'nube', 'logo', 'aura1'].includes(k) || /^n[2-5s]$/.test(k)) return k; return 's_' + k;
+    if (VOLTO.test(k)) return 'v_' + k; if (['piatto', 'legno', 'sugo', 'nube', 'nube1', 'nube2', 'nube3', 'mtesta', 'mcorpo', 'logo', 'aura1'].includes(k) || /^n[2-5s]$/.test(k)) return k; return 's_' + k;
   };
   const src = n => n.startsWith('em:') ? EMO.uri(n) : BASE + file(n) + '.webp'; // em: = emoji disegnate (emoji.js)
   /* ---------- caricamento ---------- */
@@ -88,7 +88,7 @@ const Art = (() => {
     c.fillStyle = lin(c, x, y + top, x, y + h, T[1], T[2]); c.fillRect(x, y + top, w, h - top); c.fillStyle = lin(c, x, 0, x + w, 0, 'rgba(255,255,255,.28)', 'rgba(255,255,255,0)', 'rgba(70,20,0,.2)'); c.fillRect(x, y + top, w, h - top);
     c.fillStyle = 'rgba(90,40,10,.4)'; c.fillRect(x, y + top, w, 1.6); c.save(); c.beginPath(); c.rect(x, y + top, w, h - top); c.clip(); c.fillStyle = T[3] || '#d9281c'; const q = (h - top) * .17; for (let i = 0; x + i * q < x + w; i++) c.fillRect(x + i * q, y + h - q * (i % 2 ? 2 : 1) - 1, q, q); c.restore();
   }
-  const nuvola = (c, x, y, w, a = 1) => { const i = img('nube'); if (pronta(i)) { c.save(); c.globalAlpha *= a; c.drawImage(i, x, y, w, w * i.naturalHeight / i.naturalWidth); c.restore(); } };
+  const nuvola = (c, x, y, w, a = 1, k = 0) => { const i = img('nube' + (k % 4 || '')); if (pronta(i)) { c.save(); c.globalAlpha *= a; c.drawImage(i, x, y, w, w * i.naturalHeight / i.naturalWidth); c.restore(); } };
   const riempi = (c, n, x, y, w, h, a = 1) => { const i = img(n); if (!pronta(i)) return false; const k = Math.max(w / i.naturalWidth, h / i.naturalHeight), W = i.naturalWidth * k, H = i.naturalHeight * k; c.save(); c.globalAlpha *= a; c.beginPath(); c.rect(x, y, w, h); c.clip(); c.drawImage(i, x + (w - W) / 2, y + (h - H) / 2, W, H); c.restore(); return true; };
   return { DPR, src, img, pronta, carica, get, put, giro, GIRI, cascata, pioggia, tag, hydrate, GUSTI, IDS, scatter, componi, rad, lin, disc, oval, rr, blob, box, nuvola, riempi };
 })();

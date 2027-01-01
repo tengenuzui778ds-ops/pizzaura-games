@@ -1,6 +1,6 @@
 # Pizzaura Games
 
-26 giochi a tema pizza, da soli o in gruppo con un solo telefono, più **Rise of Pizza**: scegli un impero tra sette gusti, costruisci il regno e allargalo con nuove isole, attacca un mare senza fine e sfida otto boss a quattro difficoltà, anche insieme a tre amici veri, sullo stesso WiFi o online. In italiano, inglese e spagnolo.
+26 giochi a tema pizza, da soli o in gruppo con un solo telefono, più **Rise of Pizza**: scegli un impero tra sette gusti, costruisci il regno e allargalo con nuove isole, attacca un mare senza fine e sfida otto boss a quattro difficoltà, anche insieme a tre amici veri, sullo stesso WiFi o online. Con la lista amici visiti le loro isole, mandi un regalo al giorno e li inviti ai boss. In italiano, inglese e spagnolo.
 
 ## [Scarica l'app per Android](https://raw.githubusercontent.com/tengenuzui778ds-ops/pizzaura-games/main/pizzaura-games.apk)
 
@@ -10,4 +10,4 @@
 
 A ogni avvio l'app controlla se c'è una versione nuova e la installa da sola.
 
-Si gioca anche senza internet. Se accetti il salvataggio online, nome scelto nell'app e progressi vengono salvati su un server e chi gestisce il gioco può vederli: si spegne dal profilo, e la copia online viene cancellata.
+Si gioca anche senza internet. Se accetti il salvataggio online, nome scelto nell'app e progressi vengono salvati su un server e chi gestisce il gioco può vederli. Gli amici che accetti vedono nome, isola, potenza e quando sei online, e nient'altro. Si spegne dal profilo, e la copia online viene cancellata.

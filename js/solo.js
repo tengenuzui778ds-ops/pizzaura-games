@@ -83,32 +83,33 @@ GIOCHI.torre = {
 };
 
 /* ========== Pizza volante ========== */
-function mattarello(c, x, y, w, h, su) {
-  const m = 28, g = Art.lin(c, x, 0, x + w, 0, '#a9692f', '#f5cf97', [.3, '#fbe0b4'], [.62, '#dda260'], [1, '#8a4f20']); c.fillStyle = Art.lin(c, x + w * .3, 0, x + w * .7, 0, '#8e1210', '#ff6a55', '#7c1013');
-  const my = su ? y : y + h - m - 6; Art.rr(c, x + w * .32, my, w * .36, m + 6, 9); c.fill(); Art.oval(c, x + w * .5, su ? y + 5 : y + h - 5, w * .22, 9, 0, '#c42419');
-  const by = su ? y + m : y - 20, bh = h - m + 20; c.fillStyle = g; Art.rr(c, x, by, w, bh, 13); c.fill(); c.save(); c.clip(); c.strokeStyle = 'rgba(120,64,20,.28)'; c.lineWidth = 1.5; for (let i = 0; i < 5; i++) { const X = x + w * (.14 + i * .19); c.beginPath(); for (let k = 0; k <= bh; k += 26) c.lineTo(X + Math.sin(k * .02 + i * 2) * 4, by + k); c.stroke(); } c.restore();
-  c.fillStyle = 'rgba(255,255,255,.4)'; Art.rr(c, x + w * .2, by + 10, 5, Math.max(8, bh - 20), 3); c.fill(); c.fillStyle = 'rgba(90,40,10,.3)'; const e = su ? by : by + bh - 12; Art.rr(c, x, e, w, 12, 8); c.fill();
+/* mattarello tornito: impugnatura laccata, anello d'ottone, corpo di faggio che si allunga quanto serve; un velo di farina sulla punta */
+function mattarello(c, x, y, w, h, su, seme = 0) {
+  const t = Art.img('mtesta'), b = Art.img('mcorpo'); if (!Art.pronta(t) || !Art.pronta(b)) return; const k = w / t.naturalWidth, th = t.naturalHeight * k, bh = b.naturalHeight * k; c.save(); if (su) c.translate(x, y); else { c.translate(x, y + h); c.scale(1, -1); }
+  c.save(); c.beginPath(); c.rect(-4, th * .68, w + 8, Math.max(0, h - th * .68)); c.clip(); for (let i = 0, Y = th * .68; Y < h; i++, Y += bh - 1) { if (i % 2 === (seme & 1)) c.drawImage(b, 0, Y, w, bh); else { c.save(); c.translate(0, Y + bh); c.scale(1, -1); c.drawImage(b, 0, 0, w, bh); c.restore(); } } c.restore(); c.drawImage(t, 0, 0, w, th);
+  const f = c.createLinearGradient(0, th * .6, 0, th * 1.9); f.addColorStop(0, 'rgba(255,250,236,.5)'); f.addColorStop(1, 'rgba(255,250,236,0)'); c.fillStyle = f; c.beginPath(); c.moveTo(w * .03, th * .6); c.lineTo(w * .97, th * .6); c.lineTo(w * .97, th * 1.25); for (let i = 6; i >= 0; i--) c.quadraticCurveTo(w * (.03 + .94 * (i + .5) / 7), th * (1.28 + .5 * Math.abs(Math.sin(i * 2.7 + seme))), w * (.03 + .94 * i / 7), th * (1.16 + .2 * Math.abs(Math.sin(i * 1.9 + seme)))); c.fill(); c.restore();
 }
 GIOCHI.volante = {
   modo: 'solo', arcade: 1, nome: 'Pizza volante', breve: 'Tocca e schiva i mattarelli', bg: '#58b6e8', fg: '#35100c',
   come: 'Ogni tocco è un battito di basilico. Passa tra i mattarelli e raccogli i pomodorini.',
   avvia(campo, api) {
-    const fx = Effetti(); let W, H, y, v = 0, P = [], punti = 0, sup = 0, t = 0, via = false, morto = false, ala = 0, sc = 0, r = 0, scia = []; const X = () => W * .28; api.segna('0');
+    Art.carica(['mtesta', 'mcorpo', 'nube', 'nube1', 'nube2', 'nube3']); const fx = Effetti(); let W, H, y, v = 0, P = [], punti = 0, sup = 0, t = 0, via = false, morto = false, ala = 0, sc = 0, r = 0, scia = []; const X = () => W * .28; api.segna('0');
     const muori = () => { if (morto) return; morto = true; G.scossa = 1; Suono('splat'); vibra(200); fx.schizzo(X(), y, '#ffc53d', 30, 420); fx.pezzi(X(), y, 'salame', 5, 30); fx.pezzi(X(), y, 'basilico', 4, 30); setTimeout(() => api.fine({ punti, aura: punti * 1.7 + 3, etichetta: T('Punti tra mattarelli e pomodorini.') }), 700); };
     const G = {
       misura(w, h) { W = w; H = h; if (y == null) y = h * .42; }, giu() { if (morto) return; via = true; v = -405; ala = 1; Suono('ala'); }, tasto(k) { if (k === ' ' || k === 'ArrowUp') { G.giu(); return true; } },
       passo(dt) {
         t += dt; fx.passo(dt); ala = Math.max(0, ala - dt * 4); if (!via) { y = H * .42 + Math.sin(t * 3) * 9; sc += 120 * dt; return; } v += 1320 * dt; y += v * dt; r = lerp(r, clamp(v / 700, -.5, 1.1), .16); if (morto) { r += dt * 7; return; }
         const vx = Math.min(235, 150 + sup * 2.2); sc += vx * dt; scia.push([X(), y, 1]); scia.forEach(s => { s[0] -= vx * dt; s[2] -= dt * 2.6; }); scia = scia.filter(s => s[2] > 0); const l = P[P.length - 1];
-        if (!l || l.x < W - Math.max(205, W * .54)) { const g = Math.max(138, 196 - sup * 1.5), lo = 60 + g / 2, hi = H - 90 - g / 2, cy = l ? clamp(l.cy + (Math.random() - .5) * 400, lo, hi) : lerp(lo, hi, .3 + Math.random() * .4); P.push({ x: W + 30, cy, g, p: Math.random() < .55 ? { y: cy + (Math.random() - .5) * g * .4 } : null }); }
+        if (!l || l.x < W - Math.max(205, W * .54)) { const g = Math.max(138, 196 - sup * 1.5), lo = 60 + g / 2, hi = H - 90 - g / 2, cy = l ? clamp(l.cy + (Math.random() - .5) * 400, lo, hi) : lerp(lo, hi, .3 + Math.random() * .4); P.push({ x: W + 30, cy, g, s: rnd(99), p: Math.random() < .55 ? { y: cy + (Math.random() - .5) * g * .4 } : null }); }
         for (const o of P) { o.x -= vx * dt; const px = X(); if (px + 19 > o.x && px - 19 < o.x + 58 && (y - 21 < o.cy - o.g / 2 || y + 21 > o.cy + o.g / 2)) muori(); if (!o.ok && o.x + 58 < px) { o.ok = 1; punti++; sup++; api.segna(String(punti)); Suono('tap'); } if (o.p && Math.hypot(o.x + 29 - px, o.p.y - y) < 42) { fx.schizzo(o.x + 29, o.p.y, '#ff5a3c', 12, 200); o.p = null; punti += 2; api.segna(String(punti)); Suono('prendi'); fx.scritta(px, y - 40, '+2', '#d9281c', 28); } } P = P.filter(o => o.x > -80); if (y > H - 46 || y < -60) muori();
       },
       disegna(c, w, h) {
         c.fillStyle = Art.lin(c, 0, 0, 0, h, '#2f98d8', '#8ed6f2', '#ffeab0'); c.fillRect(-10, -10, w + 20, h + 20); Art.disc(c, w * .82, h * .15, w * .5, Art.rad(c, w * .82, h * .15, w * .5, 'rgba(255,248,200,.75)', 'rgba(255,248,200,0)')); put(c, 'pizza:margherita', w * .82, h * .15, 96, t * .12);
         { const i = Art.img('tema:golfo'); if (Art.pronta(i)) { const H2 = h * 1.04, W2 = H2 * i.naturalWidth / i.naturalHeight, o = (sc * .16) % (W2 * 2); for (let k = -1; k * W2 - o < w; k++) { const x = k * W2 - o; if (x + W2 < 0) continue; c.save(); c.translate(x + W2 / 2, 0); if (((k % 2) + 2) % 2) c.scale(-1, 1); c.drawImage(i, -W2 / 2 - .5, h - H2, W2 + 1, H2); c.restore(); } } }
-        for (let i = 0; i < 3; i++) { const cw = 130 + i * 30, tot = w + cw, x = tot - ((sc * (.2 + i * .07) + i * tot * .37) % tot) - cw; Art.nuvola(c, x, h * (.04 + i * .12), cw, .55); }
+        /* nuvole su tre distanze: le lontane piccole, pallide e lente, le vicine grandi e più svelte */
+        for (const [i, cw, v, yy, al] of [[0, 92, .05, .2, .6], [1, 78, .06, .07, .55], [2, 104, .07, .33, .6], [3, 176, .13, .03, .85], [4, 158, .15, .24, .82], [5, 268, .27, .1, .96]]) { const tot = w + cw + 90, x = tot - ((sc * v + t * (3 + v * 20) + i * tot * .382) % tot) - cw; Art.nuvola(c, x, h * yy + Math.sin(t * .5 + i) * 3, cw, al, i); }
         for (let i = 0; i < 4; i++) { const tot = w + 320, x = tot - ((sc * .3 + i * tot / 4) % tot) - 160; put(c, 'pizza:' + ['diavola', 'formaggi', 'ortolana', 'margherita'][i], x, h + 60, 330, 0, 1, 1, .72); }
-        P.forEach(o => { mattarello(c, o.x, -10, 58, o.cy - o.g / 2 + 10, false); mattarello(c, o.x, o.cy + o.g / 2, 58, h - o.cy - o.g / 2 + 20, true); if (o.p) { Art.disc(c, o.x + 29, o.p.y, 28, Art.rad(c, o.x + 29, o.p.y, 28, 'rgba(255,240,170,.8)', 'rgba(255,240,170,0)')); Art.giro(c, 'pomodorino', o.x + 29, o.p.y, 42, t * .5); } }); quadri(c, -10, h - 26, w + 20, 36, 13, '#d9281c', '#fff8ea', sc);
+        P.forEach(o => { mattarello(c, o.x, -10, 58, o.cy - o.g / 2 + 10, false, o.s); mattarello(c, o.x, o.cy + o.g / 2, 58, h - o.cy - o.g / 2 + 20, true, o.s + 1); if (o.p) { Art.disc(c, o.x + 29, o.p.y, 28, Art.rad(c, o.x + 29, o.p.y, 28, 'rgba(255,240,170,.8)', 'rgba(255,240,170,0)')); Art.giro(c, 'pomodorino', o.x + 29, o.p.y, 42, t * .5); } }); quadri(c, -10, h - 26, w + 20, 36, 13, '#d9281c', '#fff8ea', sc);
         scia.forEach(s => { c.globalAlpha = s[2] * .35; Art.disc(c, s[0] - 18, s[1], 13 * s[2], '#fff6d0'); }); c.globalAlpha = 1; const x = X(), f = Math.sin(t * 16) * .25 + ala * .9; c.save(); c.translate(x, y); c.rotate(r); put(c, 'basilico', -27, -4 - ala * 8, 46, -1.1 + f); put(c, morto ? 'fetta-ko' : ala > .5 ? 'fetta-wow' : 'fetta-ciao', 0, 0, 78, -.15); put(c, 'basilico', -19, 5 - ala * 10, 42, -.9 + f); c.restore(); fx.disegna(c); if (!via) cartello(c, w, h, T('Tocca per volare'), 1, .24, 32);
       }
     }; return arcade(campo, api, G);

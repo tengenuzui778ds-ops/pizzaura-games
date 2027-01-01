@@ -1,8 +1,8 @@
 {
- "codice": 11,
- "nome": "3.1.1",
- "zip": "pizzaura-11.zip",
- "sha256": "c9633a364aa0dc4437920a281c17cb54a88d6b7a002b904f0c053ef0ffbb8722",
- "apk": 10,
+ "codice": 12,
+ "nome": "3.2.0",
+ "zip": "pizzaura-12.zip",
+ "sha256": "db47df34e19f58cf4dbd3e97a4fee724b7c8b71c40f647f5b355ffee24e37e29",
+ "apk": 12,
  "apkUrl": "pizzaura-games.apk"
 }

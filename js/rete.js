@@ -12,7 +12,7 @@ const Rete = (() => {
   /* una novità mandata da chi gestisce: si applica una volta sola */
   function applica(o) {
     if (C.fatti.includes(o.n)) return; if (o.tipo === 'azzera') { Dati.regno(null); avviso('impasto-zen', T('Il tuo regno di Rise of Pizza è stato azzerato')); if (qui === 'rise' || qui === 'profilo' || qui === 'home') mostra(qui === 'rise' ? 'home' : qui, null, 1); }
-    else if (o.tipo === 'dai') { const L = ['f', 'p', 'm', 'b', 's'].filter(k => +o.dati?.[k] > 0); Dati.dona(Object.fromEntries(L.map(k => [k, Math.floor(+o.dati[k])]))); if (L.length) { RP.avvisa?.('ris'); festa(40); Suono('moneta'); avviso(RP.RIS[L[0]][1], T('Regalo: {t}', { t: L.map(k => `+${RP.num(+o.dati[k])} ${T(RP.RIS[k][0])}`).join(', ') })); } }
+    else if (o.tipo === 'dai') { const L = ['f', 'p', 'm', 'b', 's'].filter(k => +o.dati?.[k] > 0); Dati.dona(Object.fromEntries(L.map(k => [k, Math.floor(+o.dati[k])]))); if (L.length) { RP.avvisa?.('ris'); festa(40); Suono('moneta'); avviso(RP.RIS[L[0]][1], T(o.dati.da ? 'Regalo di {n}: {t}' : 'Regalo: {t}', { n: esc(String(o.dati.da || '').slice(0, 14)), t: L.map(k => `+${RP.num(+o.dati[k])} ${T(RP.RIS[k][0])}`).join(', ') })); } }
     C.fatti.push(o.n); scrivi(KEY, C);
   }
   async function sincronizza() {
@@ -43,6 +43,7 @@ const Rete = (() => {
   async function interruttore(si) { C.si = si; scrivi(KEY, C); if (si) return sincronizza(); metti(''); if (C.id && linea()) { const r = await chiedi('/api/elimina', { id: C.id, k: C.k }); if (r.ok) { C.id = ''; C.k = ''; C.base = 0; scrivi(KEY, C); } } }
   return {
     SERVER, Telefono, chiedi, linea, serveRete, avvia, sincronizza, cambiato: () => programma(), frase, riprendi, interruttore, mostraCodice, get si() { return C.si; }, get id() { return C.id; },
+    amici: async (az, o = {}) => !C.si || !C.id ? { s: 0, e: 'spento' } : chiedi('/api/amici/' + az, { id: C.id, k: C.k, ...o }, 9000),
     /* gestione: il codice lo controlla solo il server */
     get gestore() { return !!g; }, async entraGestore(codice, imposta) { const r = await chiedi('/api/admin/entra', { codice, ...(C.si && C.id ? { id: C.id, k: C.k } : {}), ...(imposta ? { imposta: 1 } : {}) }); if (r.ok) g = r.g; return r.ok ? '' : r.e || 'rete'; }, async gestisci(az, o = {}) { const r = await chiedi('/api/admin/' + az, { g, ...o }); if (r.e === 'sessione') g = null; return r; }
   };

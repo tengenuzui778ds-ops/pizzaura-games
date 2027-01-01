@@ -126,7 +126,7 @@ const RP = {};
   Object.defineProperty(G, 'S', { get: () => S }); G.ora = ora;
   const nuovo = imp => {
     const t = ora(); let id = 1; const e = (k, x, y, l = 1) => ({ id: id++, k, x, y, l, tb: t });
-    return { v: 3, imp, nato: t, visto: t, ris: { f: 1300, p: 1300, m: 700, b: 10, s: 20 }, ed: [e('forno', 10, 10), e('casa', 15, 11), e('dispensa', 11, 15)], nid: 20, alb: {}, tagli: 0, taglio: [], tr: { fante: 6 }, coda: [], codaT: 0, ric: {}, studio: null, liv: 1, xp: 0, inv: [{ id: 1, t: G.IMPERI[imp].arma, r: 0, l: 1 }, { id: 2, t: 'c_cartone', r: 0, l: 1 }], nog: 3, eq: { arma: 1, corazza: 2 }, ab: { [G.abili(imp)[0]]: 1 }, sl: [G.abili(imp)[0], '', ''], boss: {}, tro: 0, mare: {}, terre: {}, vseme: 1 + rnd(9e5), clan: null, diario: [], mis: 0, cont: {}, font: '', scudo: t + 36e5 * 8, tutto: 0 };
+    return { v: 3, imp, nato: t, visto: t, ris: { f: 1300, p: 1300, m: 700, b: 10, s: 20 }, ed: [e('forno', 10, 10), e('casa', 15, 11), e('dispensa', 11, 15)], nid: 20, alb: {}, tagli: 0, taglio: [], tr: { fante: 6 }, coda: [], codaT: 0, ric: {}, studio: null, liv: 1, xp: 0, inv: [{ id: 1, t: G.IMPERI[imp].arma, r: 0, l: 1 }, { id: 2, t: 'c_cartone', r: 0, l: 1 }], nog: 3, eq: { arma: 1, corazza: 2 }, ab: { [G.abili(imp)[0]]: 1 }, sl: [G.abili(imp)[0], '', ''], boss: {}, tro: 0, mare: {}, terre: {}, dec: [], str: {}, mag: {}, vseme: 1 + rnd(9e5), clan: null, diario: [], mis: 0, cont: {}, font: '', scudo: t + 36e5 * 8, tutto: 0 };
   };
   /* regni delle versioni prima: abilità nuove, difficoltà dei boss, basilico d'oro raro, mare infinito */
   function migra() {
@@ -134,9 +134,11 @@ const RP = {};
     for (const k in S.boss) S.boss[k] = S.boss[k] >= 5 ? 2 : S.boss[k] ? 1 : 0; S.mis = G.MIS.findIndex(m => m[1]() < m[2]); if (S.mis < 0) S.mis = G.MIS.length;
   }
   G.impara = () => { const n = []; G.abili().forEach(k => { if (!S.ab[k] && S.liv >= G.AB[k].lv) { S.ab[k] = 1; n.push(k); const i = S.sl.findIndex(x => !x); if (i >= 0) S.sl[i] = k; } }); return n; };
-  G.carica = () => { S = Dati.d.rise && Dati.d.rise.imp ? Dati.d.rise : null; if (S) { S.cont = S.cont || {}; S.taglio = S.taglio || []; migra(); } return S; };
+  G.carica = () => { mio = null; S = Dati.d.rise && Dati.d.rise.imp ? Dati.d.rise : null; if (S) { S.cont = S.cont || {}; S.taglio = S.taglio || []; S.dec = S.dec || []; S.str = S.str || {}; S.mag = S.mag || {}; migra(); } return S; };
   G.inizia = imp => { Dati.d.rise = S = nuovo(imp); const r = Dati.d.doni; if (r) { for (const k in r) S.ris[k] = (S.ris[k] || 0) + r[k]; delete Dati.d.doni; } Dati.salva(); };
-  G.salva = () => { if (S) { S.visto = ora(); Dati.salva(); } }; G.ascolta = f => { listen.add(f); return () => listen.delete(f); }; const avvisa = (ev, d) => listen.forEach(f => f(ev, d)); G.avvisa = avvisa;
+  /* in visita da un amico si guarda il suo regno senza toccare il proprio */
+  let mio = null; G.visita = s => { if (!mio) mio = S; S = s; }; G.finevisita = () => { if (mio) { S = mio; mio = null; } }; Object.defineProperty(G, 'ospite', { get: () => !!mio });
+  G.salva = () => { if (S && !mio) { S.visto = ora(); Dati.salva(); } }; G.ascolta = f => { listen.add(f); return () => listen.delete(f); }; const avvisa = (ev, d) => listen.forEach(f => f(ev, d)); G.avvisa = avvisa;
   G.conta = (k, n = 1) => { S.cont[k] = (S.cont[k] || 0) + n; };
   G.tutto = () => Dati.tutto; // codice: tutto gratis e subito, senza salvare
 
@@ -189,11 +191,35 @@ const RP = {};
   G.costoTerra = k => G.tutto() ? {} : G.TERRE[k].c;
   G.compraTerra = k => { const t = G.TERRE[k]; if (S.terre[k]) return 'max'; if (G.th() < t.th && !G.tutto()) return 'forno'; if (!G.paga(G.costoTerra(k))) return 'ris'; S.terre[k] = ora(); G.conta('terre'); G.salva(); return ''; };
 
+  /* ---------- decorazioni: si mettono subito e servono solo a fare bello il regno ---------- */
+  G.DECO = { // l: lato in caselle; str: strada, sta a terra e ci si può mettere sopra; i: misure dell'immagine [larga, alta, piede x, piede y, fotogrammi, colonne]
+    ciottoli: { n: 'Ciottoli', l: 1, str: 1, c: { f: 60 } }, mattoni: { n: 'Mattoni', l: 1, str: 1, c: { p: 60 } }, farina: { n: 'Sentiero di semola', l: 1, str: 1, c: { f: 40 } }, marmo: { n: 'Lastre di marmo', l: 1, str: 1, c: { m: 90 } }, tovaglia: { n: 'Tovaglia a quadri', l: 1, str: 1, c: { m: 70 } },
+    vaso: { n: 'Vaso di basilico', l: 1, c: { f: 250 } }, aiuola: { n: 'Aiuola', l: 1, c: { f: 300 } }, siepe: { n: 'Siepe', l: 1, c: { f: 200 } }, girasoli: { n: 'Girasoli', l: 1, c: { p: 350 } }, limone: { n: 'Limone in vaso', l: 1, c: { p: 450 } }, cipresso: { n: 'Cipresso', l: 1, c: { f: 500 } },
+    panchina: { n: 'Panchina', l: 1, c: { f: 400 } }, botti: { n: 'Botti', l: 1, c: { p: 400 } }, lampione: { n: 'Lampione', l: 1, c: { m: 450 } }, stendardo: { n: 'Stendardo', l: 1, c: { m: 500 } },
+    laghetto: { n: 'Laghetto col cigno', l: 2, c: { b: 15 } }, fettadoro: { n: "Fetta d'oro", l: 2, c: { b: 20 } }, cuoco: { n: 'Statua del pizzaiolo', l: 2, c: { b: 20 } }, gazebo: { n: 'Gazebo di basilico', l: 2, c: { b: 20 } }, arco: { n: 'Arco di trionfo', l: 2, c: { b: 20 } }, mongolfiera: { n: 'Mongolfiera', l: 2, c: { b: 20 } }, pendente: { n: 'Torre pendente', l: 2, c: { b: 25 } }, giostra: { n: 'Giostra', l: 3, c: { b: 30 } }, ruota: { n: 'Ruota panoramica', l: 3, c: { b: 35 } }
+  };
+  G.STR = Object.keys(G.DECO).filter(k => G.DECO[k].str);
+  const MIS_D = {vaso: [48.3, 56.7, 25.3, 49.1], limone: [60.1, 86.6, 28.9, 78.7], cipresso: [54.4, 100.4, 26.8, 92.5], aiuola: [59.6, 37.3, 29.6, 22.4], girasoli: [43.0, 83.2, 19.8, 73.0], siepe: [69.9, 61.4, 35.3, 42.5], lampione: [23.8, 90.6, 11.9, 84.5], panchina: [42.7, 46.1, 22.3, 35.9], botti: [44.9, 37.6, 24.6, 30.2], stendardo: [40.3, 103.3, 20.2, 97.5], fettadoro: [127.3, 145.7, 62.7, 114.4], cuoco: [125.4, 139.2, 62.7, 107.9], arco: [125.4, 158.1, 62.7, 126.8], pendente: [126.2, 181.1, 62.7, 149.9], gazebo: [125.1, 138.9, 62.5, 107.5], laghetto: [92.1, 69.9, 46.2, 46.9], mongolfiera: [125.3, 179.9, 62.4, 148.6], giostra: [190.3, 164.6, 95.2, 116.8, 12, 4], ruota: [190.4, 212.0, 95.2, 164.7, 12, 4]}, MAC = {mac20: [90.1, 51.1, 43.0, 27.3], mac21: [86.0, 53.4, 42.1, 31.9], mac30: [133.0, 78.3, 65.4, 45.2], mac31: [129.4, 80.6, 63.6, 45.2]}; for (const k in MIS_D) G.DECO[k].i = MIS_D[k]; G.MACERIE = MAC;
+  const tocca = (L, D, x, y, n, io) => (L || []).some(d => { if (d === io) return false; const m = D[d.k]?.l || 1; return x < d.x + m && x + n > d.x && y < d.y + m && y + n > d.y; });
+  G.decIn = (x, y) => S.dec.find(d => { const m = G.DECO[d.k].l; return x >= d.x && y >= d.y && x < d.x + m && y < d.y + m; }); G.strIn = (x, y) => S.str[x + '_' + y];
+  /* perché qui non ci sta: '' se va bene */
+  G.decNo = (k, x, y, io) => { const n = G.DECO[k].l; for (const e of S.ed) { const m = G.ED[e.k].l; if (x < e.x + m && x + n > e.x && y < e.y + m && y + n > e.y) return e.k; } if (!G.DECO[k].str && tocca(S.dec, G.DECO, x, y, n, io)) return 'deco'; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (!G.libera(x + i, y + j)) return G.albero((x + i) >> 1, (y + j) >> 1) ? 'albero' : 'mare'; return ''; };
+  /* quello che si toglie finisce in magazzino e si rimette gratis */
+  G.costoDec = k => S.mag[k] > 0 || G.tutto() ? {} : G.DECO[k].c; const via = (k, n = 1) => { S.mag[k] = (S.mag[k] || 0) + n; if (S.mag[k] <= 0) delete S.mag[k]; };
+  G.decMetti = (k, x, y) => { if (G.decNo(k, x, y)) return 'posto'; const d = G.DECO[k]; if (d.str && G.strIn(x, y) === k) return ''; if (!d.str && S.dec.length >= 400) return 'troppe'; if (!G.paga(G.costoDec(k))) return 'ris'; if (S.mag[k] > 0) via(k, -1); if (d.str) { const p = G.strIn(x, y); if (p) via(p); S.str[x + '_' + y] = k; } else S.dec.push({ k, x, y }); G.conta('deco'); G.salva(); return ''; };
+  G.decTogli = d => { const i = S.dec.indexOf(d); if (i < 0) return; S.dec.splice(i, 1); via(d.k); G.salva(); }; G.strTogli = (x, y) => { const k = G.strIn(x, y); if (!k) return false; delete S.str[x + '_' + y]; via(k); G.salva(); return true; };
+
+  /* ---------- il mare si rimescola a ogni ora: isole nuove per tutti, di ogni livello ---------- */
+  G.oraMare = () => Math.floor(ora() / 36e5); G.fineMare = () => (G.oraMare() + 1) * 36e5;
+  G.marea = () => { const h = G.oraMare(); if (S.mora === h) return false; S.mora = h; S.mth = G.th(); S.vseme = Math.imul(h, 7919) % 2147480000 + 1; if (S.vseme < 1) S.vseme += 2147480000; S.mare = {}; return true; };
+  /* bauli nascosti nelle isole: al massimo quattro al giorno */
+  G.bauliOggi = () => S.bau?.g === oggi() ? S.bau.n : 0; G.unBaule = () => { S.bau = { g: oggi(), n: G.bauliOggi() + 1 }; };
+
   /* ---------- costruire ---------- */
-  G.cabe = (k, x, y, io = 0) => { const n = G.ED[k].l; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (!G.libera(x + i, y + j)) return false; return !S.ed.some(e => { if (e.id === io) return false; const m = G.ED[e.k].l; return x < e.x + m && x + n > e.x && y < e.y + m && y + n > e.y; }); };
+  G.cabe = (k, x, y, io = 0) => { const n = G.ED[k].l; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (!G.libera(x + i, y + j)) return false; return !tocca(S.dec, G.DECO, x, y, n) && !S.ed.some(e => { if (e.id === io) return false; const m = G.ED[e.k].l; return x < e.x + m && x + n > e.x && y < e.y + m && y + n > e.y; }); };
   G.massimo = k => { let n = G.ED[k].max[G.th() - 1]; for (const t in S.terre) n += G.TERRE[t].piu[k] || 0; return n; }; G.sbloccoEd = k => { const n = di(k).length - G.massimo(k) + G.ED[k].max[G.th() - 1], i = G.ED[k].max.findIndex(v => v > n); return i + 1; };
   /* perché qui non ci sta: '' se va bene, altrimenti che cosa c'è sotto */
-  G.ostacolo = (k, x, y, io = 0) => { const n = G.ED[k].l; for (const e of S.ed) { if (e.id === io) continue; const m = G.ED[e.k].l; if (x < e.x + m && x + n > e.x && y < e.y + m && y + n > e.y) return e.k; } for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (!G.libera(x + i, y + j)) return G.albero((x + i) >> 1, (y + j) >> 1) ? 'albero' : 'mare'; return ''; };
+  G.ostacolo = (k, x, y, io = 0) => { const n = G.ED[k].l; for (const e of S.ed) { if (e.id === io) continue; const m = G.ED[e.k].l; if (x < e.x + m && x + n > e.x && y < e.y + m && y + n > e.y) return e.k; } if (tocca(S.dec, G.DECO, x, y, n)) return 'deco'; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (!G.libera(x + i, y + j)) return G.albero((x + i) >> 1, (y + j) >> 1) ? 'albero' : 'mare'; return ''; };
   G.posa = (k, x, y) => { if (di(k).length >= G.massimo(k)) return 'max'; if (G.occupati() >= G.costruttori()) return 'occupati'; if (!G.cabe(k, x, y)) return 'posto'; const s1 = G.tempoNuovo(k); if (!G.paga(G.costoNuovo(k))) return 'ris'; const t = ora(), e = { id: S.nid++, k, x, y, l: 1, nuovo: 1, ini: t, fine: t + s1 * 1000, tb: t }; S.ed.push(e); G.salva(); return e; };
   G.miglioraOk = e => e.fine ? 'lavori' : e.l >= G.LIVMAX || G.ED[e.k].unico ? 'max' : e.k !== 'forno' && e.l >= G.th() ? 'forno' : '';
   G.migliora = e => { const m = G.miglioraOk(e); if (m) return m; if (G.occupati() >= G.costruttori()) return 'occupati'; if (!G.paga(G.costoEd(e.k, e.l + 1))) return 'ris'; if (G.ED[e.k].r) G.raccogli(e); const t = ora(); e.ini = t; e.fine = t + G.tempoEd(e.k, e.l + 1) * 1000; G.salva(); return ''; };
@@ -212,7 +238,7 @@ const RP = {};
 
   /* ---------- il tempo passa, anche ad app chiusa ---------- */
   G.aggiorna = () => {
-    if (!S) return; const t = ora(); S.ed.forEach(e => { if (e.fine && t >= e.fine) finisci(e); }); for (let i = S.taglio.length; i--;) if (t >= S.taglio[i].fine) tagliato(S.taglio.splice(i, 1)[0]); if (S.studio && t >= S.studio.fine) studiato();
+    if (!S || mio) return; const t = ora(); S.ed.forEach(e => { if (e.fine && t >= e.fine) finisci(e); }); for (let i = S.taglio.length; i--;) if (t >= S.taglio[i].fine) tagliato(S.taglio.splice(i, 1)[0]); if (S.studio && t >= S.studio.fine) studiato();
     let n = 0; while (S.coda.length && n++ < 4000) { const c = S.coda[0], d = G.tempoTr(c.k) * 1000; if (t < S.codaT + d) break; S.codaT += d; S.tr[c.k] = (S.tr[c.k] || 0) + 1; G.conta('tr'); if (--c.n <= 0) S.coda.shift(); avvisa('truppa', c.k); } if (!S.coda.length) S.codaT = t; RP.Clan?.passa(t);
   };
 

@@ -5,6 +5,7 @@
   const LUNGO = [[2, 0], [7, 35], [11, 65], [15, 90], [19, 110], [23, 134], [27, 157], [31, 180]], CORTO = [[2, 0], [7, 40], [11, 65], [16, 98], [20, 125], [24, 156], [28, 180]];
   /* larghezza, altezza, colonne, asse del corpo, piedi, cima */
   const AT = { diavola: [219, 264, 9, 97.5, 259, 11], formaggi: [262, 254, 8, 125.5, 244, 6], capricciosa: [167, 262, 12, 87, 256, 6], napoli: [255, 269, 8, 111.5, 257, 6], ortolana: [247, 267, 8, 117, 260, 8], hawaiana: [193, 263, 10, 97.5, 255, 7], americana: [198, 265, 10, 105.5, 257, 7], ratto: [402, 334, 6, 148, 323, 12], forchetta: [338, 326, 7, 165.5, 313, 9], cipolla: [358, 339, 6, 165.5, 325, 9], golem: [358, 317, 6, 171, 307, 11], drago: [389, 290, 6, 196, 275, 11], polpo: [361, 286, 6, 164.5, 279, 10], forno: [390, 346, 6, 167.5, 339, 23], imperatore: [374, 285, 6, 183.5, 267, 9], maestro: [147, 166, 10, 77, 160, 4] };
+  for (let i = 1; i < 5; i++) AT['maestro' + i] = AT.maestro; // aiutanti: stessa figura, sciarpa di un altro colore
   const TMP = document.createElement('canvas'), gira = a => { a %= TAU; return a > Math.PI ? a - TAU : a < -Math.PI ? a + TAU : a; };
   G.carica3 = k => { const i = Art.img('r:v_' + k); return i.decode ? i.decode().catch(() => { }) : Promise.resolve(); };
   /* disegna k con i piedi in X,Y: a = dove guarda (radianti dello schermo, null = resta com'era), passo = fase della camminata o null se fermo; e ricorda il verso tra un fotogramma e l'altro */
