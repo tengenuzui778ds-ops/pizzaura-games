@@ -40,7 +40,7 @@ const Dati = (() => {
   function fondi(r) { // unisce il profilo salvato online con quello del telefono
     if (!r || r.v !== 1) return;
     if ((r.azz || 0) !== (d.azz || 0)) { if ((r.azz || 0) > (d.azz || 0)) d = unisci(r); return; }
-    const nuovo = (r.ts || 0) > d.ts ? r : d, out = unisci(nuovo); out.aura = Math.max(d.aura, r.aura || 0); out.ts = Math.max(d.ts, r.ts || 0); out.giocate = {}; out.record = {};
+    const nuovo = (r.ts || 0) > d.ts ? r : d, out = unisci(nuovo); out.aura = Math.max(d.aura, r.aura || 0); out.ts = Math.max(d.ts, r.ts || 0); const ra = d.rise, rb = r.rise; out.rise = ra && rb ? ((rb.visto || 0) > (ra.visto || 0) ? rb : ra) : ra || rb || null; out.giocate = {}; out.record = {};
     for (const k of new Set([...Object.keys(d.giocate), ...Object.keys(r.giocate || {})])) out.giocate[k] = Math.max(d.giocate[k] || 0, (r.giocate || {})[k] || 0);
     for (const k of new Set([...Object.keys(d.record), ...Object.keys(r.record || {})])) { const a = d.record[k], b = (r.record || {})[k], f = GIOCHI[k]?.basso ? Math.min : Math.max; out.record[k] = a == null ? b : b == null ? a : f(a, b); }
     out.traguardi = { ...(r.traguardi || {}), ...d.traguardi }; if (mio) { mio = regno(out); out.rise = d.rise; } d = out;
