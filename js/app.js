@@ -1,5 +1,5 @@
 /* Pizzaura Games - cielo, avvio, schermate, partite */
-const VERSIONE = '2.1.0';
+const VERSIONE = '2.1.1';
 
 /* ---------- sfondo dipinto, con le cose che cadono davanti ---------- */
 const Cielo = (() => {

@@ -565,8 +565,6 @@ Gli impostori avevano letto¦The impostors had read¦Los impostores habían leí
 L'impostore aveva letto¦The impostor had read¦El impostor había leído
 Classifica finale¦Final ranking¦Clasificación final
 Circa Pizzimpostor¦Circa Pizzimpostor¦Circa Pizzimpostor
-Tutti rispondono con un numero, ma uno ha letto altro¦Everyone answers with a number, but one read something else¦Todos responden con un número, pero uno leyó otra cosa
-A turno rispondete di nascosto con un numero. L'impostore ha una domanda diversa e non lo sa. Poi si legge la domanda vera e si cerca il numero che stona.¦Take turns secretly answering with a number. The impostor has a different question and doesn't know it. Then you read the real question and look for the number that doesn't fit.¦Por turnos respondéis en secreto con un número. El impostor tiene otra pregunta y no lo sabe. Luego se lee la pregunta real y se busca el número que desentona.
 Question Pizzimpostor¦Question Pizzimpostor¦Question Pizzimpostor
 Risposte scritte, e una domanda che non torna¦Written answers, and one question that doesn't add up¦Respuestas escritas y una pregunta que no cuadra
 A turno scrivete di nascosto una risposta. L'impostore ha una domanda diversa e non lo sa. Poi si legge la domanda vera e si cerca la risposta che stona.¦Take turns secretly writing an answer. The impostor has a different question and doesn't know it. Then you read the real question and look for the answer that doesn't fit.¦Por turnos escribís en secreto una respuesta. El impostor tiene otra pregunta y no lo sabe. Luego se lee la pregunta real y se busca la respuesta que desentona.
@@ -711,4 +709,17 @@ Alfiere¦Bishop¦Alfil
 Torre¦Rook¦Torre
 Regina¦Queen¦Dama
 Re¦King¦Rey
+mila¦thousand¦mil
+milione¦million¦millón
+milioni¦million¦millones
+miliardo¦billion¦mil millones
+miliardi¦billion¦mil millones
+Virgola¦Decimal point¦Coma
+circa¦approximately¦aproximado
+dato del {n}¦{n} figure¦dato de {n}
+La risposta vera¦The real answer¦La respuesta real
+Risposta vera¦Real answer¦Respuesta real
+Leggi la tua domanda e scrivi di nascosto quanto pensi che sia.¦Read your question and secretly write your best guess.¦Lee tu pregunta y escribe en secreto cuánto crees que es.
+Fatti veri, risposte a occhio e un impostore¦Real facts, rough guesses and one impostor¦Datos reales, respuestas a ojo y un impostor
+Ognuno legge di nascosto una domanda su un fatto vero e scrive il numero che gli sembra giusto. L'impostore ne ha una diversa e non lo sa. Alla fine si scoprono lui e la risposta esatta.¦Everyone secretly reads a question about a real fact and writes the number they think is right. The impostor has a different one and doesn't know it. At the end you find out who it was and the exact answer.¦Cada uno lee en secreto una pregunta sobre un dato real y escribe el número que cree correcto. El impostor tiene otra y no lo sabe. Al final se descubren él y la respuesta exacta.
 `.trim().split('\n').forEach(r => { const [it, en, es] = r.split('¦'); DIZ.en[it] = en; DIZ.es[it] = es; });
