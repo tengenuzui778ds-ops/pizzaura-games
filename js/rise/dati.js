@@ -102,9 +102,9 @@ const RP = {};
   Object.defineProperty(G, 'S', { get: () => S }); G.ora = ora;
   const nuovo = imp => {
     const t = ora(); let id = 1; const e = (k, x, y, l = 1) => ({ id: id++, k, x, y, l, tb: t });
-    return { v: 1, imp, nato: t, visto: t, ris: { f: 900, p: 900, m: 500, b: 40, s: 60 }, ed: [e('forno', 10, 10), e('mulino', 13, 8), e('serra', 8, 13), e('casa', 15, 11), e('dispensa', 11, 15)], nid: 20, alb: {}, tagli: 0, taglio: [], tr: { fante: 6 }, coda: [], codaT: 0, ric: {}, studio: null, liv: 1, xp: 0, inv: [{ id: 1, t: G.IMPERI[imp].arma, r: 0, l: 1 }, { id: 2, t: 'c_cartone', r: 0, l: 1 }], nog: 3, eq: { arma: 1, corazza: 2 }, ab: { scatto: 1, onda: 1 }, sl: ['scatto', 'onda', ''], boss: {}, tro: 0, vill: [], vseme: 1 + rnd(9e5), clan: null, diario: [], mis: 0, cont: {}, font: '', scudo: t + 36e5 * 8, tutto: 0 };
+    return { v: 2, imp, nato: t, visto: t, ris: { f: 1300, p: 1300, m: 600, b: 40, s: 60 }, ed: [e('forno', 10, 10), e('casa', 15, 11), e('dispensa', 11, 15)], nid: 20, alb: {}, tagli: 0, taglio: [], tr: { fante: 6 }, coda: [], codaT: 0, ric: {}, studio: null, liv: 1, xp: 0, inv: [{ id: 1, t: G.IMPERI[imp].arma, r: 0, l: 1 }, { id: 2, t: 'c_cartone', r: 0, l: 1 }], nog: 3, eq: { arma: 1, corazza: 2 }, ab: { scatto: 1, onda: 1 }, sl: ['scatto', 'onda', ''], boss: {}, tro: 0, vill: [], vseme: 1 + rnd(9e5), clan: null, diario: [], mis: 0, cont: {}, font: '', scudo: t + 36e5 * 8, tutto: 0 };
   };
-  G.carica = () => { S = Dati.d.rise && Dati.d.rise.imp ? Dati.d.rise : null; if (S) { S.cont = S.cont || {}; S.taglio = S.taglio || []; } return S; };
+  G.carica = () => { S = Dati.d.rise && Dati.d.rise.imp ? Dati.d.rise : null; if (S) { S.cont = S.cont || {}; S.taglio = S.taglio || []; if ((S.v || 1) < 2) { S.v = 2; S.mis += 2; } } /* v2: due obiettivi nuovi all'inizio, Mulino e Serra */ return S; };
   G.inizia = imp => { Dati.d.rise = S = nuovo(imp); Dati.salva(); };
   G.salva = () => { if (S) { S.visto = ora(); Dati.salva(); } }; G.ascolta = f => { listen.add(f); return () => listen.delete(f); }; const avvisa = (ev, d) => listen.forEach(f => f(ev, d)); G.avvisa = avvisa;
   G.conta = (k, n = 1) => { S.cont[k] = (S.cont[k] || 0) + n; };
@@ -135,7 +135,9 @@ const RP = {};
 
   /* ---------- bosco: 12 x 12 macchie da 2 x 2 caselle ---------- */
   G.ALBERI = ['basilico', 'pomodori', 'broccolo', 'olivo', 'peperone', 'fungo', 'basilico', 'broccolo', 'aglio', 'cipolla', 'ananas', 'parmigiano', 'olivo', 'pomodori'];
-  const centro = (bx, by) => (bx >= 4 && bx < 8 && by >= 4 && by < 8) || (bx >= 3 && bx < 9 && (by === 5 || by === 6)) || (by >= 3 && by < 9 && (bx === 5 || bx === 6));
+  /* radura grande al centro e qualche varco nel bosco (T = albero), così lo spazio si vede subito */
+  const RADURA = ['TTT.TTTTT.TT', 'TTTTT.TTTTTT', 'TT.T....TTTT', 'TTT......T.T', 'T.........TT', 'TT..........', '...........T', 'TT........TT', 'T.T......TTT', 'TTTT....T.TT', 'TT.TTTT.TTTT', 'TTTT.TTTT.TT'], centro = (bx, by) => RADURA[by][bx] === '.';
+  G.alberiIn = () => { let n = 0; for (let x = 0; x < 12; x++) for (let y = 0; y < 12; y++) if (!centro(x, y)) n++; return n; }; G.alberiRestano = () => { let n = 0; for (let x = 0; x < 12; x++) for (let y = 0; y < 12; y++) if (G.albero(x, y)) n++; return n; };
   G.albero = (bx, by) => bx >= 0 && by >= 0 && bx < 12 && by < 12 && !centro(bx, by) && !S.alb[bx + '_' + by]; G.tipoAlbero = (bx, by) => G.ALBERI[(bx * 7 + by * 13 + bx * by * 5) % G.ALBERI.length];
   G.libera = (x, y) => x >= 0 && y >= 0 && x < G.N && y < G.N && !G.albero(x >> 1, y >> 1);
   G.raggiungibile = (bx, by) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => { const x = bx + a, y = by + b; return x >= 0 && y >= 0 && x < 12 && y < 12 && !G.albero(x, y); });
@@ -178,12 +180,13 @@ const RP = {};
   G.potBoss = (k, l) => Math.round((560 + G.BO.indexOf(k) * 330) * Math.pow(1.2, l - 1)); G.bossLiv = k => (S.boss[k] || 0) + 1; G.bossAperto = k => { const i = G.BO.indexOf(k); return G.tutto() || !i || (S.boss[G.BO[i - 1]] || 0) >= 1; };
 
   /* ---------- obiettivi: uno alla volta, per imparare ---------- */
+  const fatti = k => di(k).filter(e => !(e.fine && e.nuovo)).length; // conta quando è finito, non quando si comincia
   G.MIS = [
-    ['Costruisci un Caseificio', () => di('caseificio').length, 1, 8, 'costruisci'], ['Togli 1 albero', () => S.cont.alberi || 0, 1, 8, 'base'], ['Costruisci la Caserma', () => di('caserma').length, 1, 10, 'costruisci'], ["Costruisci l'Accampamento", () => di('campo').length, 1, 10, 'costruisci'],
-    ['Addestra 8 truppe', () => S.cont.tr || 0, 8, 10, 'truppe'], ["Attacca un'isola", () => S.cont.att || 0, 1, 15, 'mappa'], ['Costruisci il Portale dei boss', () => di('portale').length, 1, 10, 'costruisci'], ['Sconfiggi il Ratto Mangiacrosta', () => S.boss.ratto || 0, 1, 20, 'boss'],
-    ['Porta il Gran Forno al livello 2', () => G.th(), 2, 20, 'base'], ["Costruisci l'Accademia", () => di('accademia').length, 1, 12, 'costruisci'], ['Completa 2 ricerche', () => S.cont.ric || 0, 2, 15, 'ricerca'], ['Entra in un clan', () => S.clan ? 1 : 0, 1, 15, 'clan'], ['Costruisci la Fucina', () => di('fucina').length, 1, 12, 'costruisci'],
+    ['Costruisci un Mulino', () => fatti('mulino'), 1, 6, 'costruisci', 'mulino'], ['Costruisci una Serra', () => fatti('serra'), 1, 6, 'costruisci', 'serra'], ['Costruisci un Caseificio', () => fatti('caseificio'), 1, 8, 'costruisci', 'caseificio'], ['Togli 1 albero', () => S.cont.alberi || 0, 1, 8, 'base'], ['Costruisci la Caserma', () => fatti('caserma'), 1, 10, 'costruisci', 'caserma'], ["Costruisci l'Accampamento", () => fatti('campo'), 1, 10, 'costruisci', 'campo'],
+    ['Addestra 8 truppe', () => S.cont.tr || 0, 8, 10, 'truppe'], ["Attacca un'isola", () => S.cont.att || 0, 1, 15, 'mappa'], ['Costruisci il Portale dei boss', () => fatti('portale'), 1, 10, 'costruisci', 'portale'], ['Sconfiggi il Ratto Mangiacrosta', () => S.boss.ratto || 0, 1, 20, 'boss'],
+    ['Porta il Gran Forno al livello 2', () => G.th(), 2, 20, 'base'], ["Costruisci l'Accademia", () => fatti('accademia'), 1, 12, 'costruisci', 'accademia'], ['Completa 2 ricerche', () => S.cont.ric || 0, 2, 15, 'ricerca'], ['Entra in un clan', () => S.clan ? 1 : 0, 1, 15, 'clan'], ['Costruisci la Fucina', () => fatti('fucina'), 1, 12, 'costruisci', 'fucina'],
     ['Potenzia un oggetto', () => S.cont.pot || 0, 1, 15, 'eroe'], ['Togli 10 alberi', () => S.cont.alberi || 0, 10, 25, 'base'], ['Vinci 5 attacchi', () => S.cont.vinti || 0, 5, 25, 'mappa'], ['Porta il Gran Forno al livello 3', () => G.th(), 3, 30, 'base'], ['Sconfiggi 3 boss diversi', () => Object.keys(S.boss).length, 3, 35, 'boss'],
-    ['Togli 30 alberi', () => S.cont.alberi || 0, 30, 40, 'base'], ['Conquista 10 isole con 3 stelle', () => S.cont.perf || 0, 10, 50, 'mappa'], ['Porta il Gran Forno al livello 5', () => G.th(), 5, 60, 'base'], ['Sconfiggi 6 boss diversi', () => Object.keys(S.boss).length, 6, 70, 'boss'], ["Sconfiggi l'Imperatore Surgelato", () => S.boss.imperatore || 0, 1, 120, 'boss'], ['Togli tutti gli alberi', () => S.cont.alberi || 0, 120, 200, 'base'], ['Porta il Gran Forno al livello 10', () => G.th(), 10, 300, 'base']
+    ['Togli 30 alberi', () => S.cont.alberi || 0, 30, 40, 'base'], ['Conquista 10 isole con 3 stelle', () => S.cont.perf || 0, 10, 50, 'mappa'], ['Porta il Gran Forno al livello 5', () => G.th(), 5, 60, 'base'], ['Sconfiggi 6 boss diversi', () => Object.keys(S.boss).length, 6, 70, 'boss'], ["Sconfiggi l'Imperatore Surgelato", () => S.boss.imperatore || 0, 1, 120, 'boss'], ['Togli tutti gli alberi', () => G.alberiIn() - G.alberiRestano(), 75, 200, 'base'], ['Porta il Gran Forno al livello 10', () => G.th(), 10, 300, 'base']
   ];
   G.missione = () => { const m = G.MIS[S.mis]; if (!m) return null; const v = Math.min(m[2], m[1]()); return { t: T(m[0]), v, n: m[2], b: m[3], va: m[4], ok: v >= m[2] }; };
   G.riscuoti = () => { const m = G.missione(); if (!m || !m.ok) return 0; S.ris.b += m.b; S.mis++; avvisa('ris'); G.salva(); return m.b; };

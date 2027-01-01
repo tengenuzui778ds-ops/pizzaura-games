@@ -390,7 +390,6 @@ Mentre eri via¦While you were away¦Mientras no estabas
 Cambia impero e ricomincia¦Change empire and start over¦Cambiar de imperio y empezar de nuevo
 Tocca per continuare¦Tap to continue¦Toca para continuar
 Sconfiggi i boss per trovare: {n}¦Defeat bosses to find: {n}¦Derrota jefes para encontrar: {n}
-Benvenuto nel tuo regno! Segui gli obiettivi in alto.¦Welcome to your kingdom! Follow the goals at the top.¦¡Te damos la bienvenida a tu reino! Sigue los objetivos de arriba.
 Non c'è posto: togli qualche albero¦No room: clear some trees¦No hay sitio: quita algún árbol
 Ti manca basilico d'oro¦You need more golden basil¦Te falta albahaca de oro
 Costruttori liberi. Con una Casa del pizzaiolo ne avrai uno in più.¦Builders are free. A Pizza maker's house gives you one more.¦Constructores libres. Con una Casa del pizzero tendrás uno más.
@@ -440,4 +439,69 @@ Domani do il massimo in guerra¦I'll give it my all in the war tomorrow¦Mañana
 Benvenuto nel clan!¦Welcome to the clan!¦¡Te damos la bienvenida al clan!
 Mi date una mano con i lavori?¦Can you help me with the building work?¦¿Me echáis una mano con las obras?
 Mi servono rinforzi!¦I need reinforcements!¦¡Necesito refuerzos!
+Costruisci un Mulino¦Build a Mill¦Construye un Molino
+Costruisci una Serra¦Build a Greenhouse¦Construye un Invernadero
+Mastro Lievito¦Master Yeast¦Maestro Levadura
+Salta¦Skip¦Saltar
+Andiamo!¦Let's go!¦¡Vamos!
+Bella scelta. Adesso tocca Attacca!¦Good pick. Now tap Attack!¦Buena elección. ¡Ahora toca Atacar!
+Scegli un'isola di livello basso: per iniziare basta e avanza.¦Pick a low level island: that's plenty to start with.¦Elige una isla de nivel bajo: para empezar, de sobra.
+Fatto! Chiudi pure.¦Done! You can close this.¦¡Hecho! Ya puedes cerrar.
+Obiettivo fatto! Tocca qui e prendi il premio.¦Goal done! Tap here and take your reward.¦¡Objetivo cumplido! Toca aquí y coge el premio.
+Qui va bene? Trascinalo se vuoi, poi tocca Conferma.¦Does it look good here? Drag it if you like, then tap Confirm.¦¿Aquí está bien? Arrástralo si quieres y toca Confirmar.
+Guarda il Mulino: la farina è pronta.¦Look at the Mill: the flour is ready.¦Mira el Molino: la harina está lista.
+Il Mulino macina da solo. Tocca il sacchetto qui sopra per prendere la farina.¦The Mill grinds on its own. Tap the sack up there to take the flour.¦El Molino muele solo. Toca el saquito de arriba para coger la harina.
+Prima porta il Gran Forno al livello 2.¦First get the Great Oven to level 2.¦Primero sube el Gran Horno al nivel 2.
+I costruttori sono tutti al lavoro. Un attimo di pazienza.¦All the builders are busy. Give them a moment.¦Todos los constructores están ocupados. Un poco de paciencia.
+Ci mancano risorse. Raccogli quello che è pronto!¦We're short on resources. Collect what's ready!¦Nos faltan recursos. ¡Recoge lo que esté listo!
+Ci mancano risorse. Gli edifici le producono anche quando sei via.¦We're short on resources. The buildings make them even while you're away.¦Nos faltan recursos. Los edificios los producen incluso cuando no estás.
+Eccolo: {n}. Toccalo!¦There it is: {n}. Tap it!¦Ahí está: {n}. ¡Tócalo!
+Chiudi qui, che abbiamo da fare.¦Close this, we've got work to do.¦Cierra esto, que hay trabajo.
+Largo! Ogni albero in meno è un pezzo di regno in più.¦Make way! One less tree means a bit more kingdom.¦¡Paso! Un árbol menos es un trozo más de reino.
+Tocca Togli: ci guadagni pure qualche ingrediente.¦Tap Remove: you even get a few ingredients out of it.¦Toca Quitar: encima ganas algún ingrediente.
+Ora facciamo spazio. Tocca questo albero.¦Now let's make some room. Tap this tree.¦Ahora hagamos sitio. Toca este árbol.
+Il Gran Forno sta crescendo. Intanto raccogli e costruisci.¦The Great Oven is growing. Meanwhile, collect and build.¦El Gran Horno está creciendo. Mientras, recoge y construye.
+Tocca Migliora: se mancano risorse, raccoglile dagli edifici.¦Tap Upgrade: if you're short on resources, collect them from your buildings.¦Toca Mejorar: si faltan recursos, recógelos en los edificios.
+Tocca il Gran Forno e miglioralo: sblocca nuovi edifici.¦Tap the Great Oven and upgrade it: it unlocks new buildings.¦Toca el Gran Horno y mejóralo: desbloquea edificios nuevos.
+Un regno senza soldati dura poco. Costruisci la Caserma.¦A kingdom without soldiers doesn't last. Build the Barracks.¦Un reino sin soldados dura poco. Construye el Cuartel.
+Hai fretta? Finisci ora: costa pochissimo basilico d'oro.¦In a hurry? Finish now: it costs next to no golden basil.¦¿Tienes prisa? Termina ya: cuesta poquísima albahaca de oro.
+Si stanno allenando. Chiudi pure, finiscono da soli.¦They're training. You can close this, they'll finish on their own.¦Están entrenando. Cierra si quieres, acaban solos.
+Le truppe si stanno allenando: un attimo e sono pronte.¦The troops are training: they'll be ready in a moment.¦Las tropas están entrenando: en un momento estarán listas.
+Tocca +5 due volte: il Fante Pomodoro costa poco ed è coraggioso.¦Tap +5 twice: the Tomato Soldier is cheap and brave.¦Toca +5 dos veces: el Soldado Tomate cuesta poco y es valiente.
+Adesso i soldati. Apri Truppe e addestrane otto.¦Now the soldiers. Open Troops and train eight of them.¦Ahora los soldados. Abre Tropas y entrena a ocho.
+Scegli Isole nemiche: si salpa!¦Choose Enemy islands: we set sail!¦Elige Islas enemigas: ¡zarpamos!
+Entra nell'Arena dei boss.¦Enter the Boss arena.¦Entra en la Arena de los jefes.
+Eccolo lì. Toccalo e fagli vedere chi comanda!¦There he is. Tap him and show him who's in charge!¦Ahí está. ¡Tócalo y enséñale quién manda!
+L'esercito è pronto. Tocca Attacca e andiamo a prenderci un bottino!¦The army is ready. Tap Attack and let's go and get some loot!¦El ejército está listo. ¡Toca Atacar y vamos a por un botín!
+I boss ti aspettano. Tocca Attacca e mandaci il comandante!¦The bosses are waiting. Tap Attack and send in your commander!¦Los jefes te esperan. ¡Toca Atacar y manda al comandante!
+Scegli una ricerca: l'Accademia ne fa una alla volta.¦Pick a study: the Academy does one at a time.¦Elige una investigación: la Academia hace una cada vez.
+Tocca l'Accademia, poi Ricerca.¦Tap the Academy, then Research.¦Toca la Academia y luego Investigar.
+Entra in un clan: ti aiuta a costruire e ti manda rinforzi.¦Join a clan: it helps you build and sends reinforcements.¦Entra en un clan: te ayuda a construir y te manda refuerzos.
+Apri Comandante, scegli un oggetto e potenzialo con le spezie.¦Open Commander, pick an item and power it up with spices.¦Abre Comandante, elige un objeto y mejóralo con especias.
+Va bene! Se ti serve una mano, tocca la mia faccia in alto.¦All right! If you need a hand, tap my face at the top.¦¡Vale! Si necesitas ayuda, toca mi cara arriba.
+Senza farina non si impasta niente. Tocca Costruisci: facciamo un Mulino!¦No flour, no dough. Tap Build: let's make a Mill!¦Sin harina no hay masa. Toca Construir: ¡hagamos un Molino!
+E il sugo? Ci serve una Serra piena di pomodori.¦And the sauce? We need a Greenhouse full of tomatoes.¦¿Y la salsa? Necesitamos un Invernadero lleno de tomates.
+Farina e pomodoro ci sono. Manca la mozzarella: serve un Caseificio!¦We've got flour and tomato. Mozzarella is missing: we need a Dairy!¦Harina y tomate, listos. Falta la mozzarella: ¡hace falta una Quesería!
+I soldati devono pur dormire: serve un Accampamento.¦Soldiers have to sleep somewhere: we need a Camp.¦Los soldados tendrán que dormir: hace falta un Campamento.
+Questo mi piace: il Portale dei boss. Da lì si entra nelle arene!¦I like this one: the Boss portal. That's the way into the arenas!¦Este me gusta: el Portal de los jefes. ¡Por ahí se entra en las arenas!
+Con l'Accademia studi ricette che migliorano tutto il regno.¦With the Academy you study recipes that improve the whole kingdom.¦Con la Academia estudias recetas que mejoran todo el reino.
+La Fucina serve a potenziare armi e armature del comandante.¦The Forge powers up your commander's weapons and armour.¦La Forja sirve para mejorar las armas y armaduras del comandante.
+Ci penso io: due martellate e le pale girano!¦Leave it to me: a couple of hammer blows and the sails will spin!¦Yo me encargo: ¡dos martillazos y las aspas giran!
+Monto i vetri. Non respirare troppo forte.¦I'm putting the glass in. Don't breathe too hard.¦Estoy montando los cristales. No respires muy fuerte.
+Un attimo: questa mozzarella non si fila da sola.¦One moment: this mozzarella won't stretch itself.¦Un momento: esta mozzarella no se hila sola.
+Mura spesse come la crosta. Ci siamo quasi!¦Walls as thick as the crust. Almost there!¦Muros gruesos como la corteza. ¡Ya casi está!
+Pianto le tende. Comode, eh?¦Pitching the tents. Cosy, right?¦Estoy montando las tiendas. Cómodas, ¿eh?
+Se senti squittire, è tutto normale.¦If you hear squeaking, that's perfectly normal.¦Si oyes chillidos, es lo normal.
+Benvenuto, capo! Io sono Mastro Lievito: tiro su regni da prima che la mozzarella filasse.¦Welcome, boss! I'm Master Yeast: I was raising kingdoms before mozzarella learned to stretch.¦¡Hola, jefe! Soy el Maestro Levadura: levanto reinos desde antes de que la mozzarella hiciera hilos.
+L'Imperatore Surgelato vuole congelare tutte le pizze del mondo. Ci serve un regno forte, e lo costruiamo insieme.¦The Frozen Emperor wants to freeze every pizza in the world. We need a strong kingdom, and we'll build it together.¦El Emperador Congelado quiere congelar todas las pizzas del mundo. Necesitamos un reino fuerte, y lo construiremos juntos.
+Quello al centro è il tuo Gran Forno. Quando sale di livello, sblocca nuovi edifici. Ma adesso serve la farina!¦That's your Great Oven in the middle. When it levels up, it unlocks new buildings. But right now we need flour!¦Ese del centro es tu Gran Horno. Cuando sube de nivel, desbloquea edificios nuevos. ¡Pero ahora hace falta harina!
+Ehi, capo! Io sono Mastro Lievito, il nuovo capomastro del regno. Ho già fatto togliere un bel po' di alberi: si respira!¦Hey, boss! I'm Master Yeast, the kingdom's new master builder. I've already had plenty of trees cleared: now we can breathe!¦¡Eh, jefe! Soy el Maestro Levadura, el nuevo maestro de obras del reino. Ya he mandado quitar un montón de árboles: ¡ahora se respira!
+Da oggi ti spiego gli obiettivi uno per uno. Se vuoi un consiglio, tocca la mia faccia in alto.¦From today I'll explain the goals one by one. If you want advice, tap my face at the top.¦Desde hoy te explico los objetivos uno a uno. Si quieres un consejo, toca mi cara arriba.
+Pollice a sinistra: cammini. Pulsante rosso: il comandante colpisce e mira da solo.¦Left thumb: you walk. Red button: your commander strikes and aims on their own.¦Pulgar izquierdo: caminas. Botón rojo: el comandante golpea y apunta solo.
+I segni rossi per terra fanno male: esci subito! I pulsanti piccoli sono le abilità, la stella è la super.¦Red marks on the ground hurt: get out at once! The small buttons are your abilities, the star is your super.¦Las marcas rojas del suelo hacen daño: ¡sal enseguida! Los botones pequeños son las habilidades y la estrella es la súper.
+Tocca il prato, lontano dagli edifici, per far sbarcare le truppe. Tieni premuto e scendono in fila.¦Tap the grass, away from the buildings, to land your troops. Hold down and they'll keep coming.¦Toca la hierba, lejos de los edificios, para desembarcar a las tropas. Mantén pulsado y bajan en fila.
+Poi manda il comandante. Quando il suo ritratto si illumina, toccalo di nuovo: fa un disastro!¦Then send in your commander. When the portrait lights up, tap it again for total mayhem!¦Luego manda al comandante. Cuando su retrato se ilumine, tócalo otra vez: ¡menudo desastre arma!
+Che spettacolo! Sai costruire, attaccare e battere i boss: non mi servi più… cioè, non ti servo più!¦What a show! You can build, attack and beat bosses: I don't need you any more… I mean, you don't need me!¦¡Qué espectáculo! Sabes construir, atacar y vencer a los jefes: ya no te necesito… digo, ¡ya no me necesitas!
+Da qui vai da solo. Quando vuoi un consiglio, tocca la mia faccia in alto: io sono sempre in giro per il regno.¦You're on your own from here. Whenever you want advice, tap my face at the top: I'm always around the kingdom.¦Desde aquí sigues tú. Cuando quieras un consejo, toca mi cara arriba: siempre ando por el reino.
+Questo regno è perfetto, capo. Io mi siedo, tu goditi la vista.¦This kingdom is perfect, boss. I'll take a seat, you enjoy the view.¦Este reino está perfecto, jefe. Yo me siento, tú disfruta de la vista.
 `.trim().split('\n').forEach(r => { const [it, en, es] = r.split('¦'); DIZ.en[it] = en; DIZ.es[it] = es; });

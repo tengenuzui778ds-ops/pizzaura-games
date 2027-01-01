@@ -1,13 +1,13 @@
 /* Pizzaura Games - cielo, avvio, schermate, partite */
-const VERSIONE = '2.2.1';
+const VERSIONE = '2.3.0';
 
 /* ---------- sfondo dipinto, con le cose che cadono davanti ---------- */
 const Cielo = (() => {
-  const cv = $('#cielo'), c = cv.getContext('2d'), sf = $('#sfondo'), St = $$('i', sf), vel = $('b', sf); let w = 0, h = 0, last = 0, t = 0, acceso = true, giro = 0, forza = 1, P = [], sy = 0, ox = 0, tx = 0, ora = 0, quale = '', Q = [];
+  const cv = $('#cielo'), c = cv.getContext('2d'), sf = $('#sfondo'), St = $$('i', sf), vel = $('b', sf); let w = 0, h = 0, last = 0, t = 0, acceso = true, giro = 0, forza = 1, dentro = null, P = [], sy = 0, ox = 0, tx = 0, ora = 0, quale = '', Q = [];
   const GRANI = { piazza: 'polvere', orto: 'polvere', golfo: 'polvere', notte: 'lucciole', dolce: 'zucchero', forno: 'braci', neve: 'neve', neon: 'gocce', mare: 'bolle', tempio: 'lucciole', spazio: 'astri', oro: 'oro' };
   const tema = () => Dati.d.tema;
-  const nuovo = (p, su) => { const z = Math.random(); return Object.assign(p, { k: pick(Art.GIRI), z, x: Math.random() * w, y: su ? -70 : Math.random() * h, s: 18 + z * z * 58, v: 26 + z * 95, g: Math.random(), vg: (.12 + Math.random() * .3) * (Math.random() < .5 ? -1 : 1), r: Math.random() * 6, o: Math.random() * 6 }); };
-  const semina = () => { P = Array.from({ length: Math.min(34, Math.round(w * h / 21000) + 6) }, () => nuovo({}, false)).sort((a, b) => a.z - b.z); };
+  const nuovo = (p, su) => { const z = Math.random(); return Object.assign(p, { k: pick(Art.GIRI), z, x: Math.random() * w, y: su ? -90 : Math.random() * h, s: 22 + z * z * 70, v: 38 + z * 125, g: Math.random(), vg: (.12 + Math.random() * .3) * (Math.random() < .5 ? -1 : 1), r: Math.random() * 6, o: Math.random() * 6 }); };
+  const semina = () => { P = Array.from({ length: Math.min(64, Math.round(w * h / 9000) + 9) }, () => nuovo({}, false)).sort((a, b) => a.z - b.z); };
   function misura() { w = innerWidth; h = innerHeight; cv.width = w * Art.DPR; cv.height = h * Art.DPR; semina(); Q = Array.from({ length: 64 }, (_, i) => ({ x: Math.random(), y: Math.random(), z: Math.random(), o: Math.random() * TAU, i })); }
   /* immagine di sfondo: due strati che si danno il cambio, più quello sfocato per i menù */
   function sfondo(velo) {
@@ -29,13 +29,14 @@ const Cielo = (() => {
   }
   function disegna() {
     c.setTransform(Art.DPR, 0, 0, Art.DPR, 0, 0); c.clearRect(0, 0, w, h); const cadi = p => { const x = p.x + ox * (4 + p.z * 26), y = p.y - sy * (.05 + p.z * .3), a = p.z < .35 ? .8 : 1; Art.giro(c, p.k, x, y, p.s, p.g, p.r, a); };
-    P.forEach(p => p.z < .5 && cadi(p)); grani(tema()); P.forEach(p => p.z >= .5 && cadi(p));
+    P.forEach(p => p.z < .5 && cadi(p)); if (!dentro) grani(tema()); P.forEach(p => p.z >= .5 && cadi(p));
   }
   function passo(dt) { t += dt; ox += (tx - ox) * Math.min(1, dt * 4); P.forEach(p => { p.y += p.v * dt * forza; p.x += Math.sin(t + p.o) * 10 * dt; p.g += p.vg * dt * (forza > 1 ? 3 : 1); p.r += p.vg * .5 * dt; if (p.y - sy * (.05 + p.z * .3) > h + 70) { nuovo(p, true); p.y += sy * (.05 + p.z * .3); } }); }
   const loop = q => { const id = giro; if (!acceso) return; const dt = Math.min(.05, (q - last) / 1000 || 0); last = q; passo(dt); disegna(); requestAnimationFrame(x => id === giro && loop(x)); };
   addEventListener('resize', () => { misura(); if (acceso) disegna(); }); addEventListener('pointermove', e => { tx = (e.clientX / w - .5) * 2; }, { passive: true }); misura();
   return {
-    accendi(si) { if (si === acceso && giro) return; acceso = si; giro++; sf.hidden = !si; if (si) { if (CALMO()) disegna(); else requestAnimationFrame(loop); } }, tocca() { forza = 6; setTimeout(() => forza = 1, 900); },
+    /* la stessa cascata vale per tutte le schermate: dentro = la sezione del gioco che la ospita dietro di sé */
+    accendi(si, dove = null) { if (si === acceso && giro && dove === dentro) return; if (dove !== dentro || cv.parentNode !== (dove || document.body)) { dentro = dove; dove ? dove.prepend(cv) : sf.after(cv); } sy = 0; acceso = si; giro++; sf.hidden = !si || !!dove; if (si) { if (CALMO()) disegna(); else requestAnimationFrame(loop); } }, tocca() { forza = 6; setTimeout(() => forza = 1, 900); },
     scorri(y) { sy = y; sf.style.setProperty('--sy', (-Math.min(60, y * .07)).toFixed(1) + 'px'); if (CALMO() && acceso) disegna(); }, ridisegna: disegna, sfondo, semina
   };
 })();
@@ -121,7 +122,7 @@ function cambia(fn, tipo) { // passaggio animato tra schermate, con la copertina
 function mostra(h, dati, senza) {
   const gid = h.startsWith('gioco-') ? h.slice(6) : null; if (gid ? !GIOCHI[gid] : !SCHERMI[h]) h = 'home'; const g = h.startsWith('gioco-'), era = qui.startsWith('gioco-'); chiudiFoglio(); const prima = partita; partita = null; const ord = TAB.map(x => x[0]), tipo = senza || !qui ? '' : g ? 'entra' : era ? 'esce' : ord.indexOf(h) > ord.indexOf(qui) ? 'avanti' : 'dietro'; if (!g) ultimaTab = h; else ultimoGioco = h.slice(6); qui = h;
   cambia(() => {
-    prima?.fine(); if (qui !== h) return; Rise.esci(); const ri = h === 'rise'; $('#tab').hidden = g || ri; barraTelefono(g ? GIOCHI[h.slice(6)].bg : ri ? '#7a140a' : null); Cielo.accendi(!g && !ri); if (!g) Cielo.sfondo(h !== 'home'); Cielo.scorri(0); if (g) { partita = Partita(h.slice(6), dati); return; } vista.innerHTML = SCHERMI[h](); barraTab(); const s = $('.schermo', vista); s.addEventListener('scroll', () => Cielo.scorri(s.scrollTop), { passive: true }); disegnaMiaPizza(); statoApp(); if (ri) Rise.monta(); if (era && ultimoGioco) { const im = $(`.schermo [data-gioco="${ultimoGioco}"] img`); if (im) { im.closest('button').scrollIntoView({ block: 'center', inline: 'center' }); im.style.viewTransitionName = 'copertina'; im.dataset.vtn = 1; } }
+    prima?.fine(); if (qui !== h) return; Rise.esci(); const ri = h === 'rise'; $('#tab').hidden = g || ri; barraTelefono(g ? GIOCHI[h.slice(6)].bg : ri ? '#7a140a' : null); if (!g) Cielo.accendi(!ri); if (!g) Cielo.sfondo(h !== 'home'); Cielo.scorri(0); if (g) { partita = Partita(h.slice(6), dati); return; } vista.innerHTML = SCHERMI[h](); barraTab(); const s = $('.schermo', vista); s.addEventListener('scroll', () => Cielo.scorri(s.scrollTop), { passive: true }); disegnaMiaPizza(); statoApp(); if (ri) Rise.monta(); if (era && ultimoGioco) { const im = $(`.schermo [data-gioco="${ultimoGioco}"] img`); if (im) { im.closest('button').scrollIntoView({ block: 'center', inline: 'center' }); im.style.viewTransitionName = 'copertina'; im.dataset.vtn = 1; } }
   }, tipo);
 }
 addEventListener('hashchange', () => { const h = location.hash.slice(1) || 'home'; if (h === qui) return; if (qui === 'rise' && Rise.indietro()) { try { history.pushState(null, '', '#rise'); } catch (e) { } return; } mostra(h); });
@@ -157,7 +158,7 @@ window.pizzauraIndietro = () => { const f = $('#foglio'); if (f) { const c = $$(
 /* ---------- una partita ---------- */
 function Partita(id, dati) {
   const g = GIOCHI[id]; let ferma = null, inCorso = false, viva = true; const s = document.createElement('section'); s.className = 'gioco' + (['volante', 'torre', 'affetta'].includes(id) ? ' pieno' : ''); s.style.cssText = `--bg:${g.bg};--fg:${g.fg}`; s.style.setProperty('--cop', sfoc('b_' + id));
-  s.innerHTML = `<div class="barra"><button class="tondo" data-esci aria-label="${T('Indietro')}">${IC.indietro}</button><h2>${T(g.nome)}</h2><div class="segna"></div></div><div class="campo"></div>`; vista.innerHTML = ''; vista.append(s); const campo = $('.campo', s), segna = $('.segna', s), titolo = $('.barra h2', s);
+  s.innerHTML = `<div class="barra"><button class="tondo" data-esci aria-label="${T('Indietro')}">${IC.indietro}</button><h2>${T(g.nome)}</h2><div class="segna"></div></div><div class="campo"></div>`; vista.innerHTML = ''; vista.append(s); Cielo.accendi(true, s); const campo = $('.campo', s), segna = $('.segna', s), titolo = $('.barra h2', s);
   const api = {
     pausa: false, segna: h => { if (segna.innerHTML !== h) { segna.innerHTML = h; segna.classList.remove('salto'); void segna.offsetWidth; segna.classList.add('salto'); } }, titolo: t => titolo.textContent = t, barra: v => s.classList.toggle('scesa', v), menu: v => { s.classList.toggle('menu', v); s.classList.remove('scesa'); }, colori(bg, fg) { s.style.setProperty('--bg', bg); if (fg) s.style.setProperty('--fg', fg); }, corso: v => inCorso = v,
     vite: n => `<span class="vite" aria-label="${n}">${[0, 1, 2].map(i => Art.tag('cuore', 27, i < n ? '' : 'spento')).join('')}</span>`,

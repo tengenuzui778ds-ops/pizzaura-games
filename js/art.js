@@ -44,6 +44,13 @@ const Art = (() => {
     c.save(); c.translate(x, y); if (rot) c.rotate(rot); if (alpha !== 1) c.globalAlpha *= alpha; c.drawImage(i, k * w, 0, w, i.naturalHeight || i.height, -size / 2, -size / 2, size, size); c.restore();
   }
   const GIRI = ['pomodorino', 'basilico', 'salame', 'fungo', 'oliva', 'peperone', 'cipolla', 'pomodoro', 'peperoncino', 'mozzarella', 'olivona', 'peperoneV'];
+  /* cascata per gli sfondi disegnati su tela: posizione calcolata dal tempo, senza tenere niente in memoria */
+  const caso = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
+  function cascata(c, w, h, t, { n = 1, a = 1, s = 1, seme = 0, pezzi = GIRI } = {}) {
+    if (CALMO()) t = 9; const N = Math.min(60, Math.round((w * h / 9000 + 9) * n)), H = h + 190; for (let i = 0; i < N; i++) { const q = i + seme, z = i / N, k = t * (38 + z * 125) * Math.sqrt(s) / H + caso(q), g = Math.floor(k), y = (k - g) * H - 95, x = caso(q * 3.3 + g * 17.9) * w + Math.sin(t + q) * 12; giro(c, pezzi[Math.floor(caso(q * 7.7 + g * 3.1) * pezzi.length)], x, y, (22 + z * z * 70) * s, t * (.12 + caso(q * 2.9) * .3) * (q % 2 ? 1 : -1) + caso(q), t * (caso(q * 5.1) - .5) * .5 + q, a * (z < .35 ? .8 : 1)); }
+  }
+  /* la stessa cascata su una tela sua, per i pannelli fatti di HTML: gira finché la tela è sulla pagina */
+  function pioggia(cv, o) { const c = cv.getContext('2d'), t0 = performance.now(); const giro = q => { if (!cv.isConnected) return; if (!CALMO()) requestAnimationFrame(giro); const w = cv.clientWidth, h = cv.clientHeight; if (!w || document.hidden) return; if (cv.width !== Math.round(w * DPR) || cv.height !== Math.round(h * DPR)) { cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR); } c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, w, h); cascata(c, w, h, (q - t0) / 1000 + 20, o); }; requestAnimationFrame(giro); if (CALMO()) setTimeout(() => cv.isConnected && giro(performance.now()), 900); }
   const tag = (n, size, cls = '', style = '') => `<img class="art ${cls}" src="${src(n)}" alt="" draggable="false" style="width:${size}px;height:${size}px;${style}">`;
   const hydrate = () => { };
 
@@ -83,5 +90,5 @@ const Art = (() => {
   }
   const nuvola = (c, x, y, w, a = 1) => { const i = img('nube'); if (pronta(i)) { c.save(); c.globalAlpha *= a; c.drawImage(i, x, y, w, w * i.naturalHeight / i.naturalWidth); c.restore(); } };
   const riempi = (c, n, x, y, w, h, a = 1) => { const i = img(n); if (!pronta(i)) return false; const k = Math.max(w / i.naturalWidth, h / i.naturalHeight), W = i.naturalWidth * k, H = i.naturalHeight * k; c.save(); c.globalAlpha *= a; c.beginPath(); c.rect(x, y, w, h); c.clip(); c.drawImage(i, x + (w - W) / 2, y + (h - H) / 2, W, H); c.restore(); return true; };
-  return { DPR, src, img, pronta, carica, get, put, giro, GIRI, tag, hydrate, GUSTI, IDS, scatter, componi, rad, lin, disc, oval, rr, blob, box, nuvola, riempi };
+  return { DPR, src, img, pronta, carica, get, put, giro, GIRI, cascata, pioggia, tag, hydrate, GUSTI, IDS, scatter, componi, rad, lin, disc, oval, rr, blob, box, nuvola, riempi };
 })();
