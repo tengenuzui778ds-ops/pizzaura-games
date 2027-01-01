@@ -10,6 +10,6 @@
 
 A ogni avvio l'app controlla se c'è una versione nuova e la installa da sola.
 
-Si gioca anche senza internet. Se accetti il salvataggio online, nome scelto nell'app e progressi vengono salvati su un server e chi gestisce il gioco può vederli. Gli amici che accetti vedono nome, isola, potenza e quando sei online, e nient'altro. I messaggi tra amici restano sul server al massimo 30 giorni. Si spegne dal profilo, e la copia online viene cancellata.
+Si gioca anche senza internet. Se accetti il salvataggio online, nome scelto nell'app e progressi vengono salvati su un server e chi gestisce il gioco può vederli. Gli amici che accetti vedono nome, isola, potenza e quando sei online, e nient'altro. I messaggi tra amici restano sul server al massimo 30 giorni. Si spegne dal profilo, e la copia online viene cancellata. Se colleghi il profilo a Google, il server conserva solo un'impronta dell'account e l'indirizzo email accorciato, per farti ritrovare i progressi su un altro telefono.
 
 Musiche create con Suno, piano gratuito: solo per uso non commerciale.

@@ -73,14 +73,6 @@ const RP = {};
 
   /* ---------- equipaggiamento ---------- */
   G.RARE = [['Comune', '#8fa3ad', 1], ['Raro', '#3d9be0', 1.4], ['Epico', '#a855e0', 1.95], ['Leggendario', '#f2a516', 2.8]];
-  G.POSTI = { arma: 'Arma', elmo: 'Elmo', corazza: 'Armatura', amuleto: 'Amuleto' };
-  G.OG = {
-    mattarello: { p: 'arma', n: 'Mazza mattarello', d: 'Colpo largo da vicino, molto forte.', atk: 30 }, rotella: { p: 'arma', n: 'Ascia rotella', d: 'Vola, trapassa e torna indietro.', atk: 23 }, sugo: { p: 'arma', n: 'Spruzzasugo', d: 'Cinque schizzi a ventaglio, da vicino fanno male.', atk: 26 }, fionda: { p: 'arma', n: 'Fionda a olive', d: 'Precisa e rimbalza sul nemico vicino.', atk: 22 },
-    forchettone: { p: 'arma', n: 'Forchettone', d: 'Affondo lunghissimo che trapassa tutti.', atk: 27 }, calzone: { p: 'arma', n: 'Calzone bomba', d: 'Supera i muri ed esplode.', atk: 29 }, pala: { p: 'arma', n: 'Pala di fuoco', d: 'Palle di fuoco che inseguono il nemico.', atk: 21 }, macinapepe: { p: 'arma', n: 'Macinapepe rotante', d: 'Raffica velocissima.', atk: 24 },
-    e_scolapasta: { p: 'elmo', n: 'Scolapasta', hp: 130, dif: .02 }, e_cuoco: { p: 'elmo', n: 'Toque corazzata', hp: 100, sup: .1 }, e_pentola: { p: 'elmo', n: 'Pentola con le corna', hp: 175 }, e_alloro: { p: 'elmo', n: 'Elmo imperiale', hp: 110, atk: 6 },
-    c_cartone: { p: 'corazza', n: 'Corazza di cartone', hp: 120, dif: .03, vel: .03 }, c_grembiule: { p: 'corazza', n: 'Grembiule da battaglia', hp: 150, dif: .04 }, c_grattugia: { p: 'corazza', n: 'Corazza grattugia', hp: 130, dif: .06, spine: .15 }, c_crosta: { p: 'corazza', n: 'Corazza di crosta', hp: 220, dif: .04 },
-    a_aglio: { p: 'amuleto', n: "Collana d'aglio", cura: .006, hp: 40 }, a_basilico: { p: 'amuleto', n: 'Ciondolo basilico', ric: .06, hp: 30 }, a_mozzarella: { p: 'amuleto', n: 'Anello di mozzarella', vel: .06, hp: 50 }, a_peperoncino: { p: 'amuleto', n: 'Ciondolo ardente', crit: .07, atk: 4 }
-  };
   G.STAT = { atk: 'Attacco', hp: 'Vita', dif: 'Difesa', vel: 'Velocità', ric: 'Ricarica', crit: 'Critico', cura: 'Recupero', sup: 'Carica super', spine: 'Spine' };
   const PERC = ['dif', 'vel', 'ric', 'crit', 'cura', 'sup', 'spine'];
   G.statOgg = o => { const b = G.OG[o.t], k = G.RARE[o.r][2] * (1 + .11 * (o.l - 1)), s = {}; ['atk', 'hp'].forEach(x => { if (b[x]) s[x] = Math.round(b[x] * k); }); PERC.forEach(x => { if (b[x]) s[x] = b[x] * (.75 + .25 * G.RARE[o.r][2]) * (1 + .05 * (o.l - 1)); }); return s; };
@@ -126,7 +118,7 @@ const RP = {};
   Object.defineProperty(G, 'S', { get: () => S }); G.ora = ora;
   const nuovo = imp => {
     const t = ora(); let id = 1; const e = (k, x, y, l = 1) => ({ id: id++, k, x, y, l, tb: t });
-    return { v: 3, imp, nato: t, visto: t, ris: { f: 1300, p: 1300, m: 700, b: 10, s: 20 }, ed: [e('forno', 10, 10), e('casa', 15, 11), e('dispensa', 11, 15)], nid: 20, alb: {}, tagli: 0, taglio: [], tr: { fante: 6 }, coda: [], codaT: 0, ric: {}, studio: null, liv: 1, xp: 0, inv: [{ id: 1, t: G.IMPERI[imp].arma, r: 0, l: 1 }, { id: 2, t: 'c_cartone', r: 0, l: 1 }], nog: 3, eq: { arma: 1, corazza: 2 }, ab: { [G.abili(imp)[0]]: 1 }, sl: [G.abili(imp)[0], '', ''], boss: {}, tro: 0, mare: {}, terre: {}, dec: [], str: {}, mag: {}, vseme: 1 + rnd(9e5), clan: null, diario: [], mis: 0, cont: {}, font: '', scudo: t + 36e5 * 8, tutto: 0 };
+    return { v: 3, imp, nato: t, visto: t, ris: { f: 1300, p: 1300, m: 700, b: 10, s: 20 }, ed: [e('forno', 10, 10), e('casa', 15, 11), e('dispensa', 11, 15)], nid: 20, alb: {}, tagli: 0, taglio: [], tr: { fante: 6 }, coda: [], codaT: 0, ric: {}, studio: null, liv: 1, xp: 0, inv: [{ id: 1, t: G.IMPERI[imp].arma, r: 0, l: 1 }, { id: 2, t: 'c_cartone', r: 0, l: 1 }], nog: 3, eq: { arma: 1, corazza: 2 }, ab: { [G.abili(imp)[0]]: 1 }, sl: [G.abili(imp)[0], '', ''], boss: {}, tro: 0, mare: {}, terre: {}, dec: [], str: {}, mag: {}, vseme: 1 + rnd(9e5), clan: null, diario: [], cor: 1, galla: [], gallaMie: [], gallaD: 1, mis: 0, cont: {}, font: '', scudo: t + 36e5 * 8, tutto: 0 };
   };
   /* regni delle versioni prima: abilità nuove, difficoltà dei boss, basilico d'oro raro, mare infinito */
   function migra() {
@@ -134,7 +126,7 @@ const RP = {};
     for (const k in S.boss) S.boss[k] = S.boss[k] >= 5 ? 2 : S.boss[k] ? 1 : 0; S.mis = G.MIS.findIndex(m => m[1]() < m[2]); if (S.mis < 0) S.mis = G.MIS.length;
   }
   G.impara = () => { const n = []; G.abili().forEach(k => { if (!S.ab[k] && S.liv >= G.AB[k].lv) { S.ab[k] = 1; n.push(k); const i = S.sl.findIndex(x => !x); if (i >= 0) S.sl[i] = k; } }); return n; };
-  G.carica = () => { mio = null; S = Dati.d.rise && Dati.d.rise.imp ? Dati.d.rise : null; if (S) { S.cont = S.cont || {}; S.taglio = S.taglio || []; S.dec = S.dec || []; S.str = S.str || {}; S.mag = S.mag || {}; S.galla = S.galla || []; migra(); sgombra(); } return S; };
+  G.carica = () => { mio = null; S = Dati.d.rise && Dati.d.rise.imp ? Dati.d.rise : null; if (S) { S.cont = S.cont || {}; S.taglio = S.taglio || []; S.dec = S.dec || []; S.str = S.str || {}; S.mag = S.mag || {}; migra(); G.oggVecchi(S); G.gallaVecchi(S); sgombra(); } return S; };
   G.inizia = imp => { Dati.d.rise = S = nuovo(imp); const r = Dati.d.doni; if (r) { for (const k in r) S.ris[k] = (S.ris[k] || 0) + r[k]; delete Dati.d.doni; } Dati.salva(); };
   /* in visita da un amico si guarda il suo regno senza toccare il proprio */
   let mio = null; G.visita = s => { if (!mio) mio = S; S = s; }; G.finevisita = () => { if (mio) { S = mio; mio = null; } }; Object.defineProperty(G, 'ospite', { get: () => !!mio });
@@ -249,11 +241,7 @@ const RP = {};
   /* ---------- comandante ---------- */
   G.xpPer = l => Math.round(80 * Math.pow(l, 1.55)); G.esperienza = n => { S.xp += Math.round(n); let su = 0; while (S.liv < 60 && S.xp >= G.xpPer(S.liv)) { S.xp -= G.xpPer(S.liv); S.liv++; su++; } if (su) G.appena = G.impara(); return su; };
   G.ogg = id => S.inv.find(o => o.id === id); G.indossati = () => Object.values(S.eq).map(G.ogg).filter(Boolean);
-  G.eroe = () => { const s = { atk: 34, hp: 620, dif: 0, vel: 0, ric: 0, crit: .05, cura: 0, sup: 0, spine: 0 }, k = Math.pow(1.058, S.liv - 1); G.indossati().forEach(o => { const q = G.statOgg(o); for (const x in q) s[x] += q[x]; }); const a = G.ogg(S.eq.arma); s.arma = a ? a.t : G.IMPERI[S.imp].arma; s.pref = s.arma === G.IMPERI[S.imp].arma; const [qh, qa, qv] = G.IMPERI[S.imp].st; s.atk *= k * (1 + bonus('eroe_a')) * (s.pref ? 1.15 : 1) * qa; s.hp *= k * (1 + bonus('eroe_v')) * qh; s.vel += qv - 1; s.dif = Math.min(.6, s.dif); s.ric = Math.min(.55, s.ric + bonus('ricarica')); s.atk = Math.round(s.atk); s.hp = Math.round(s.hp); return s; };
   G.potenza = () => { const e = G.eroe(); return Math.round(G.potDa(e) * (1 + .012 * Object.values(S.ab).reduce((a, l) => a + l - 1, 0))); };
-  /* il meglio per ogni posto: prova tutto quello che c'è e tiene ciò che dà più potenza */
-  G.meglio = () => { const prima = JSON.stringify(S.eq), val = o => G.statOgg(o); for (const p of ['arma', 'corazza', 'elmo', 'amuleto']) { let b = S.eq[p], v = -1; for (const o of S.inv) { if (G.OG[o.t].p !== p) continue; S.eq[p] = o.id; const q = val(o), w = G.potenza() * (1 + (q.ric || 0) * .5 + (q.vel || 0) * .4 + (q.cura || 0) * 6 + (q.sup || 0) * .4 + (q.spine || 0) * .2); if (w > v) { v = w; b = o.id; } } if (b) S.eq[p] = b; } G.salva(); return JSON.stringify(S.eq) !== prima; };
-  G.nuovoOgg = (r, p) => { const L = Object.keys(G.OG).filter(k => !p || G.OG[k].p === p), o = { id: S.nog++, t: pick(L), r, l: 1, nuovo: 1 }; S.inv.push(o); return o; };
   G.costoOgg = o => G.tutto() ? 0 : Math.round(14 * Math.pow(1.38, o.l - 1) * (1 + o.r * .55)); G.maxOgg = () => Math.max(2, liv('fucina') * 2 + 1); G.vendita = o => Math.round((10 + 12 * o.r) * (1 + o.l * .4));
   G.costoAb = l => G.tutto() ? 0 : Math.round(26 * Math.pow(1.52, l - 1));
   G.vinte = k => S.boss[k] || 0; G.bossAperto = (k, d = 0) => { const i = G.BO.indexOf(k); return G.tutto() || (d ? G.vinte(k) >= d : !i || G.vinte(G.BO[i - 1]) >= 1); };

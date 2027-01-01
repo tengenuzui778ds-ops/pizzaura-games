@@ -1,6 +1,6 @@
 /* Rise of Pizza - boss insieme con giocatori veri: squadre fino a 4 telefoni, sullo stesso WiFi (app Android, anche senza internet) oppure online con un codice */
 (() => {
-  const G = RP, ARMI = ['mattarello', 'rotella', 'sugo', 'fionda', 'forchettone', 'calzone', 'pala', 'macinapepe']; let Q = null, modo = '', trovate = new Map(), online = null, err = '', kb = '', dif = 0, aperta = true, tic = 0, cercando = '', cod = '';
+  const G = RP, ARMI = G.ARMIK; let Q = null, modo = '', trovate = new Map(), online = null, err = '', kb = '', dif = 0, aperta = true, tic = 0, cercando = '', cod = '';
   const A = () => window.PizzauraApp, nativo = () => { try { return !!A() && typeof A().reteOspita === 'function'; } catch (e) { return false; } }, nu = (v, a, b) => Number.isFinite(+v) ? clamp(+v, a, b) : a;
   const io = () => { const S = G.S, E = { ...G.eroe() }; for (const k in E) if (typeof E[k] === 'number') E[k] = Math.round(E[k] * 1000) / 1000; return { n: (Dati.d.nome || T('Pizzaiolo')).slice(0, 14), imp: S.imp, i: { E, ab: S.sl.filter(k => G.AB[k]).slice(0, 3).map(k => [k, S.ab[k] || 1]), pot: G.potenza() } }; };
   /* quello che arriva dagli altri si controlla prima di usarlo */
