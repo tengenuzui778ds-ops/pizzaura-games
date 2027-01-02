@@ -15,10 +15,15 @@ const Art = (() => {
     if (k === 'r') return 'r' + id; if (k === 'tema') return 'sf_' + id; if (k === 'mini') return 'sm_' + id;
     if (VOLTO.test(k)) return 'v_' + k; if (['piatto', 'legno', 'sugo', 'nube', 'nube1', 'nube2', 'nube3', 'mtesta', 'mcorpo', 'logo', 'aura1'].includes(k) || /^n[2-5s]$/.test(k)) return k; return 's_' + k;
   };
-  const src = n => n.startsWith('em:') ? EMO.uri(n) : BASE + file(n) + '.webp'; // em: = emoji disegnate (emoji.js)
+  /* dove i file sono contati (l'artefatto) molte immagini viaggiano in pacchi: window.PACCHI dice quali; finché il pacco non arriva c'è un segnaposto */
+  const PAC = {}, IND = {}, VIA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==#', ATT = {};
+  function pacco(p) { return ATT[p] = ATT[p] || fetch('pac/' + p + '.json').then(r => r.json()).then(o => { Object.assign(PAC, o); document.querySelectorAll('img[src^="' + VIA + '"]').forEach(i => { const f = i.src.split('#')[1]; if (PAC[f]) i.src = PAC[f]; }); }, () => { ATT[p] = null; }); }
+  if (window.PACCHI) { for (const p in PACCHI) PACCHI[p].forEach(f => { IND[f] = p; }); setTimeout(async () => { for (const p in PACCHI) await pacco(p); }, 2500); }
+  const url = f => PAC[f] || (IND[f] ? (pacco(IND[f]), VIA + f) : BASE + f + '.webp');
+  const src = n => n.startsWith('em:') ? EMO.uri(n) : url(file(n)); // em: = emoji disegnate (emoji.js)
   /* ---------- caricamento ---------- */
   const IM = new Map(), CA = new Map();
-  function img(n) { const f = file(n); let i = IM.get(f); if (!i) { i = new Image(); i.decoding = 'async'; i.src = BASE + f + '.webp'; IM.set(f, i); } return i; }
+  function img(n) { const f = file(n); let i = IM.get(f); if (!i) { i = new Image(); i.decoding = 'async'; if (IND[f] && !PAC[f]) pacco(IND[f]).then(() => { if (PAC[f]) i.src = PAC[f]; }); else i.src = url(f); IM.set(f, i); } return i; }
   const pronta = i => i.complete && i.naturalWidth > 0;
   function carica(L, passo = () => { }) { let n = 0; return Promise.all(L.map(x => { const i = img(x), ok = () => passo(++n / L.length); return pronta(i) ? (ok(), 0) : new Promise(r => { i.addEventListener('load', () => { ok(); r(); }, { once: true }); i.addEventListener('error', () => { ok(); r(); }, { once: true }); }); })); }
   const BUCK = [32, 48, 64, 96, 128, 192, 256, 384, 512, 768], VUOTO = document.createElement('canvas'); VUOTO.width = VUOTO.height = 1;

@@ -1,9 +1,10 @@
 /* Pizzaura Games - stile */
 @font-face{font-family:Shrikhand;src:url(../font/shrikhand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Merienda;font-weight:800;src:url(../font/merienda.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Rubik;font-weight:300 900;src:url(../font/rubik.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light;--b1:#ff5b48;--b2:#e8392a;--b3:#c11f15;--bo:#7f0f0a;--bt:#fff;
   --rosso:#d9281c;--vino:#7c1013;--filante:#ffc53d;--crosta:#e99b43;--mozz:#fff8ea;--forno:#35100c;--basi:#2f8f3e;
-  --titoli:"Shrikhand","Cooper Black","Rockwell Extra Bold",Georgia,serif;--testo:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --titoli:"Shrikhand","Cooper Black","Rockwell Extra Bold",Georgia,serif;--corsivo:"Merienda","Segoe Print",cursive;--testo:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
   --molla:cubic-bezier(.3,1.7,.45,1);--dolce:cubic-bezier(.2,1.1,.35,1);--ombra:0 10px 22px -8px rgba(53,16,12,.42)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#2a0f0a}
