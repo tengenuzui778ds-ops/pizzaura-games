@@ -12,7 +12,9 @@
     const mondo = (sx, sy) => [C.x + (sx - C.w / 2) / C.z, C.y + (sy - C.h / 2) / C.z]; C.mondo = mondo; C.schermo = (X, Y) => [(X - C.x) * C.z + C.w / 2, (Y - C.y) * C.z + C.h / 2];
     const argini = () => { // si ferma quando il bordo del mondo arriva al bordo dello schermo, a qualunque zoom
       C.z = clamp(C.z, o.min, o.max); if (o.limiti) { const [a, b, c, d] = o.limiti(); C.x = clamp(C.x, a, c); C.y = clamp(C.y, b, d); return; }
-      const [x0, y0, x1, y1, su = 0, sotto = 0] = o.bordi(), mw = C.w / 2 / C.z, mh = C.h / 2 / C.z, ya = y0 + mh - su / C.z, yb = y1 - mh + sotto / C.z, x = mw * 2 > x1 - x0 ? (x0 + x1) / 2 : clamp(C.x, x0 + mw, x1 - mw), y = ya > yb ? (ya + yb) / 2 : clamp(C.y, ya, yb);
+      /* quello che si vede con lo zoom tutto fuori si deve poter raggiungere a ogni zoom */
+      const [x0, y0, x1, y1, su = 0, sotto = 0] = o.bordi(), M = C.w / 2 / o.min, H = C.h / 2 / o.min, ax = Math.min(x0, (x0 + x1) / 2 - M), bx = Math.max(x1, (x0 + x1) / 2 + M), ya = y0 - su / o.min, yb = y1 + sotto / o.min, ay = Math.min(ya, (ya + yb) / 2 - H), by = Math.max(yb, (ya + yb) / 2 + H), mw = C.w / 2 / C.z, mh = C.h / 2 / C.z;
+      const x = mw * 2 >= bx - ax ? (ax + bx) / 2 : clamp(C.x, ax + mw, bx - mw), y = mh * 2 >= by - ay ? (ay + by) / 2 : clamp(C.y, ay + mh, by - mh);
       if (x !== C.x) C.vx = 0; if (y !== C.y) C.vy = 0; C.x = x; C.y = y;
     }; C.argini = argini;
     C.misura = () => { const w = cv.clientWidth, h = cv.clientHeight; if (!w || (w === C.w && h === C.h && C.dpr === DPR)) return; C.w = w; C.h = h; C.dpr = DPR; cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR); o.misura?.(); argini(); };
