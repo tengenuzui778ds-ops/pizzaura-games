@@ -3,7 +3,7 @@
   const G = RP, iso = G.iso, inv = G.inv; let DPR = Art.DPR; G.nitido(v => { DPR = v; });
   const PRE = ['Rocca', 'Porto', 'Castel', 'Borgo', 'Villa', 'Monte', 'Torre', 'Forte', 'Baia', 'Colle', 'Pian', 'Valle', 'Isola', 'Punta', 'Capo', 'Scoglio', 'Cala', 'Golfo', 'Poggio', 'Rada'], POI = ['Mozzarella', 'Acciuga', 'Sugo', 'Crosta', 'Oregano', 'Grana', 'Cipolla', 'Salame', 'Olivetta', 'Basilico', 'Fiordilatte', 'Farina', 'Capperi', 'Peperone', 'Lievito', 'Pomodoro', 'Pecorino', 'Tartufo', 'Rucola', 'Mollica', 'Zafferano', 'Bufala'], NOMI = PRE.slice(0, 16).map((p, i) => p + ' ' + POI[i]);
   const fz = l => Math.pow(1.39, l - 1); G.livIsola = l => l > 10 ? Math.min(15, 10 + Math.ceil((l - 10) / 5)) : l; // dal 10 al 40 gli edifici delle isole arrivano all'aspetto più ricco
-  const CRE = l => Math.pow(1.125, Math.max(0, l - 10)), CRD = l => Math.pow(1.105, Math.max(0, l - 10)); /* quanto crescono vita e danni sopra il livello 10: piano all'inizio, sul serio dal 25 in su */
+  const CRE = l => Math.pow(1.16, clamp(l - 10, 0, 10)) * Math.pow(1.1, Math.max(0, l - 20)), CRD = l => Math.pow(1.13, clamp(l - 10, 0, 10)) * Math.pow(1.092, Math.max(0, l - 20)); /* quanto crescono vita e danni sopra il livello 10: di più fino al 20, poi con calma fino al 40 */
 
   /* ---------- mare senza fine: ogni riquadro di mare ha un'isola che nasce dalle sue coordinate ---------- */
   const QW = 430, QH = 390, mischia = (a, b, s) => { let h = (a * 374761393 + b * 668265263 + s * 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) % 2147483647 + 1; }, MEM = new Map();
@@ -80,8 +80,8 @@
   const GUE = { diavola: [2.6, .6], formaggi: [1.1, 1.15], capricciosa: [3.6, .75], napoli: [4.6, 1.3], ortolana: [3.2, .8], hawaiana: [3.3, 1.5], americana: [3.9, .17] };
 
   /* in guerra il comandante vale una parte dell'esercito, non un esercito intero: conta quanti posti hai, e l'equipaggiamento lo rende più o meno forte */
-  const GUF = { napoli: 1.35, hawaiana: .6, formaggi: .74, capricciosa: .87, diavola: 1, americana: 1.05, ortolana: .82 }, ATTESA = [1700, 2600, 3900, 5800, 8600, 12500, 18e3, 26e3, 34e3, 44e3, 54e3, 65e3, 77e3, 9e4, 105e3];
-  G.eroeGuerra = () => { const k = clamp(Math.pow(G.potenza() / ATTESA[G.th() - 1], .4), .72, 1.6), P = Math.max(18, G.posti()), f = G.forzaTr() * GUF[G.S.imp] * (.66 + .085 * Math.min(4, G.th() - 1)), [qh, qa] = G.IMPERI[G.S.imp].st; return { hp: P * 80 * f * .2 * k * qh * (1 + G.bonus('vita')), dps: P * 13 * f * .075 * k * qa * (1 + G.bonus('atk')) }; };
+  const GUF = { napoli: 1.35, hawaiana: .6, formaggi: .74, capricciosa: .87, diavola: 1, americana: 1.05, ortolana: .82 }, ATTESA = [2100, 3100, 4300, 6200, 8800, 13e3, 2e4, 27e3, 4e4, 55e3, 8e4, 105e3, 14e4, 18e4, 235e3];
+  G.eroeGuerra = () => { const k = clamp(Math.pow(G.potenza() / ATTESA[G.th() - 1], .35), .78, 1.35), P = Math.max(18, G.posti()), f = G.forzaTr() * GUF[G.S.imp] * (.8 + .05 * Math.min(4, G.th() - 1)), [qh, qa] = G.IMPERI[G.S.imp].st; return { hp: P * 80 * f * .238 * k * qh * (1 + G.bonus('vita')), dps: P * 13 * f * .1 * k * qa * (1 + G.bonus('atk')) }; };
 
   /* ---------- attacco ---------- */
   const TAGLIA = { fante: 31, arciere: 30, furia: 32, ariete: 41, curatore: 37, bomba: 33, mago: 36, colosso: 60, lanciere: 34, scudiero: 38, ladro: 32, gemello: 28, farfalla: 40, catapulta: 46, cavaliere: 42, drago: 52, sacerdote: 40, samurai: 38, golem: 58, titano: 70 };

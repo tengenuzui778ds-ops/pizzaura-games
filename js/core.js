@@ -61,6 +61,8 @@ const Dati = (() => {
     esporta() { const { nomi, ...s } = JSON.parse(JSON.stringify(daSalvare())); if (s.imp) { delete s.imp.mie; delete s.imp.usate; } if (s.opz?.draft) delete s.opz.draft.mie; return s; },
     importa(r) { fondi(soloQui(r)); scrivi(); RP.carica(); }, sostituisci(r) { mio = null; d = unisci(soloQui(r)); scrivi(); RP.carica(); },
     regno(r) { d.azzR = Date.now(); d.rise = r; if (mio) mio.rise = r; RP.carica(); salva(); },
+    /* armi e armature regalate: se non c'è ancora un regno aspettano lì */
+    donaOgg(L) { const metti = R => L.forEach(o => R.inv.push({ id: R.nog++, t: o.t, r: o.r, l: o.l, nuovo: 1 })), R = mio ? mio.rise : d.rise; if (R) metti(R); else d.doniO = [...(d.doniO || []), ...L].slice(-60); if (mio && d.rise) metti(d.rise); salva(); },
     dona(o) { const R = mio ? mio.rise : d.rise, v = R ? R.ris : d.doni = d.doni || {}; for (const k in o) v[k] = (v[k] || 0) + o[k]; if (mio && d.rise) for (const k in o) d.rise.ris[k] += o[k]; salva(); },
     azzera() { const l = d.lingua, n = base(); n.azz = Date.now(); n.lingua = l; mio = null; d = n; salva(); }
   };

@@ -6,12 +6,13 @@
   /* larghezza, altezza, colonne, asse del corpo, piedi, cima */
   const AT = { ratto: [402, 334, 6, 148, 323, 12], forchetta: [338, 326, 7, 165.5, 313, 9], cipolla: [358, 339, 6, 165.5, 325, 9], golem: [358, 317, 6, 171, 307, 11], drago: [389, 290, 6, 196, 275, 11], polpo: [361, 286, 6, 164.5, 279, 10], forno: [390, 346, 6, 167.5, 339, 23], imperatore: [374, 285, 6, 183.5, 267, 9], maestro: [147, 166, 10, 77, 160, 4] };
   for (let i = 1; i < 5; i++) AT['maestro' + i] = AT.maestro; // aiutanti: stessa figura, sciarpa di un altro colore
+  G.GIRI = AT; const NUOVO = [[2, 0], [7, 45], [12, 90], [17, 135], [22, 180]];
   const TMP = document.createElement('canvas'), gira = a => { a %= TAU; return a > Math.PI ? a - TAU : a < -Math.PI ? a + TAU : a; };
   G.carica3 = k => { const i = Art.img('r:v_' + k); return i.decode ? i.decode().catch(() => { }) : Promise.resolve(); };
   /* disegna k con i piedi in X,Y: a = dove guarda (radianti dello schermo, null = resta com'era), passo = fase della camminata o null se fermo; e ricorda il verso tra un fotogramma e l'altro */
   G.figura = (c, k, X, Y, alt, e, a, passo, t, o = {}) => {
     if (G.Com?.figura(c, k, X, Y, alt, e, a, passo, t, o)) return true; /* i comandanti hanno il giro completo */
-    const m = AT[k], im = m && Art.img('r:v_' + k); if (!m || !Art.pronta(im)) return false; const [w, h, col, ax, pi, su] = m, D = k === 'drago' || k === 'polpo' ? CORTO : LUNGO;
+    const m = AT[k], im = m && Art.img('r:v_' + k); if (!m || !Art.pronta(im)) return false; const [w, h, col, ax, pi, su] = m, D = m[6] ? NUOVO : k === 'drago' || k === 'polpo' ? CORTO : LUNGO;
     if (e.gv == null) e.gv = a ?? Math.PI / 2; const dt = Math.min(.06, Math.max(0, t - (e.gt ?? t))); e.gt = t; if (a != null) { const d = gira(a - e.gv), v = dt * (o.v || 13); e.gv = gira(e.gv + (Math.abs(d) <= v ? d : Math.sign(d) * v)); }
     const g = gira(e.gv - Math.PI / 2) * 180 / Math.PI, q = Math.abs(g); if (e.gs == null || (q > 7 && q < 173)) e.gs = g >= 0 ? 1 : -1; let i = e.gd ?? 0, b = Math.abs(D[i][1] - q) - 5; D.forEach((x, j) => { const z = Math.abs(x[1] - q); if (z < b) { b = z; i = j; } }); e.gd = i;
     const f = D[i][0] + (passo == null ? 0 : PASSO[Math.floor((((passo / TAU) % 1) + 1) % 1 * 8) % 8]), s = alt / (pi - su), sx = f % col * w, sy = Math.floor(f / col) * h;

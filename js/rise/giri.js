@@ -1,0 +1,2 @@
+/* misure dei boss nuovi che si girano, le scrive uno script: larghezza, altezza, colonne, asse, piedi, cima, 1 = cinque lati */
+Object.assign(RP.GIRI, {"aglio":[259,337,5,125,334,4,1],"bufala":[298,337,5,149,334,4,1],"divoratore":[334,337,5,169,334,4,1],"fantasma":[298,337,5,155,334,4,1],"faraone":[257,337,5,145,334,4,1],"fenice":[329,339,5,160,336,6,1],"gorgone":[319,338,5,162,335,5,1],"granchio":[321,338,5,153,335,5,1],"microonde":[377,338,5,189,335,5,1],"moscone":[333,337,5,163,334,4,1],"tartufo":[242,337,5,130,334,4,1],"wasabi":[341,337,5,169,334,4,1]});
