@@ -1,5 +1,5 @@
 /* Pizzaura Games - cielo, avvio, schermate, partite */
-const VERSIONE = '4.5.0';
+const VERSIONE = '4.6.0';
 
 /* ---------- sfondo dipinto, con le cose che cadono davanti ---------- */
 const Cielo = (() => {
@@ -143,7 +143,7 @@ const SCHERMI = {
     <div class="pannello"><div class="miapizza"><h3>${T('La tua pizza')}</h3><canvas id="miapizza" width="480" height="480" role="img" aria-label="${T('La tua pizza')}"></canvas><p>${fatti ? T('{n} ingredienti su {m}.', { n: fatti, m: TRAG.length }) : T('Per ora è solo impasto.')} ${T('Ogni traguardo ne aggiunge uno.')}</p></div><div class="trag">${TRAG.map(t => `<div class="${D.traguardi[t.id] ? '' : 'no'}">${Art.tag(t.art, 46)}<span><b>${T(t.n)}</b><small>${T(t.t)}</small></span>${D.traguardi[t.id] ? `<em>${IC.ok}</em>` : ''}</div>`).join('')}</div></div>
     <div class="pannello"><h3>${T('I tuoi record')}</h3>${rc.length ? `<div class="rec">${rc.map(([id, g]) => `<span>${T(g.nome)}</span><b>${g.vittorie ? punti1(D.record[id], '1 vittoria', '{n} vittorie') : D.record[id] + (g.unita || '')}</b>`).join('')}</div>` : `<p>${T('Gioca una partita da solo e il record appare qui.')}</p>`}<p>${T('{a} partite finite, {b} giochi provati.', { a: tot(), b: nGiochi() })}</p></div>
     <div class="pannello"><h3>${T("L'app")}</h3><div id="stato-app"></div><claude-share hidden><button class="btn giallo basso">${T("Condividi l'app")}</button></claude-share><button class="btn chiaro basso" data-azzera>${T('Ricomincia da zero')}</button></div>
-    <form class="codice" data-codice><label for="codice">${Dati.tutto ? T("Tutto sbloccato fino alla chiusura dell'app") : T('Hai un codice?')}</label><div><input id="codice" maxlength="40" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${T('Codice')}"><button class="btn basso">${T('Usa')}</button></div></form>${Gestore.html()}</section>`;
+    <form class="codice" data-codice><label for="codice">${Dati.tutto ? T("Tutto sbloccato fino alla chiusura dell'app") : T('Hai un codice?')}</label><div><input id="codice" maxlength="40" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${T('Codice')}"><button class="btn basso">${T('Usa')}</button></div></form>${Salvataggi.html()}${Gestore.html()}</section>`;
   }
 };
 function disegnaMiaPizza() {

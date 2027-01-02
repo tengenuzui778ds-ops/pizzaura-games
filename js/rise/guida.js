@@ -19,6 +19,7 @@
   const CHIEDI = {
     mulino: 'Senza farina non si impasta niente. Tocca Costruisci: facciamo un Mulino!', serra: 'E il sugo? Ci serve una Serra piena di pomodori.', caseificio: 'Farina e pomodoro ci sono. Manca la mozzarella: serve un Caseificio!', caserma: 'Un regno senza soldati dura poco. Costruisci la Caserma.',
     campo: 'I soldati devono pur dormire: serve un Accampamento.', portale: 'Questo mi piace: il Portale dei boss. Da lì si entra nelle arene!', accademia: "Con l'Accademia studi ricette che migliorano tutto il regno.", fucina: 'La Fucina serve a potenziare armi e armature del comandante.', fontana: "La Fontana regala basilico d'oro ogni giorno: è l'unico modo per averlo spesso."
+    , palcomat: 'Un re vuole trasferirsi qui: costruiamogli un palco come si deve.'
   }, LAVORO = { mulino: 'Ci penso io: due martellate e le pale girano!', serra: 'Monto i vetri. Non respirare troppo forte.', caseificio: 'Un attimo: questa mozzarella non si fila da sola.', caserma: 'Mura spesse come la crosta. Ci siamo quasi!', campo: 'Pianto le tende. Comode, eh?', portale: 'Se senti squittire, è tutto normale.' };
   const visto = k => { const S = G.S; S.gp = S.gp || {}; if (S.gp[k]) return true; S.gp[k] = 1; G.salva(); return false; };
 
@@ -32,11 +33,13 @@
       const c = G.di(k)[0]; if (c?.fine) return { t: T(LAVORO[k] || 'Ci penso io, torno subito!') };
       if (k === 'serra' && !S.cont.racc) { const e = G.di('mulino')[0]; if (e && !e.fine && G.pronto(e) >= 20) return fin ? chiudi(T('Guarda il Mulino: la farina è pronta.')) : { t: T('Il Mulino macina da solo. Tocca il sacchetto qui sopra per prendere la farina.'), b: edif(e), vai: e }; }
       if (k === 'accademia' || k === 'fucina') if (G.massimo(k) < 1) return { t: T('Prima porta il Gran Forno al livello 2.'), b: edif(G.di('forno')[0]) };
+      if (G.ED[k].vice && G.massimo(k) < 1) return { t: T('Serve il Gran Forno al livello {n}', { n: G.VICE[G.ED[k].vice].th }), b: edif(G.di('forno')[0]) };
       if (G.occupati() >= G.costruttori()) return { t: T('I costruttori sono tutti al lavoro. Un attimo di pazienza.') };
       if (!G.puo(G.costoNuovo(k))) { const e = S.ed.find(x => G.ED[x.k].r && !x.fine && G.pronto(x) >= 20); return e && !fin ? { t: T('Ci mancano risorse. Raccogli quello che è pronto!'), b: edif(e), vai: e } : !fin && S.cont.vinti ? nav('apri:attacca', T('Ci mancano risorse: andiamo a prendercele sulle isole!')) : { t: T('Ci mancano risorse. Gli edifici le producono anche quando sei via.') }; }
       if (fin === T('Costruisci')) return { t: T('Eccolo: {n}. Toccalo!', { n: T(G.ED[k].n) }), b: el(`[data-r="nuovo:${k}"]`) }; return fin ? chiudi(T('Chiudi qui, che abbiamo da fare.')) : nav('apri:costruisci', T(CHIEDI[k]));
     }
     if (va === 'base' && /alber/i.test(m[0])) { if (S.taglio.length) return { t: T("Largo! Ogni albero in meno è un pezzo di regno in più.") }; if (fin) return chiudi(T('Chiudi qui, che abbiamo da fare.')); const a = el('.raz.su [data-r^="taglia:"]'); if (a) return { t: T('Tocca Togli: ci guadagni pure qualche ingrediente.'), b: a }; const q = base.alberoVicino(); return q && { t: T('Ora facciamo spazio. Tocca questo albero.'), b: () => base.suAlb(...q), vaiA: q }; }
+    if (va === 'vice') return fin && /comandante/i.test(fin) ? null : fin === T(G.VICE.mattarello.n) ? { t: T('Allena per farlo crescere, oppure prova la difesa del regno.'), b: el('[data-r^="viceallena:"]') } : fin ? null : nav('apri:comandante', T('I vice comandanti sono in Comandante, sotto Vice.'));
     if (va === 'terre') return fin ? null : { t: T('Il regno può crescere: tocca qui e guarda le isole in vendita.'), b: el('.rlato [data-r="apri:terre"]') };
     if (fin === T('Attacca') && (va === 'base' || va === 'costruisci')) return { t: T('Scegli Isole nemiche: si salpa!'), b: el('[data-r="mappa"]') };
     if (va === 'base' && !G.di('forno')[0].fine && !G.puo(G.costoEd('forno', G.th() + 1)) && !fin) { const e = S.ed.find(x => G.ED[x.k].r && !x.fine && G.pronto(x) >= 20); return e ? { t: T('Ci mancano risorse. Raccogli quello che è pronto!'), b: edif(e), vai: e } : nav('apri:attacca', T('Per il Gran Forno servono più risorse: il bottino delle isole è la strada più veloce!')); }

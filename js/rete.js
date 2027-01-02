@@ -19,10 +19,10 @@ const Rete = (() => {
   async function sincronizza() {
     if (!C.si || !linea()) { metti(C.si ? 'offline' : ''); return; } if (occupato) { ancora = true; return; } occupato = true; clearTimeout(timer); timer = 0; metti('invio'); conto(); let fine = 'errore';
     for (let giro = 0; giro < 5; giro++) {
-      const dati = Dati.esporta(), r = await chiedi('/api/salva', { id: C.id, k: C.k, base: C.base, fatti: C.fatti, ver: VERSIONE, dati }); if (r.s === 0) { fine = 'offline'; break; } if (r.s === 403 || r.s === 400 && r.e === 'chiave') { C.id = ''; conto(); continue; } if (r.s !== 200) break;
+      if (RP.S && !RP.ospite) try { RP.S.stc = RP.statiCom(); } catch (e) { } const dati = Dati.esporta(), r = await chiedi('/api/salva', { id: C.id, k: C.k, base: C.base, fatti: C.fatti, ver: VERSIONE, dati }); if (r.s === 0) { fine = 'offline'; break; } if (r.s === 403 || r.s === 400 && r.e === 'chiave') { C.id = ''; conto(); continue; } if (r.s !== 200) break;
       if (r.ordini?.length) { r.ordini.forEach(applica); continue; } if (r.conflitto) { Dati.importa(r.dati); C.base = r.ts; scrivi(KEY, C); ridisegna(); continue; } C.base = r.ts; C.fatti = []; const cg = C.go !== (r.go ?? null) || !!C.capo !== !!r.capo; C.go = r.go ?? null; C.capo = r.capo ? 1 : 0; scrivi(KEY, C); if (cg) ridisegna(); fine = 'ok'; break;
     }
-    ultimo = Date.now(); occupato = false; metti(fine); if (ancora) { ancora = false; programma(20000); }
+    ultimo = Date.now(); occupato = false; metti(fine); if (fine === 'ok' && C.capo) Salvataggi.spedisci(); if (ancora) { ancora = false; programma(20000); }
   }
   const ridisegna = () => { if (!qui.startsWith('gioco-') && qui !== 'rise' && document.activeElement?.tagName !== 'INPUT') mostra(qui, null, 1); };
   function programma(ms = 12000) { if (!C.si || timer) return; timer = setTimeout(() => { timer = 0; sincronizza(); }, Math.max(ms, 15000 - (Date.now() - ultimo))); }
@@ -45,9 +45,10 @@ const Rete = (() => {
   async function googleInizia() { conto(); C.si = true; scrivi(KEY, C); await sincronizza(); return chiedi('/api/google/inizia', { id: C.id, k: C.k, l: lingua() }); }
   async function googlePrendi(a, vuoto) { const k = caso(24), prima = { id: C.id, k: C.k }, r = await chiedi('/api/google/prendi', { s: a.s, x: a.x, k }); if (!r.ok) return r.e || 'rete'; C = { id: r.id, k, base: r.ts, si: true, fatti: [], go: r.go, capo: 0 }; g = null; scrivi(KEY, C); Dati.sostituisci(r.dati); metti('ok'); if (vuoto && prima.id) chiedi('/api/elimina', prima); programma(1500); return ''; }
   async function googleVia() { if (!C.go) return true; const r = await chiedi('/api/google/scollega', { id: C.id, k: C.k }); if (r.ok) { C.go = null; scrivi(KEY, C); } return !!r.ok; }
-  async function interruttore(si) { C.si = si; scrivi(KEY, C); if (si) return sincronizza(); metti(''); if (C.id && linea()) { const r = await chiedi('/api/elimina', { id: C.id, k: C.k }); if (r.ok) { C.id = ''; C.k = ''; C.base = 0; C.go = null; C.capo = 0; scrivi(KEY, C); } } }
+  async function interruttore(si) { C.si = si; scrivi(KEY, C); if (si) return sincronizza(); metti(''); if (C.id && linea()) { const r = await chiedi('/api/elimina', { id: C.id, k: C.k }); if (r.ok) { Salvataggi.rimanda(); C.id = ''; C.k = ''; C.base = 0; C.go = null; C.capo = 0; scrivi(KEY, C); } } }
   return {
-    SERVER, Telefono, chiedi, linea, serveRete, avvia, sincronizza, cambiato: () => programma(), frase, riprendi, interruttore, mostraCodice, get si() { return C.si; }, get id() { return C.id; },
+    SERVER, Telefono, chiedi, linea, serveRete, avvia, sincronizza, cambiato: () => programma(), frase, riprendi, interruttore, mostraCodice, get si() { return C.si; }, get id() { return C.id; }, get ok() { return stato === 'ok'; },
+    slot: (az, o = {}) => !C.si || !C.id ? Promise.resolve({ s: 0, e: 'spento' }) : chiedi('/api/slot/' + az, { id: C.id, k: C.k, ...o }, 15000),
     amici: async (az, o = {}) => !C.si || !C.id ? { s: 0, e: 'spento' } : chiedi('/api/amici/' + az, { id: C.id, k: C.k, ...o }, 9000),
     /* gestione: il codice lo controlla solo il server */
     googleInizia, googlePrendi, googleVia, get go() { return C.go; }, set go(v) { C.go = v; scrivi(KEY, C); },

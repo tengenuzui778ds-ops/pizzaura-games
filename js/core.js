@@ -38,7 +38,7 @@ const Dati = (() => {
   async function invia() { if (!ref) return; if (occupato) { sporco = true; return; } occupato = true; sporco = false; try { await ref.set(JSON.parse(JSON.stringify(daSalvare()))); } catch (e) { } occupato = false; if (sporco) invia(); }
   function salva() { d.ts = Date.now(); scrivi(); clearTimeout(timer); timer = setTimeout(invia, 2500); Rete.cambiato(); }
   function fondi(r) { // unisce il profilo salvato online con quello del telefono
-    if (!r || r.v !== 1) return;
+    if (!r || r.v !== 1) return; if ((r.slot || 'uno') !== (d.slot || 'uno')) return Salvataggi.accogli(r); // è un altro salvataggio: non si mescolano
     if ((r.azz || 0) !== (d.azz || 0)) { if ((r.azz || 0) > (d.azz || 0)) d = unisci(r); return; }
     const nuovo = (r.ts || 0) > d.ts ? r : d, out = unisci(nuovo); out.aura = Math.max(d.aura, r.aura || 0); out.ts = Math.max(d.ts, r.ts || 0); const ra = d.rise, rb = r.rise, za = d.azzR || 0, zb = r.azzR || 0; out.azzR = Math.max(za, zb); out.rise = za !== zb ? (zb > za ? rb : ra) || null : ra && rb ? ((rb.visto || 0) > (ra.visto || 0) ? rb : ra) : ra || rb || null; out.giocate = {}; out.record = {};
     for (const k of new Set([...Object.keys(d.giocate), ...Object.keys(r.giocate || {})])) out.giocate[k] = Math.max(d.giocate[k] || 0, (r.giocate || {})[k] || 0);
@@ -59,12 +59,15 @@ const Dati = (() => {
     codice(t) { if (impronta(t.trim().toLowerCase()) !== 'l0fx6q1bph7ab') return false; if (!mio) mio = regno(d); return true; },
     /* online: quello che si manda al server, senza i nomi degli amici e le parole scritte da voi, che restano qui */
     esporta() { const { nomi, ...s } = JSON.parse(JSON.stringify(daSalvare())); if (s.imp) { delete s.imp.mie; delete s.imp.usate; } if (s.opz?.draft) delete s.opz.draft.mie; return s; },
+    /* più salvataggi: il profilo com'è adesso, e lo scambio con un altro. Nome, avatar e impostazioni del telefono restano */
+    intero() { return JSON.parse(JSON.stringify(daSalvare())); }, pulito(r) { const { nomi, ...s } = JSON.parse(JSON.stringify(r)); if (s.imp) { delete s.imp.mie; delete s.imp.usate; } if (s.opz?.draft) delete s.opz.draft.mie; return s; },
+    scambia(r, slot) { const n = unisci(r || {}), v = d, m = mio; for (const k of ['lingua', 'suono', 'vibra', 'calmo', 'musica', 'volMusica', 'muto', 'nomi', 'nome', 'avatar']) n[k] = d[k]; n.imp = { ...n.imp, mie: d.imp.mie, usate: d.imp.usate }; n.slot = slot; n.ts = Date.now(); mio = null; d = n; let ok = false; try { const t = JSON.stringify(d); localStorage.setItem(KEY, t); ok = localStorage.getItem(KEY) === t; } catch (e) { } if (!ok) { d = v; mio = m; scrivi(); return false; } RP.carica(); salva(); return true; },
     importa(r) { fondi(soloQui(r)); scrivi(); RP.carica(); }, sostituisci(r) { mio = null; d = unisci(soloQui(r)); scrivi(); RP.carica(); },
     regno(r) { d.azzR = Date.now(); d.rise = r; if (mio) mio.rise = r; RP.carica(); salva(); },
     /* armi e armature regalate: se non c'è ancora un regno aspettano lì */
     donaOgg(L) { const metti = R => L.forEach(o => R.inv.push({ id: R.nog++, t: o.t, r: o.r, l: o.l, nuovo: 1 })), R = mio ? mio.rise : d.rise; if (R) metti(R); else d.doniO = [...(d.doniO || []), ...L].slice(-60); if (mio && d.rise) metti(d.rise); salva(); },
     dona(o) { const R = mio ? mio.rise : d.rise, v = R ? R.ris : d.doni = d.doni || {}; for (const k in o) v[k] = (v[k] || 0) + o[k]; if (mio && d.rise) for (const k in o) d.rise.ris[k] += o[k]; salva(); },
-    azzera() { const l = d.lingua, n = base(); n.azz = Date.now(); n.lingua = l; mio = null; d = n; salva(); }
+    azzera() { const l = d.lingua, n = base(); n.azz = Date.now(); n.lingua = l; if (d.slot) n.slot = d.slot; mio = null; d = n; salva(); }
   };
 })();
 const CALMO = () => Dati.d.calmo || matchMedia('(prefers-reduced-motion:reduce)').matches;
