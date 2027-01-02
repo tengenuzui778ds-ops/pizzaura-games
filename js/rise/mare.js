@@ -29,7 +29,7 @@ gl_FragColor=vec4(c,1.);}`;
     const strato = (dx, dy, al, k) => { const w = W * k, h = H * k, ox = giro(C.w / 2 - C.x * z + dx * z, w), oy = giro(C.h / 2 - C.y * z + dy * z, h); c.globalAlpha = al; for (let x = ox - w; x < C.w; x += w) for (let y = oy - h; y < C.h; y += h) c.drawImage(i, x, y, w + .8, h + .8); }; strato(t * 17 + Math.sin(t * .6) * 16, t * 8, 1, 1); strato(-t * 12, t * 13 + Math.sin(t * .5) * 14, .42, 1.36); c.globalAlpha = 1;
   };
   G.mare = (c, C, t) => {
-    const D = Art.DPR; c.setTransform(D, 0, 0, D, 0, 0); if (CALMO()) t = 0; if (!accendi() || (!tx && !trama())) return semplice(c, C, t);
+    const D = c.canvas.width / C.w || Art.DPR; /* la misura vera della tela: sui telefoni lenti è più piccola */ c.setTransform(D, 0, 0, D, 0, 0); if (CALMO()) t = 0; if (!accendi() || (!tx && !trama())) return semplice(c, C, t);
     const tela = c.canvas; if (cv.nextSibling !== tela) { tela.parentNode.insertBefore(cv, tela); qui = tela; } const w = Math.round(C.w * RIS), h = Math.round(C.h * RIS); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
     gl.uniform2f(U.S, w, h); gl.uniform2f(U.C, C.x, C.y); gl.uniform1f(U.Z, C.z * RIS); gl.uniform1f(U.t, t % 3000); gl.drawArrays(gl.TRIANGLES, 0, 3); c.clearRect(0, 0, C.w, C.h);
   };

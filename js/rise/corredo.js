@@ -38,8 +38,6 @@
   G.pezziSet = (eq = G.S.eq) => { const n = {}; Object.values(eq).forEach(id => { const o = G.ogg(id), k = o && OG[o.t]?.set; if (k) n[k] = (n[k] || 0) + 1; }); return n; };
   G.bonusSet = (k, n) => { const q = QUOTA[Math.min(4, n)], b = {}; if (q) for (const x in G.COMPLETI[k].b) b[x] = G.COMPLETI[k].b[x] * q; return b; };
   G.diceSet = (k, n) => Object.entries(G.bonusSet(k, n)).map(([x, v]) => `${T(G.STAT[x])} +${v * 100 < 2 ? (v * 100).toFixed(1).replace('.0', '').replace('.', ',') : Math.round(v * 100)}%`).join(', ');
-  /* i pezzi di armatura che si vedono addosso al comandante in 3D (si possono nascondere) */
-  G.vestito = () => { const S = G.S, q = {}; if (S.nudo) return q; for (const p of ['elmo', 'corazza', 'guanti', 'stivali']) { const o = G.ogg(S.eq[p]); if (o) q[p] = o.t; } return q; };
   const sommaSet = s => { const n = G.pezziSet(); let ax = 0, hx = 0; for (const k in n) { const b = G.bonusSet(k, n[k]); for (const x in b) if (x === 'atkx') ax += b[x]; else if (x === 'hpx') hx += b[x]; else s[x] = (s[x] || 0) + b[x]; } return [ax, hx]; };
   G.eroe = () => {
     const S = G.S, I = G.IMPERI[S.imp], s = { atk: 34, hp: 620, dif: 0, vel: 0, ric: 0, crit: .05, cura: 0, sup: 0, spine: 0 }, k = Math.pow(1.058, S.liv - 1); G.indossati().forEach(o => { const q = G.statOgg(o); for (const x in q) s[x] += q[x]; }); const [ax, hx] = sommaSet(s), a = G.ogg(S.eq.arma), [qh, qa, qv] = I.st; s.arma = a ? a.t : I.arma; const pr = G.bonusArma(S.imp, s.arma); s.pref = pr >= PRIMO;
