@@ -37,6 +37,7 @@ Porta il Gran Forno al livello 15¦Bring the Great Oven to level 15¦Lleva el Gr
 salvate in infermeria: {n}¦saved in the infirmary: {n}¦salvadas en la enfermería: {n}
 Truppe salvate dopo un attacco¦Troops saved after an attack¦Tropas salvadas tras un ataque
 Al livello {n} cambia aspetto¦At level {n} it changes look¦En el nivel {n} cambia de aspecto
+Nuovo aspetto!¦New look!¦¡Nuevo aspecto!
 Cespuglio di rose¦Rose bush¦Rosal
 Lavanda¦Lavender¦Lavanda
 Pomodorini rampicanti¦Climbing cherry tomatoes¦Tomatitos trepadores
