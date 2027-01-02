@@ -7,7 +7,7 @@ function rng(seed) {
   return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 const Art = (() => {
-  const DPR = Math.min(2, window.devicePixelRatio || 1), BASE = 'img/';
+  const DPR = Math.min(2, (window.devicePixelRatio || 1) * Schermo.scala), BASE = 'img/';
   const VOLTO = /-(ciao|zen|ko|wow)$/;
   const file = n => {
     const [k, id] = n.split(':');

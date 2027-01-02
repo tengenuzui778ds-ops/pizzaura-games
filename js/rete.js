@@ -14,6 +14,7 @@ const Rete = (() => {
     if (C.fatti.includes(o.n)) return; if (o.tipo === 'azzera') { Dati.regno(null); avviso('impasto-zen', T('Il tuo regno di Rise of Pizza è stato azzerato')); if (qui === 'rise' || qui === 'profilo' || qui === 'home') mostra(qui === 'rise' ? 'home' : qui, null, 1); }
     else if (o.tipo === 'dai') { const L = ['f', 'p', 'm', 'b', 's'].filter(k => +o.dati?.[k] > 0); Dati.dona(Object.fromEntries(L.map(k => [k, Math.floor(+o.dati[k])]))); if (L.length) { RP.avvisa?.('ris'); festa(40); Suono('moneta'); avviso(RP.RIS[L[0]][1], T(o.dati.da ? 'Regalo di {n}: {t}' : 'Regalo: {t}', { n: esc(String(o.dati.da || '').slice(0, 14)), t: L.map(k => `+${RP.num(+o.dati[k])} ${T(RP.RIS[k][0])}`).join(', ') })); } }
     else if (o.tipo === 'ogg') { const L = (Array.isArray(o.dati?.L) ? o.dati.L : []).filter(x => RP.OG[x?.t]).slice(0, 12).map(x => ({ t: x.t, r: clamp(x.r | 0, 0, 3), l: clamp(x.l | 0, 1, 31) })); if (L.length) { Dati.donaOgg(L); festa(60); Suono('livello'); vibra([30, 40, 90]); avviso('corona', T('Regalo: {t}', { t: L.length > 3 ? T('{n} tra armi e armature', { n: L.length }) : L.map(x => `${T(RP.OG[x.t].n)} (${T(RP.RARE[x.r][0])})`).join(', ') })); } }
+    else if (o.tipo === 'com') { const k = o.dati?.k; if (RP.IMPERI[k] && Dati.cambiaCom(k)) { festa(50); Suono('livello'); vibra([30, 40, 90]); avviso('corona', T('Il tuo nuovo comandante è {n}!', { n: T(RP.IMPERI[k].com) })); } }
     C.fatti.push(o.n); scrivi(KEY, C);
   }
   async function sincronizza() {

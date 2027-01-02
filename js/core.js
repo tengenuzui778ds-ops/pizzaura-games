@@ -66,6 +66,8 @@ const Dati = (() => {
     regno(r) { d.azzR = Date.now(); d.rise = r; if (mio) mio.rise = r; RP.carica(); salva(); },
     /* armi e armature regalate: se non c'è ancora un regno aspettano lì */
     donaOgg(L) { const metti = R => L.forEach(o => R.inv.push({ id: R.nog++, t: o.t, r: o.r, l: o.l, nuovo: 1 })), R = mio ? mio.rise : d.rise; if (R) metti(R); else d.doniO = [...(d.doniO || []), ...L].slice(-60); if (mio && d.rise) metti(d.rise); salva(); },
+    /* un altro comandante scelto da chi gestisce il gioco; se il regno è aperto lo cambia la sua schermata */
+    cambiaCom(k) { const L = [...new Set([mio?.rise, d.rise])].filter(r => r?.imp); if (!L.length || !RP.IMPERI[k]) return false; L.forEach(r => { if (r === RP.S && RP._base) r.comN = k; else RP.cambiaIn(r, k); }); salva(); RP.comAtteso?.(); return true; },
     dona(o) { const R = mio ? mio.rise : d.rise, v = R ? R.ris : d.doni = d.doni || {}; for (const k in o) v[k] = (v[k] || 0) + o[k]; if (mio && d.rise) for (const k in o) d.rise.ris[k] += o[k]; salva(); },
     azzera() { const l = d.lingua, n = base(); n.azz = Date.now(); n.lingua = l; if (d.slot) n.slot = d.slot; mio = null; d = n; salva(); }
   };
@@ -153,7 +155,7 @@ function avviso(art, testo) {
 function stella(c, x, y, r, rot, col) { c.save(); c.translate(x, y); c.rotate(rot); c.beginPath(); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU - Math.PI / 2, k = i % 2 ? r * .46 : r; c.lineTo(Math.cos(a) * k, Math.sin(a) * k); } c.closePath(); c.fillStyle = col; c.fill(); c.restore(); }
 function festa(n = 54, tipo = 'misto') {
   if (tipo === 'misto' && qui === 'rise') tipo = 'fuochi'; // nel regno non cadono ingredienti: fuochi d'artificio
-  if (CALMO()) return; $('#festa')?.remove(); const cv = document.createElement('canvas'); cv.id = 'festa'; document.body.append(cv); const w = innerWidth, h = innerHeight, c = cv.getContext('2d'); cv.width = w * Art.DPR; cv.height = h * Art.DPR;
+  if (CALMO()) return; $('#festa')?.remove(); const cv = document.createElement('canvas'); cv.id = 'festa'; document.body.append(cv); const w = Schermo.W, h = Schermo.H, c = cv.getContext('2d'); cv.width = w * Art.DPR; cv.height = h * Art.DPR;
   const ORO = ['#ffd84a', '#fff3b8', '#ffb31c', '#ff8fb0', '#8fe0ff'], fu = tipo === 'fuochi', P = Array.from({ length: fu ? 0 : n }, (_, i) => { const sx = i % 2 ? -1 : 1; return { k: tipo === 'misto' ? pick(Art.GIRI) : tipo, x: sx > 0 ? -20 : w + 20, y: h * (.55 + Math.random() * .25), vx: sx * (160 + Math.random() * 620), vy: -560 - Math.random() * 720, g: Math.random(), vg: .6 + Math.random() * 1.6, r: Math.random() * 6, vr: (Math.random() - .5) * 5, s: 30 + Math.random() * 34, a: Math.random() * .35, col: pick(ORO) }; });
   const F = fu ? Array.from({ length: Math.max(5, Math.round(n / 7)) }, (_, i) => { const hue = rnd(360), m = 34; return { x: w * (.14 + Math.random() * .72), y: h * (.12 + Math.random() * .38), t: i * .27, hue, R: 90 + Math.random() * 90, L: Array.from({ length: m }, (_, k) => [k / m * TAU + Math.random() * .1, .55 + Math.random() * .45, rnd(40)]) }; }) : []; let t0 = 0, last = 0;
   (function giro(t) {
